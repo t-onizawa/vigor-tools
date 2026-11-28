@@ -3462,5 +3462,13 @@ const SEARCH_INDEX = [
     "prefecture": "島根県",
     "city": "大田市",
     "firstDate": "2026-10-03"
+  },
+  {
+    "slug": "shingu-aki-matsuri",
+    "name": "新宮秋まつり",
+    "officialName": "新宮秋まつり",
+    "prefecture": "和歌山県",
+    "city": "新宮市",
+    "firstDate": "2026-10-11"
   }
 ];
