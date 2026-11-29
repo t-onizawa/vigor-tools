@@ -181,6 +181,9 @@
       "lastTouchedOn": "2026-11-19",
       "result": "rejected-all",
       "memo": "市公式と駅周辺の動画・画像を直接確認。候補は街歩き中心の長尺で、画像も祭りを示さず見送り。"
-    }
+    },
+    { "slug": "aki-noryo-shiminsai", "lane": "1", "reason": "背景と動画が未設定で素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-11-29", "result": "added-image", "memo": "踊りのパレード画像を採用。動画は単一チームの演舞のため見送り。" },
+    { "slug": "akkeshi-natsu-matsuri", "lane": "1", "reason": "背景と動画が未設定で素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "素材調査待ち" },
+    { "slug": "akune-midokoi-matsuri", "lane": "1", "reason": "背景と動画が未設定で素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "素材調査待ち" }
   ]
 }
