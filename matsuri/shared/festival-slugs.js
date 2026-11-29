@@ -77,3 +77,4 @@ FESTIVAL_SLUGS.push("tottori-oshiro-matsuri");
 FESTIVAL_SLUGS.push("sannoji-tanada-matsuri");
 FESTIVAL_SLUGS.push("sanbe-matsuri");
 FESTIVAL_SLUGS.push("shingu-aki-matsuri");
+FESTIVAL_SLUGS.push("izena-nakada-honensai");

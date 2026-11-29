@@ -3470,5 +3470,13 @@ const SEARCH_INDEX = [
     "prefecture": "和歌山県",
     "city": "新宮市",
     "firstDate": "2026-10-11"
+  },
+  {
+    "slug": "izena-nakada-honensai",
+    "name": "仲田区の豊年祭",
+    "officialName": "旧暦八月豊年祭 仲田区 豊年祭",
+    "prefecture": "沖縄県",
+    "city": "伊是名村",
+    "firstDate": "2026-09-26"
   }
 ];
