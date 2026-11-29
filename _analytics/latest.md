@@ -1,15 +1,15 @@
 # VIGOR LAB Weekly Analytics
 
-Report date: 2026-11-22
-Period: 2026-11-14〜2026-11-20
-Previous period: 2026-11-07〜2026-11-13
+Report date: 2026-11-29
+Period: 2026-11-21〜2026-11-27
+Previous period: 2026-11-14〜2026-11-20
 Internal traffic filtering: 現在状態は未確認。前回確認時は「除外・テスト」。除外済みとは断定しない。
 
 ## Executive Summary
 
-- Webクリック35→23（-12）、表示回数3,818→2,520（-1,298）。CTRは0.92%→0.91%。
-- GA4アクティブユーザー117→65、Organic Search 71→44。MATSURI表示回数134→107。
-- TOOLS表示回数は19→4、Organic流入は0。rayban-metaが4表示だった。
+- Webクリック23→14（-9）、表示回数2,520→2,518（-2）。CTRは0.91%→0.56%。
+- GA4アクティブユーザー65→48、Organic Search 44→28。MATSURI表示回数107→83。
+- TOOLS表示回数は4→2、Organic流入は0。rayban-metaが2表示だった。
 
 ## KPI
 
@@ -17,48 +17,48 @@ Internal traffic filtering: 現在状態は未確認。前回確認時は「除�
 
 | 指標 | 今週 | 前週 | 差分 | 増減率 |
 |---|---:|---:|---:|---:|
-| SC表示回数（Web+動画） | 2,520 | 3,818 | -1,298 | -34.0% |
-| SCクリック（Web+動画） | 23 | 35 | -12 | -34.3% |
-| GA4 アクティブユーザー | 65 | 117 | -52 | -44.4% |
-| GA4 新規ユーザー | 61 | 113 | -52 | -46.0% |
-| GA4 セッション | 77 | 124 | -47 | -37.9% |
-| GA4 表示回数 | 111 | 153 | -42 | -27.5% |
-| エンゲージメント率 | 58.44% | 42.74% | +15.70pt | — |
-| 平均エンゲージメント時間（秒/アクティブユーザー） | 66.22 | 34.26 | +31.96 | 93.3% |
-| Organic Search | 44 | 71 | -27 | -38.0% |
-| Direct | 24 | 38 | -14 | -36.8% |
-| Referral | 1 | 5 | -4 | -80.0% |
+| SC表示回数（Web+動画） | 2,518 | 2,520 | -2 | -0.1% |
+| SCクリック（Web+動画） | 14 | 23 | -9 | -39.1% |
+| GA4 アクティブユーザー | 48 | 65 | -17 | -26.2% |
+| GA4 新規ユーザー | 46 | 61 | -15 | -24.6% |
+| GA4 セッション | 52 | 77 | -25 | -32.5% |
+| GA4 表示回数 | 88 | 111 | -23 | -20.7% |
+| エンゲージメント率 | 42.31% | 58.44% | -16.13pt | — |
+| 平均エンゲージメント時間（秒/アクティブユーザー） | 47.08 | 66.22 | -19.13 | -28.9% |
+| Organic Search | 28 | 44 | -16 | -36.4% |
+| Direct | 21 | 24 | -3 | -12.5% |
+| Referral | 0 | 1 | -1 | -100.0% |
 
 ### VIGOR TOOLS
 
 | 指標 | 今週 | 前週 | 差分 | 増減率 |
 |---|---:|---:|---:|---:|
 | Organic流入 | 0 | 0 | 0 | — |
-| 表示回数 | 4 | 19 | -15 | -78.9% |
+| 表示回数 | 2 | 4 | -2 | -50.0% |
 
-上位ページ：/tools/buy/rayban-meta/ 4表示。過去にも反応があり、新規初反応は確認できない。絶対数が小さいため増減率のみで評価しない。
+上位ページ：/tools/buy/rayban-meta/ 2表示。過去にも反応があり、新規初反応は確認できない。絶対数が小さいため増減率のみで評価しない。
 
 ### VIGOR MATSURI
 
 | 指標 | 今週 | 前週 | 差分 | 増減率 |
 |---|---:|---:|---:|---:|
-| Organic流入 | 44 | 71 | -27 | -38.0% |
-| 表示回数 | 107 | 134 | -27 | -20.1% |
-| SC Web+動画クリック（MATSURI限定） | 23 | 35 | -12 | -34.3% |
-| SC表示回数（MATSURI限定） | 2,533 | 3,821 | -1,288 | -33.7% |
+| Organic流入 | 28 | 44 | -16 | -36.4% |
+| 表示回数 | 83 | 107 | -24 | -22.4% |
+| SC Web+動画クリック（MATSURI限定） | 14 | 23 | -9 | -39.1% |
+| SC表示回数（MATSURI限定） | 2,513 | 2,533 | -20 | -0.8% |
 
 上位ページ（GA4）：
 
-- /matsuri/festivals/tochigi-aki-matsuri/：12表示
-- /matsuri/：7表示
-- /matsuri/prefectures/tochigi/：4表示
-- /matsuri/festivals/hagi-jidai-matsuri/：3表示
-- /matsuri/festivals/kiryu-yagibushi-matsuri/：3表示
-- /matsuri/festivals/nada-kenka-matsuri/：3表示
-- /matsuri/festivals/tatebayashi-matsuri/：3表示
-- /matsuri/index.html：3表示
-- /matsuri/months/december/：3表示
-- /matsuri/prefectures/aichi/：3表示
+- /matsuri/index.html：5表示
+- /matsuri/regions/kinki/：5表示
+- /matsuri/festivals/hita-tenryo-matsuri/：4表示
+- /matsuri/festivals/owara-kaze-no-bon/：3表示
+- /matsuri/festivals/utano-aki-matsuri/：3表示
+- /matsuri/：2表示
+- /matsuri/festivals/chichibu-ryusei-matsuri/：2表示
+- /matsuri/festivals/chichibu-yomatsuri/：2表示
+- /matsuri/festivals/fukushima-inari-jinja-reitaisai/：2表示
+- /matsuri/festivals/fushiki-hikiyama-matsuri/：2表示
 
 ## Search Console
 
@@ -66,12 +66,12 @@ Internal traffic filtering: 現在状態は未確認。前回確認時は「除�
 
 | 指標 | 今週 | 前週 | 差分 | 増減率 |
 |---|---:|---:|---:|---:|
-| クリック | 23 | 35 | -12 | -34.3% |
-| 表示回数 | 2,520 | 3,818 | -1,298 | -34.0% |
-| CTR | 0.91% | 0.92% | -0.00pt | — |
-| 平均順位 | 20.14 | 14.49 | +5.65 | — |
+| クリック | 14 | 23 | -9 | -39.1% |
+| 表示回数 | 2,518 | 2,520 | -2 | -0.1% |
+| CTR | 0.56% | 0.91% | -0.36pt | — |
+| 平均順位 | 19.85 | 20.14 | -0.29 | — |
 
-平均順位は数値が小さいほど上位。今週は約5.65低下。
+平均順位は数値が小さいほど上位。今週は約0.29改善。
 
 ### Video
 
@@ -79,16 +79,16 @@ Internal traffic filtering: 現在状態は未確認。前回確認時は「除�
 
 ### Other
 
-画像検索：0クリック、61表示（前週108）、CTR 0%、平均順位63.20（前週63.98）。
+画像検索：0クリック、54表示（前週61）、CTR 0%、平均順位64.50（前週63.20）。
 Discover・Google News・ニュース検索：いずれも両期間0クリック・0表示。
 
 ## Week over Week
 
-- Webクリック-34.3%、表示回数-34.0%、CTRはほぼ横ばい。
-- GA4 Organic Searchは71→44、セッション124→77、表示回数153→111。
-- MATSURIのOrganic流入は-38.0%、表示回数は-20.1%。
-- TOOLSは19→4表示、Organic流入は0。少数のため絶対数で記録。
-- 平均エンゲージメント時間は34.26→66.22秒/アクティブユーザー。
+- Webクリック-39.1%、表示回数-0.1%、CTRは約0.36pt低下。
+- GA4 Organic Searchは44→28、セッション77→52、表示回数111→88。
+- MATSURIのOrganic流入は-36.4%、表示回数は-22.4%。
+- TOOLSは4→2表示、Organic流入は0。少数のため絶対数で記録。
+- 平均エンゲージメント時間は66.22→47.08秒/アクティブユーザー。
 
 ## Top Pages
 
@@ -96,16 +96,16 @@ Discover・Google News・ニュース検索：いずれも両期間0クリック
 
 | ページ | クリック | 表示回数 |
 |---|---:|---:|
-| /matsuri/festivals/tochigi-aki-matsuri/ | 3 | 374 |
-| /matsuri/festivals/tatebayashi-matsuri/ | 2 | 26 |
-| /matsuri/festivals/chichibu-ryusei-matsuri/ | 1 | 11 |
-| /matsuri/festivals/chichibu-yomatsuri/ | 1 | 10 |
-| /matsuri/festivals/fukaya-matsuri/ | 1 | 3 |
-| /matsuri/festivals/fukudomi-jinja-okunchi/ | 1 | 11 |
-| /matsuri/festivals/honjo-matsuri/ | 1 | 8 |
-| /matsuri/festivals/iizaka-kenka-matsuri/ | 1 | 6 |
-| /matsuri/festivals/inazume-jinja-aki-reitaisai/ | 1 | 6 |
-| /matsuri/festivals/kisarazu-gion/ | 1 | 3 |
+| /matsuri/features/night/ | 2 | 7 |
+| /matsuri/festivals/chichibu-yomatsuri/ | 2 | 19 |
+| /matsuri/festivals/utano-aki-matsuri/ | 2 | 23 |
+| /matsuri/features/mikoshi/ | 1 | 62 |
+| /matsuri/festivals/kamifukawa-daimokutate/ | 1 | 1 |
+| /matsuri/festivals/kumagaya-uchiwa-matsuri/ | 1 | 1 |
+| /matsuri/festivals/kure-kameyama-jinja-aki-matsuri/ | 1 | 29 |
+| /matsuri/festivals/nada-kenka-matsuri/ | 1 | 44 |
+| /matsuri/festivals/numata-matsuri/ | 1 | 7 |
+| /matsuri/months/november/ | 1 | 2 |
 
 ### Google Organic Landing Pages
 
@@ -113,52 +113,52 @@ Google単独（sessionSource=google、Organic Search）：
 
 | 指標 | 今週 | 前週 | 差分 | 増減率 |
 |---|---:|---:|---:|---:|
-| セッション | 27 | 36 | -9 | -25.0% |
-| アクティブユーザー | 24 | 33 | -9 | -27.3% |
-| 新規ユーザー | 24 | 33 | -9 | -27.3% |
+| セッション | 15 | 27 | -12 | -44.4% |
+| アクティブユーザー | 14 | 24 | -10 | -41.7% |
+| 新規ユーザー | 14 | 24 | -10 | -41.7% |
 
 | ランディングページ | 表示回数 | ユーザー | エンゲージメント時間（合計秒） |
 |---|---:|---:|---:|
-| /matsuri/festivals/tochigi-aki-matsuri/ | 10 | 6 | 99 |
-| /matsuri/festivals/fukudomi-jinja-okunchi/ | 3 | 1 | 16 |
-| /matsuri/festivals/kiryu-yagibushi-matsuri/ | 3 | 1 | 8 |
-| /matsuri/festivals/tatebayashi-matsuri/ | 3 | 2 | 77 |
-| /matsuri/prefectures/saga/ | 3 | 1 | 36 |
-| /matsuri/festivals/asuke-matsuri/ | 1 | 1 | 0 |
-| /matsuri/festivals/chichibu-ryusei-matsuri/ | 1 | 1 | 3 |
-| /matsuri/festivals/chichibu-yomatsuri/ | 1 | 1 | 22 |
-| /matsuri/festivals/fukaya-matsuri/ | 1 | 1 | 2 |
-| /matsuri/festivals/honjo-matsuri/ | 1 | 1 | 16 |
+| /matsuri/festivals/chichibu-yomatsuri/ | 4 | 2 | 76 |
+| /matsuri/festivals/utano-aki-matsuri/ | 3 | 2 | 24 |
+| /matsuri/features/night/ | 2 | 1 | 53 |
+| /matsuri/festivals/chichibu-ryusei-matsuri/ | 2 | 2 | 0 |
+| /matsuri/features/mikoshi/ | 1 | 1 | 17 |
+| /matsuri/festivals/kumagaya-uchiwa-matsuri/ | 1 | 1 | 0 |
+| /matsuri/festivals/kure-kameyama-jinja-aki-matsuri/ | 1 | 1 | 11 |
+| /matsuri/festivals/nada-kenka-matsuri/ | 1 | 1 | 8 |
+| /matsuri/festivals/nakahata-hachimansha-omanto-matsuri/ | 1 | 1 | 45 |
+| /matsuri/festivals/numata-matsuri/ | 1 | 1 | 10 |
 
 ## Top Queries
 
 | Webクエリ | クリック | 表示回数 |
 |---|---:|---:|
-| 七 久里 神社秋季祭典 2026 | 1 | 2 |
-| 延岡 花火大会 | 1 | 1 |
-| 松川提灯祭り | 1 | 1 |
-| 栃木市秋祭り | 1 | 1 |
-| 津山 イベント | 1 | 3 |
-| 飯坂けんか祭り 2026 | 1 | 2 |
-| 館林 祭り2026 | 1 | 3 |
-| 館林祭り2026 | 1 | 4 |
-| 10 月 行事 | 0 | 1 |
-| 10 月の行事 | 0 | 1 |
+| 神輿 祭り | 1 | 3 |
+| 茨城県 祭り一覧 | 1 | 2 |
+| 菟田野 秋祭り 2026 | 1 | 2 |
+| 10 月 の 行事 | 0 | 1 |
+| 10 月 祭り | 0 | 1 |
+| 10 月行事 | 0 | 1 |
+| 10月 神社 祭り | 0 | 1 |
+| 10月 祭り | 0 | 1 |
+| 10月行事 | 0 | 1 |
+| 11月 | 0 | 1 |
 
 匿名化と上位10件の制限により、クエリ合計は全体に一致しない。
 
 ## New Signals
 
-- 館林まつりページが26表示・2クリックで今週上位ページに登場。
-- 秩父夜祭ページが10表示・1クリックで今週上位ページに登場。
-- TOOLSのrayban-metaが4表示。過去にも反応があり、初反応とはしない。
+- 秩父夜祭ページは10→19表示、1→2クリック。絶対数は小さい。
+- 夜祭り特集と菟田野秋祭りページがそれぞれ2クリックで今週上位ページに現れた。
+- TOOLSのrayban-metaが2表示。過去にも反応があり、初反応とはしない。
 - 初表示クエリ・初クリックページは上位10件だけでは確定できない。動画検索で伸びたページはなかった。
 
 ## Watch
 
-- SCクリック35→23、GA4 Organic Search 71→44と検索流入が減少。
-- 栃木秋祭りは1,129→374表示、14→3クリック。
-- サイト全体の平均順位は14.49→20.14。個別クエリの順位変化を示すものではない。
+- SC表示回数は2,520→2,518とほぼ横ばいの一方、クリック23→14と減少。
+- 11月24日は348表示・0クリック。週内の日別クリックは0〜4件と小規模。
+- Google単独Organicセッション27→15とSCクリック23→14は同方向。定義は異なる。
 - 内部除外の現在状態と不自然なアクセスの有無は今回の集計値だけでは判定できない。
 
 ## Product Status
@@ -167,52 +167,52 @@ Google単独（sessionSource=google、Organic Search）：
 
 Flat
 
-Organic流入は0→0、表示回数は19→4。
-rayban-metaの4表示で、絶対数は小さい。
+Organic流入は0→0、表示回数は4→2。
+rayban-metaの2表示で、絶対数は小さい。
 
 ### MATSURI
 
 Investigate
 
-SCクリック35→23、Organic流入71→44、GA4表示回数134→107と減少。
-検索上位ページの入れ替わりと減少の継続性を観測する状態。
+SCクリック23→14、Organic流入44→28、GA4表示回数107→83と減少。
+表示回数はほぼ横ばいでCTRが低下し、推移を観測する状態。
 
 ## PM Review Candidates
 
-- SC・GA4検索流入の減少と平均順位低下の継続確認。
-- 栃木秋祭りの減少と秩父夜祭等への反応の推移を確認。
+- SC表示横ばいに対するクリック・CTR低下の継続確認。
+- 秩父夜祭等の小規模な検索反応の推移を確認。
 - 内部トラフィック除外の現状確認。
 
 ## Data Notes
 
 - 正本を全文読み、指定スクリプトで両期間を取得。全6カテゴリでerror:null。
-- SC dataState:finalの日別データで最新確定日11月20日を確認。GA4も同じ7日間。
+- SC dataState:finalの日別データで最新確定日11月27日を確認。GA4も同じ7日間。
 - スクリプトのga4_google_organicは全Organic Search。Google単独は追加のsessionSource=googleフィルタで取得した。
 - 平均エンゲージメント時間はuserEngagementDuration÷activeUsers。averageSessionDurationは使用していない。
 - Googleランディングページ表の時間はuserEngagementDurationの合計秒。表示回数はランディングページに紐づくセッション内の表示で、当該ページ自体のPVとは異なる。
 - MATSURI限定SC値はpageにhttps://vigorlab.net/matsuri/を含む条件で取得。ページ集計のためサイト全体のプロパティ集計と表示回数が異なる。
 - 画像・Discover・Google News・ニュースはAPIの集計クエリで追加取得した。
 - 内部トラフィック除外の現在状態は未確認。以前の「除外・テスト」を参考情報として記載。
-- 開始時mainはorigin/mainより3コミット遅れ、未追跡の下書き・調査ファイルあり。対象と重ならないことを確認しfast-forward同期。
-- Roadmapは直近4保存レポート（11/1、11/8、11/15、今回）合計。暦月実績や月間ユニークユーザーそのものではない。
+- 開始時mainはorigin/mainより12コミット遅れ、Analytics以外に未コミット変更・未追跡ファイルあり。対象と重ならないことを確認しfast-forward同期。
+- Roadmapは直近4保存レポート（11/8、11/15、11/22、今回）合計。暦月実績や月間ユニークユーザーそのものではない。
 
 ## Roadmap進捗
 
 | 指標 | 今月換算値 | 目標（H2 2026末） | 達成率 |
 |---|---:|---:|---:|
-| 月間PV | 847（直近4レポート合計） | 1万〜3万 | 8.5% |
-| 月間UU | 575（直近4レポート合計） | 6千〜2万 | 9.6% |
+| 月間PV | 611（直近4レポート合計） | 1万〜3万 | 6.1% |
+| 月間UU | 424（直近4レポート合計） | 6千〜2万 | 7.1% |
 
 ## Next Actions
 
 ### TOOLS
 
-4表示の小規模な反応と内部除外状態の継続観察を推奨。
+2表示の小規模な反応と内部除外状態の継続観察を推奨。
 
 ### MATSURI
 
-検索・Organic流入の減少と上位ページの入れ替わりの継続観察を推奨。
+検索・Organic流入の減少と秩父夜祭等の小規模な反応の継続観察を推奨。
 
 ### LAB全体
 
-CTR・平均順位の推移と内部アクセス混入の可能性の確認をレビュー候補として推奨。
+CTRの推移と内部アクセス混入の可能性の確認をレビュー候補として推奨。
