@@ -183,7 +183,8 @@
       "memo": "市公式と駅周辺の動画・画像を直接確認。候補は街歩き中心の長尺で、画像も祭りを示さず見送り。"
     },
     { "slug": "aki-noryo-shiminsai", "lane": "1", "reason": "背景と動画が未設定で素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-11-29", "result": "added-image", "memo": "踊りのパレード画像を採用。動画は単一チームの演舞のため見送り。" },
-    { "slug": "akkeshi-natsu-matsuri", "lane": "1", "reason": "背景と動画が未設定で素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "素材調査待ち" },
-    { "slug": "akune-midokoi-matsuri", "lane": "1", "reason": "背景と動画が未設定で素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "素材調査待ち" }
+    { "slug": "ayabe-minatsuki-matsuri", "lane": "1", "reason": "背景と動画が未設定で素材調査履歴なし", "status": "in_progress", "lastTouchedOn": "2026-11-29", "result": null, "memo": "観光協会の祭り紹介を直接確認。埋込動画の投稿者・内容・画像を次回直接確認する。" },
+    { "slug": "akkeshi-natsu-matsuri", "lane": "2", "reason": "背景と動画が未設定で前回素材調査から4週間以上経過", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "素材再調査待ち" },
+    { "slug": "akune-midokoi-matsuri", "lane": "2", "reason": "背景と動画が未設定で前回素材調査から4週間以上経過", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "素材再調査待ち" }
   ]
 }
