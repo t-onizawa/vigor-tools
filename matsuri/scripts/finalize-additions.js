@@ -2,7 +2,7 @@
 // 新規祭り追加の機械的な後処理をまとめる（LLM不要）。
 //
 //   node matsuri/scripts/finalize-additions.js prepare <slug...> [--date YYYY-MM-DD]
-//     commit前：静的コンテンツ生成 → ハブ・検索インデックス再生成 → sitemap.xml追記（既存は重複追記しない）
+//     commit前：静的コンテンツ生成 → ハブ・検索インデックス再生成 → sitemap.xml追記（祭りページ＋都道府県ハブ。既存は重複追記しない）→ sitemap未掲載ページの警告
 //     → 反映確認。1つでも失敗すれば終了コード1。
 //   node matsuri/scripts/finalize-additions.js notify <slug...> [--urls <url>...]
 //     push・Pages反映後：本番が200のURLだけをIndexNowへ一括通知する。失敗しても公開には影響しない（終了コード0）。
@@ -69,8 +69,38 @@ function appendSitemap(slugs, date) {
     xml = xml.replace("</urlset>", `${entry}</urlset>`);
     added.push(loc);
   });
+  // 都道府県ハブ（新しい県が増えると自動生成される）。既存ハブと同じテンプレートで追記する
+  fs.readdirSync(path.join(MATSURI, "prefectures"), { withFileTypes: true })
+    .filter((d) => d.isDirectory() && fs.existsSync(path.join(MATSURI, "prefectures", d.name, "index.html")))
+    .forEach((d) => {
+      const loc = `${ORIGIN}/matsuri/prefectures/${d.name}/`;
+      if (xml.includes(`<loc>${loc}</loc>`)) return;
+      const entry = `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${date}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>\n`;
+      xml = xml.replace("</urlset>", `${entry}</urlset>`);
+      added.push(loc);
+    });
   if (added.length) fs.writeFileSync(SITEMAP, xml);
   return added;
+}
+
+// 実在するのにsitemapに無いページを検出する（警告のみ。自動追記はしない）。
+// 利用者ごとの内容を出す favorites はインデックス不要なので除外。
+const SITEMAP_EXEMPT = new Set([`${ORIGIN}/matsuri/favorites/`]);
+function findUnlistedPages() {
+  const xml = fs.readFileSync(SITEMAP, "utf8");
+  const found = [];
+  const walk = (dir) => {
+    fs.readdirSync(dir, { withFileTypes: true }).forEach((e) => {
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) return walk(full);
+      if (e.name !== "index.html") return;
+      const rel = path.relative(MATSURI, path.dirname(full)).split(path.sep).filter(Boolean).join("/");
+      const url = `${ORIGIN}/matsuri/${rel ? `${rel}/` : ""}`;
+      if (!SITEMAP_EXEMPT.has(url) && !xml.includes(`<loc>${url}</loc>`)) found.push(url);
+    });
+  };
+  walk(MATSURI);
+  return found.sort();
 }
 
 function verifyPrepared(slugs) {
@@ -110,6 +140,11 @@ function prepare(slugs, opts) {
     console.error(`[finalize] NG ${problems.length}件`);
     problems.forEach((p) => console.error(`  - ${p}`));
     return 1;
+  }
+  const unlisted = findUnlistedPages();
+  if (unlisted.length) {
+    console.warn(`[finalize] WARN: 実在するのに sitemap.xml に無いページ ${unlisted.length}件（要確認・追記は手動）`);
+    unlisted.forEach((u) => console.warn(`  - ${u}`));
   }
   console.log(`[finalize] OK: ${slugs.length}件の静的化・ハブ・検索インデックス・sitemap・canonical/JSON-LD を確認`);
   return 0;
