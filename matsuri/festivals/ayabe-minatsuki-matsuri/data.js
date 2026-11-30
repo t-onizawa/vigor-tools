@@ -21,7 +21,15 @@ const FESTIVAL = {
     "mapReference": null,
     "highlightComment": "由良川の川面に灯籠の光が流れ、夜空には花火が開く。市民が参加する踊りとともに、綾部の夏の一日を彩る祭り。",
     "atmosphereMedia": [],
-    "backgroundImage": null,
+    "backgroundImage": {
+      "type": "youtube",
+      "contentId": "bmrLw7hBF7Q",
+      "sourceUrl": "https://www.youtube.com/watch?v=bmrLw7hBF7Q",
+      "publisher": "綾部市観光協会",
+      "publisherType": "tourism",
+      "checkedDate": "2026-11-30",
+      "note": "優先度1。2017年の祭りの花火を写した現地実写。"
+    },
     "confirmation": {
       "verified": true,
       "confirmedDate": "2026-10-29",
