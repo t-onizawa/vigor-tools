@@ -1,0 +1,5 @@
+const FESTIVAL = {
+  id: "wakaura-tenmangu-natsumatsuri", name: "和歌浦天満宮 夏祭", officialName: "和歌浦天満宮 夏祭", prefecture: "和歌山県", city: "和歌山市", areaTag: "wakayama",
+  constantInfo: { schedulePattern: "例年7月24日・25日ごろ", features: { hasDashi: null, hasMikoshi: null, hasDanceOnDashi: null, hasParade: null, highlightTime: "both", hayashiNote: "宵宮と夏祭が行われ、無病息災を祈って輪くぐりが行われる。" }, access: { nearestStation: "和歌山バス和歌浦口から徒歩約20分" }, mapReference: null, highlightComment: "和歌浦天満宮で、無病息災を願い輪くぐりが行われる夏祭。", atmosphereMedia: [], backgroundImage: null, confirmation: { verified: true, confirmedDate: "2026-12-01", sources: ["https://www.wakayama-kanko.or.jp/events/detail_3693.html", "https://www.city.wakayama.wakayama.jp/kankou/nenkangyoji/index.html"] } },
+  yearlyInfo: [{ year: 2026, eventStatus: "ended", dates: ["2026-07-24", "2026-07-25"], access: { hasParking: true, parkingNote: "神社駐車場は夏祭時に無料で利用可能と案内されています。" }, confirmation: { confirmedDate: "2026-12-01", sources: ["https://www.wakayama-kanko.or.jp/events/detail_3693.html", "https://www.city.wakayama.wakayama.jp/kankou/nenkangyoji/index.html"], note: "県観光公式は24日の宵宮と25日の夏祭を案内。開催日経過のため終了。" }, schedule: [] }]
+};

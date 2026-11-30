@@ -3136,4 +3136,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/wakaura-tenmangu-natsumatsuri/</loc>
+    <lastmod>2026-12-01</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/kimiidera-sennichi-mairi/</loc>
+    <lastmod>2026-12-01</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
 </urlset>

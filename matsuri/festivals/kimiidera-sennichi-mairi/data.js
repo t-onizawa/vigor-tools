@@ -1,0 +1,5 @@
+const FESTIVAL = {
+  id: "kimiidera-sennichi-mairi", name: "紀三井寺 千日詣", officialName: "紀三井寺 千日詣", prefecture: "和歌山県", city: "和歌山市", areaTag: "wakayama",
+  constantInfo: { schedulePattern: "毎年8月9日", features: { hasDashi: null, hasMikoshi: null, hasDanceOnDashi: null, hasParade: null, highlightTime: "night", hayashiNote: "龍宮乙姫龍灯献上行脚と福棒投げが行われる。雨天時は行脚を中止し本堂で龍灯を献上する。" }, access: { nearestStation: "JR紀三井寺駅" }, mapReference: null, highlightComment: "龍宮乙姫にまつわる言い伝えを伝える龍灯献上行脚と福棒投げが見どころ。", atmosphereMedia: [], backgroundImage: null, confirmation: { verified: true, confirmedDate: "2026-12-01", sources: ["https://www.kimiidera.com/sennichi/", "https://wave.pref.wakayama.lg.jp/news/file/44580_0.pdf", "https://www.kimiidera.com/access/"] } },
+  yearlyInfo: [{ year: 2026, eventStatus: "ended", dates: ["2026-08-09"], access: { hasParking: null, parkingNote: "祭り当日の駐車場は公式情報で未確認です。" }, confirmation: { confirmedDate: "2026-12-01", sources: ["https://wave.pref.wakayama.lg.jp/news/file/44580_0.pdf", "https://www.kimiidera.com/sennichi/"], note: "県の2026年度行事予定表で8月9日を確認。開催日経過のため終了。" }, schedule: [] }]
+};

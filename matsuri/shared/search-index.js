@@ -3478,5 +3478,21 @@ const SEARCH_INDEX = [
     "prefecture": "沖縄県",
     "city": "伊是名村",
     "firstDate": "2026-09-26"
+  },
+  {
+    "slug": "wakaura-tenmangu-natsumatsuri",
+    "name": "和歌浦天満宮 夏祭",
+    "officialName": "和歌浦天満宮 夏祭",
+    "prefecture": "和歌山県",
+    "city": "和歌山市",
+    "firstDate": "2026-07-24"
+  },
+  {
+    "slug": "kimiidera-sennichi-mairi",
+    "name": "紀三井寺 千日詣",
+    "officialName": "紀三井寺 千日詣",
+    "prefecture": "和歌山県",
+    "city": "和歌山市",
+    "firstDate": "2026-08-09"
   }
 ];
