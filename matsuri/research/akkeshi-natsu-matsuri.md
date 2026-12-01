@@ -1,5 +1,10 @@
 # 厚岸夏まつり 調査記録
 
+## 2026-12-01 素材調査
+
+- 背景採用： https://www.youtube.com/watch?v=EWwh387a-cE と https://i.ytimg.com/vi/EWwh387a-cE/hqdefault.jpg を直接確認。投稿者「はじけるグレープソーダ」、登録者200人、3分4秒、5992回視聴（確認時）。厚岸夏まつりの地区競演で獅子舞と山車を写した文字オーバーレイのない実写で、優先度1。
+- 動画は地区の一場面のため祭り全体を表す代表動画として見送り。 https://www.youtube.com/watch?v=869pTh8sai4 は投稿者「お祭り🪭じゅんちゃんTV📺〜厚岸夏祭りの動画〜」、10分35秒で、自治会の一場面を扱う。 https://i.ytimg.com/vi/869pTh8sai4/hqdefault.jpg は道路の人が主で祭りの主役が判別しにくいため背景には見送る。
+
 ## 2026-11-30 素材再調査（途中）
 
 - 厚岸町公式 https://www.akkeshi-town.jp/kanko/event/summer/ を直接確認。二人獅子と笛・太鼓のお囃子が祭りの特徴。
