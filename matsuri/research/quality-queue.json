@@ -185,6 +185,6 @@
     { "slug": "aki-noryo-shiminsai", "lane": "1", "reason": "背景と動画が未設定で素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-11-29", "result": "added-image", "memo": "踊りのパレード画像を採用。動画は単一チームの演舞のため見送り。" },
     { "slug": "ayabe-minatsuki-matsuri", "lane": "1", "reason": "背景と動画が未設定で素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-11-30", "result": "added-image", "memo": "観光協会動画の花火画像を背景に採用。動画自体は複数要素を確認できず見送り。" },
     { "slug": "akkeshi-natsu-matsuri", "lane": "2", "reason": "背景と動画が未設定で前回素材調査から4週間以上経過", "status": "done", "lastTouchedOn": "2026-12-01", "result": "added-image", "memo": "地区競演の獅子舞と山車の画像を採用。動画は一地区の演舞のため見送り。" },
-    { "slug": "akune-midokoi-matsuri", "lane": "2", "reason": "背景と動画が未設定で前回素材調査から4週間以上経過", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "素材再調査待ち" }
+    { "slug": "akune-midokoi-matsuri", "lane": "2", "reason": "背景と動画が未設定で前回素材調査から4週間以上経過", "status": "in_progress", "lastTouchedOn": "2026-12-01", "result": null, "memo": "県観光連盟の祭り案内を確認。花火動画候補と画像を直接確認する。" }
   ]
 }
