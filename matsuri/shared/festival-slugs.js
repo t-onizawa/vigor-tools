@@ -79,3 +79,4 @@ FESTIVAL_SLUGS.push("sanbe-matsuri");
 FESTIVAL_SLUGS.push("shingu-aki-matsuri");
 FESTIVAL_SLUGS.push("izena-nakada-honensai");
 FESTIVAL_SLUGS.push("wakaura-tenmangu-natsumatsuri", "kimiidera-sennichi-mairi");
+FESTIVAL_SLUGS.push("konan-aki-matsuri");

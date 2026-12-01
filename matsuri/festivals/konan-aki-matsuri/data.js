@@ -1,0 +1,5 @@
+const FESTIVAL = {
+  id: "konan-aki-matsuri", name: "湖南市秋まつり", officialName: "湖南市秋まつり", prefecture: "滋賀県", city: "湖南市", areaTag: "shiga",
+  constantInfo: { schedulePattern: "例年11月ごろ", features: { hasDashi: null, hasMikoshi: null, hasDanceOnDashi: null, hasParade: null, highlightTime: "day", hayashiNote: "石部太鼓保存会の演奏や交流都市の出店などが行われる。" }, access: { nearestStation: "JR甲西駅からコミュニティバスでイオンタウン湖南へ" }, mapReference: null, highlightComment: "石部太鼓の演奏や駕籠かきレース、交流都市の出店が楽しめる。", atmosphereMedia: [], backgroundImage: null, confirmation: { verified: true, confirmedDate: "2026-12-02", sources: ["https://www.burari-konan.jp/kanko/event/post_72/", "https://www.city.shiga-konan.lg.jp/material/files/group/1/kouhoukonan202611_zen1.pdf", "https://kocopia.jp/about"] } },
+  yearlyInfo: [{ year: 2026, eventStatus: "ended", dates: ["2026-11-23"], access: { hasParking: true, parkingNote: "観光協会は普通車約1,500台分を案内しています。" }, confirmation: { confirmedDate: "2026-12-02", sources: ["https://www.burari-konan.jp/kanko/event/post_72/", "https://www.city.shiga-konan.lg.jp/material/files/group/1/kouhoukonan202611_zen1.pdf"], note: "湖南市三大まつり実行委員会主催。ここぴあ周年祭は同日開催の別イベントとして扱う。" }, schedule: [] }]
+};

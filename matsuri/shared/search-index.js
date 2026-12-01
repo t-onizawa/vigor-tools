@@ -3494,5 +3494,13 @@ const SEARCH_INDEX = [
     "prefecture": "和歌山県",
     "city": "和歌山市",
     "firstDate": "2026-08-09"
+  },
+  {
+    "slug": "konan-aki-matsuri",
+    "name": "湖南市秋まつり",
+    "officialName": "湖南市秋まつり",
+    "prefecture": "滋賀県",
+    "city": "湖南市",
+    "firstDate": "2026-11-23"
   }
 ];
