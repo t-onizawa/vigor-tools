@@ -1,5 +1,12 @@
 # 阿久根みどこい祭り 調査記録
 
+## 2026-12-02 素材調査（見送り確定）
+
+- 祭りの一次情報として鹿児島県観光連盟 https://www.kagoshima-kankou.com/event/52271 を直接確認。パレード・踊り・花火を含む。
+- 画像候補 https://i.ytimg.com/vi/ERdzmtMYr7w/hqdefault.jpg を直接確認。縦映像の両脇に同じ花火を暗く複製した構図で、横長ヒーローに適さないため見送り。
+- 画像候補 https://i.ytimg.com/vi/A_zCCAh1uq0/hqdefault.jpg と0〜3.jpgを直接確認。デフォルトと0は大きな文字が花火を覆い、1は食事、2・3は暗く小さい花火で、背景用途に適さず見送り。
+- 動画候補 https://www.youtube.com/watch?v=ERdzmtMYr7w は投稿者Go!Go! やす旅チャンネル、31秒・486回視聴。 https://www.youtube.com/watch?v=A_zCCAh1uq0 は同投稿者、21分59秒・192回視聴（いずれも確認時）。両方とも花火中心でパレード・踊りなど複数要素を代表しないため見送り。後者は長尺記録でもある。
+
 ## 2026-12-01 素材再調査（途中）
 
 - 鹿児島県観光連盟の祭り紹介 https://www.kagoshima-kankou.com/event/52271 を直接確認。2026年は秋に集約され、パレード・ハンヤ総踊り・花火を含む。
