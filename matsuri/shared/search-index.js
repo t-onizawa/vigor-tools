@@ -3502,5 +3502,13 @@ const SEARCH_INDEX = [
     "prefecture": "滋賀県",
     "city": "湖南市",
     "firstDate": "2026-11-23"
+  },
+  {
+    "slug": "kagoshima-jingu-hamakudari",
+    "name": "鹿児島神宮 浜下り神幸祭",
+    "officialName": "鹿児島神宮 浜下り神幸祭",
+    "prefecture": "鹿児島県",
+    "city": "霧島市",
+    "firstDate": "2026-10-17"
   }
 ];

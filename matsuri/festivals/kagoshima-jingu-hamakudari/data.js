@@ -1,0 +1,5 @@
+const FESTIVAL = {
+  id: "kagoshima-jingu-hamakudari", name: "鹿児島神宮 浜下り神幸祭", officialName: "鹿児島神宮 浜下り神幸祭", prefecture: "鹿児島県", city: "霧島市", areaTag: "kagoshima",
+  constantInfo: { schedulePattern: "例年10月第3土・日曜日", features: { hasDashi: null, hasMikoshi: true, hasDanceOnDashi: null, hasParade: true, highlightTime: "day", hayashiNote: "神輿を中心とする御神幸行列が鹿児島神宮と浜之市御旅所の間を往復する。" }, access: { nearestStation: "JR日豊本線 隼人駅から鹿児島神宮まで徒歩約10分" }, mapReference: null, highlightComment: "神輿と鎧兜姿の武者らによる御神幸行列が、神宮と浜之市を往復する。", atmosphereMedia: [], backgroundImage: null, confirmation: { verified: true, confirmedDate: "2026-12-03", sources: ["https://kagoshima-jingu.jp/gyouji.php", "https://www.kagoshima-kankou.com/event/20455"] } },
+  yearlyInfo: [{ year: 2026, eventStatus: "ended", dates: ["2026-10-17", "2026-10-18"], access: { hasParking: true, parkingNote: "県観光公式は神宮350台・浜之市100台を案内しています。" }, confirmation: { confirmedDate: "2026-12-03", sources: ["https://kagoshima-jingu.jp/gyouji.php", "https://www.kagoshima-kankou.com/event/20455"], note: "10月17日のお下りと18日のお上りを対象とする。既掲載の春の初午祭とは別の神幸祭。" }, schedule: [] }]
+};
