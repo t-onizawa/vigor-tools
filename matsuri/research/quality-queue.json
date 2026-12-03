@@ -186,7 +186,7 @@
     { "slug": "ayabe-minatsuki-matsuri", "lane": "1", "reason": "背景と動画が未設定で素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-11-30", "result": "added-image", "memo": "観光協会動画の花火画像を背景に採用。動画自体は複数要素を確認できず見送り。" },
     { "slug": "akkeshi-natsu-matsuri", "lane": "2", "reason": "背景と動画が未設定で前回素材調査から4週間以上経過", "status": "done", "lastTouchedOn": "2026-12-01", "result": "added-image", "memo": "地区競演の獅子舞と山車の画像を採用。動画は一地区の演舞のため見送り。" },
     { "slug": "akune-midokoi-matsuri", "lane": "2", "reason": "背景と動画が未設定で前回素材調査から4週間以上経過", "status": "done", "lastTouchedOn": "2026-12-02", "result": "rejected-all", "memo": "県観光連盟と花火動画・画像を直接確認。画像は構図・文字等、動画は花火のみのため見送り。" },
-    { "slug": "fukushima-inari-jinja-reitaisai", "lane": "1", "reason": "背景と動画が未設定で素材調査履歴なし", "status": "in_progress", "lastTouchedOn": "2026-12-02", "result": null, "memo": "観光協会の例大祭案内を確認。連山車の動画候補と画像を直接確認する。" },
+    { "slug": "fukushima-inari-jinja-reitaisai", "lane": "1", "reason": "背景と動画が未設定で素材調査履歴なし", "status": "in_progress", "lastTouchedOn": "2026-12-03", "result": null, "memo": "連山車の動画3件と画像の一部を直接確認。各候補の全フレーム・動画基準を確認して採否を決める。" },
     { "slug": "hagiwara-tenjinsha-natsumatsuri", "lane": "1", "reason": "背景と動画が未設定で素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "素材調査待ち" },
     { "slug": "hikari-suo-hashiramatsu", "lane": "1", "reason": "背景と動画が未設定で素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "素材調査待ち" }
   ]
