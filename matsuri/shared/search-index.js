@@ -3510,5 +3510,13 @@ const SEARCH_INDEX = [
     "prefecture": "鹿児島県",
     "city": "霧島市",
     "firstDate": "2026-10-17"
+  },
+  {
+    "slug": "ikiiki-yashiro-mura-matsuri",
+    "name": "いきいき社むらまつり",
+    "officialName": "いきいき社むらまつり",
+    "prefecture": "鳥取県",
+    "city": "鳥取市",
+    "firstDate": "2026-11-15"
   }
 ];
