@@ -188,6 +188,6 @@
     { "slug": "akune-midokoi-matsuri", "lane": "2", "reason": "背景と動画が未設定で前回素材調査から4週間以上経過", "status": "done", "lastTouchedOn": "2026-12-02", "result": "rejected-all", "memo": "県観光連盟と花火動画・画像を直接確認。画像は構図・文字等、動画は花火のみのため見送り。" },
     { "slug": "fukushima-inari-jinja-reitaisai", "lane": "1", "reason": "背景と動画が未設定で素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-04", "result": "rejected-all", "memo": "連山車の動画・画像3候補を直接確認。動画は単一行事、画像は文字・構図または小さい画質のため見送り。" },
     { "slug": "hagiwara-tenjinsha-natsumatsuri", "lane": "1", "reason": "背景と動画が未設定で素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-04", "result": "added-image", "memo": "神輿と山車が写る文字なし画像を採用。動画は出発場面または長時間記録のため見送り。" },
-    { "slug": "hikari-suo-hashiramatsu", "lane": "1", "reason": "背景と動画が未設定で素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "素材調査待ち" }
+    { "slug": "hikari-suo-hashiramatsu", "lane": "1", "reason": "背景と動画が未設定で素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-04", "result": "rejected-all", "memo": "光市公式案内と地域メディアの動画・画像を直接確認。動画は長尺、画像は背景文字重なりとフレーム画質のため見送り。" }
   ]
 }
