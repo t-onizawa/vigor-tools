@@ -82,3 +82,4 @@ FESTIVAL_SLUGS.push("wakaura-tenmangu-natsumatsuri", "kimiidera-sennichi-mairi")
 FESTIVAL_SLUGS.push("konan-aki-matsuri");
 FESTIVAL_SLUGS.push("kagoshima-jingu-hamakudari");
 FESTIVAL_SLUGS.push("ikiiki-yashiro-mura-matsuri");
+FESTIVAL_SLUGS.push("sakurae-ikiiki-matsuri");

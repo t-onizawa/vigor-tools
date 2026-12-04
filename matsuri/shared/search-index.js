@@ -3518,5 +3518,13 @@ const SEARCH_INDEX = [
     "prefecture": "鳥取県",
     "city": "鳥取市",
     "firstDate": "2026-11-15"
+  },
+  {
+    "slug": "sakurae-ikiiki-matsuri",
+    "name": "桜江いきいき祭り",
+    "officialName": "桜江いきいき祭り",
+    "prefecture": "島根県",
+    "city": "江津市",
+    "firstDate": "2026-11-07"
   }
 ];
