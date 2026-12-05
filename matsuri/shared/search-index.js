@@ -3526,5 +3526,21 @@ const SEARCH_INDEX = [
     "prefecture": "島根県",
     "city": "江津市",
     "firstDate": "2026-11-07"
+  },
+  {
+    "slug": "nakatsugawa-roku-saiichi",
+    "name": "秋の中山道六斎市まつり",
+    "officialName": "秋の中山道六斎市まつり",
+    "prefecture": "岐阜県",
+    "city": "中津川市",
+    "firstDate": "2026-11-01"
+  },
+  {
+    "slug": "gifu-park-aki-matsuri",
+    "name": "岐阜公園 秋まつり",
+    "officialName": "岐阜公園 秋まつり",
+    "prefecture": "岐阜県",
+    "city": "岐阜市",
+    "firstDate": "2026-11-14"
   }
 ];
