@@ -21,7 +21,7 @@ const FESTIVAL = {
     "mapReference": null,
     "highlightComment": "提灯をともしただんじりが巡り、祭礼の終盤には加茂川で神輿を見送る。",
     "atmosphereMedia": [],
-    "backgroundImage": null,
+    "backgroundImage": { "type": "youtube", "contentId": "h456BkwZQ2Y", "sourceUrl": "https://www.youtube.com/watch?v=h456BkwZQ2Y", "publisher": "DOT劇団", "publisherType": "individual", "checkedDate": "2026-12-06", "note": "優先度1。2025年の伊曽乃神社祭礼の川入りで、だんじりが川に入る現地実写。" },
     "confirmation": {
       "verified": true,
       "confirmedDate": "2026-11-05",

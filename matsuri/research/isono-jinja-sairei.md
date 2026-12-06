@@ -1,5 +1,11 @@
 # 伊曽乃神社祭礼 調査記録
 
+## 2026-12-06 素材調査
+
+- 西条市公式 https://www.city.saijo.ehime.jp/soshiki/kanko/isonojinja-sairei.html を直接確認。伊曽乃神社祭礼は宮出しから川入り・宮入りまでを含み、他神社の祭礼とは区別する。
+- 背景画像：動画 https://www.youtube.com/watch?v=h456BkwZQ2Y と投稿者 https://www.youtube.com/@DOT421/videos を直接確認。DOT劇団の2025年川入り映像で、チャンネルは継続的に祭礼等を発信。デフォルト画像 https://i.ytimg.com/vi/h456BkwZQ2Y/hqdefault.jpg は文字なしで川に入る複数のだんじりを写す現地実写のため優先度1で採用。
+- 動画は8分54秒で川入りの一場面を扱っており、宮出し等を含む祭礼全体の代表動画としては見送り。
+
 確認日：2026-11-05
 
 ## 一次情報
