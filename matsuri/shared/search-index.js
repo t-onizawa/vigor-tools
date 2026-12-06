@@ -3542,5 +3542,37 @@ const SEARCH_INDEX = [
     "prefecture": "岐阜県",
     "city": "岐阜市",
     "firstDate": "2026-11-14"
+  },
+  {
+    "slug": "minokamo-shimin-matsuri",
+    "name": "みのかも市民まつり",
+    "officialName": "みのかも市民まつり",
+    "prefecture": "岐阜県",
+    "city": "美濃加茂市",
+    "firstDate": "2026-11-14"
+  },
+  {
+    "slug": "gifu-hashima-ekimae-fes",
+    "name": "ぎふ羽島駅前フェス",
+    "officialName": "ぎふ羽島駅前フェス",
+    "prefecture": "岐阜県",
+    "city": "羽島市",
+    "firstDate": "2026-11-07"
+  },
+  {
+    "slug": "sakahogi-chomin-matsuri",
+    "name": "さかほぎ町民まつり",
+    "officialName": "さかほぎ町民まつり",
+    "prefecture": "岐阜県",
+    "city": "加茂郡坂祝町",
+    "firstDate": "2026-11-15"
+  },
+  {
+    "slug": "seki-nishi-aki-no-saiten",
+    "name": "関にし秋の祭典 キウイフルーツ祭り",
+    "officialName": "関にし秋の祭典 キウイフルーツ祭り",
+    "prefecture": "岐阜県",
+    "city": "関市",
+    "firstDate": "2026-11-14"
   }
 ];
