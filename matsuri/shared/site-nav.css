@@ -348,23 +348,30 @@
   top: 14px;
   right: 14px;
   z-index: 3 !important;
-  width: auto;
-  height: auto;
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  color: #ffffff;
-  font-size: 1.9rem;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(26 46 66 / 45%);
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgb(17 17 17 / 18%);
+  color: #1a2e42;
+  font-size: 1.6rem;
 }
 
 .festival-header > .favorite-heart:hover,
 .festival-header > .favorite-heart:focus-visible {
-  background: transparent;
-  outline: 0;
+  background: #fff;
+  outline: 2px solid rgb(38 65 94 / 40%);
+  outline-offset: 2px;
 }
 
 .festival-header > .favorite-heart.is-active {
+  border-color: var(--brand-red);
   color: var(--brand-red);
+}
+
+/* 長い祭り名がハートボタンの下に潜らないよう右側を空ける */
+.festival-header.favorite-heart-anchor h1 {
+  padding-right: 56px;
 }
 
 .favorites-empty {
