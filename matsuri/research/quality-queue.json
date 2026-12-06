@@ -192,7 +192,7 @@
     { "slug": "hita-tenryo-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-05", "result": "added-image", "memo": "西国筋郡代着任行列の文字なし画像を背景に採用。動画は単一行列のため見送り。" },
     { "slug": "ikiiki-yashiro-mura-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-06", "result": "rejected-all", "memo": "市の行事案内と放送番組ページを直接確認。検索候補は別内容で、祭りの画像・動画を直接確認できず見送り。" },
     { "slug": "ishii-noryo-natsu-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-05", "result": "rejected-all", "memo": "町公式案内と花火動画・画像を直接確認。動画は花火のみ、画像は大きな文字または小さく暗いフレームで見送り。" },
-    { "slug": "gifu-park-aki-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "素材調査待ち" },
+    { "slug": "gifu-park-aki-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-06", "result": "rejected-all", "memo": "市の秋まつり案内と地元放送の記事を直接確認。動画候補は夏の別行事で画像・動画とも見送り。" },
     { "slug": "isono-jinja-sairei", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "素材調査待ち" },
     { "slug": "izena-nakada-honensai", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "素材調査待ち" }
   ]
