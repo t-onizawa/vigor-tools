@@ -195,7 +195,7 @@
     { "slug": "gifu-park-aki-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-06", "result": "rejected-all", "memo": "市の秋まつり案内と地元放送の記事を直接確認。動画候補は夏の別行事で画像・動画とも見送り。" },
     { "slug": "isono-jinja-sairei", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-06", "result": "added-image", "memo": "伊曽乃神社祭礼の川入り画像を採用。動画は川入りの一場面のため代表動画として見送り。" },
     { "slug": "izena-nakada-honensai", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "in_progress", "lastTouchedOn": "2026-12-07", "result": null, "memo": "2023年の仲田区豊年祭候補を直接確認。代替フレームは小さく、文字入り画像の表示適否を引き続き検証する。" },
-    { "slug": "gifu-hashima-ekimae-fes", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "素材調査待ち" },
+    { "slug": "gifu-hashima-ekimae-fes", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-07", "result": "rejected-all", "memo": "公式案内と2024年告知動画を直接確認。動画は告知主体で、各画像は地名・文字やチラシが中心のため見送り。" },
     { "slug": "kagoshima-jingu-hamakudari", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "素材調査待ち" }
   ]
 }
