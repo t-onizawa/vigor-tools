@@ -1,5 +1,11 @@
 # 鹿児島神宮 浜下り神幸祭 素材調査
 
+## 2026-12-08 調査途中
+
+- 霧島市公式 https://www.city-kirishima.jp/kirikan/kanko/matsuri/aki.html を直接確認。鹿児島神宮から浜之市港への武者行列である。
+- https://www.youtube.com/watch?v=UW0WXq9cPm4 の動画ページを再確認。投稿は鹿児島ニュースKTS、登録者3.86万人、再生約1021回、長さ5分59秒。祭りの取材であるが、インタビュー・解説と祭りの実映像の比率は未確認であり、動画採否は保留。
+- 次回は報道動画の構成比を確認し、既存候補以外の鮮明な背景画像も探す。前回の https://www.youtube.com/watch?v=PLG1NWCXyiE は旅行・制作映像で、祭り全体の動画として適するか未判定。
+
 ## 2026-12-07 調査途中
 
 - 鹿児島神宮の年中行事 https://kagoshima-jingu.jp/gyouji.php を直接確認。春の初午祭とは区別する。
