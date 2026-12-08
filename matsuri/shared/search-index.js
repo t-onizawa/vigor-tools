@@ -3574,5 +3574,13 @@ const SEARCH_INDEX = [
     "prefecture": "岐阜県",
     "city": "関市",
     "firstDate": "2026-11-14"
+  },
+  {
+    "slug": "kainan-okashi-matsuri",
+    "name": "かいなんお菓子まつり",
+    "officialName": "かいなんお菓子まつり",
+    "prefecture": "和歌山県",
+    "city": "海南市",
+    "firstDate": "2026-10-18"
   }
 ];
