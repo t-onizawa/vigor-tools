@@ -3582,5 +3582,13 @@ const SEARCH_INDEX = [
     "prefecture": "和歌山県",
     "city": "海南市",
     "firstDate": "2026-10-18"
+  },
+  {
+    "slug": "arida-umaimon-matsuri",
+    "name": "有田ふるさとうまいもんまつり",
+    "officialName": "有田ふるさとうまいもんまつり",
+    "prefecture": "和歌山県",
+    "city": "有田市",
+    "firstDate": "2026-10-24"
   }
 ];
