@@ -500,6 +500,28 @@
     aboutLink.href = relativeFile([], "about.html");
     aboutLink.textContent = text.about;
     brand.append(brandLink, taglineEl, aboutLink);
+    if (!isEn) {
+      // 運営者の制作物（SHISHI 01・Creema）への1行リンク。日本語ページのみ
+      const productLine = document.createElement("p");
+      productLine.className = "site-footer-product";
+      const productLink = document.createElement("a");
+      productLink.href = "https://www.creema.jp/item/21631647/detail";
+      productLink.target = "_blank";
+      productLink.rel = "noopener noreferrer";
+      productLink.textContent = "獅子頭の置物『SHISHI 01』をCreemaで見る ↗";
+      productLink.addEventListener("click", () => {
+        const match = location.pathname.match(/\/festivals\/([^/]+)\//);
+        sendGaEvent("shishi_cta_click", {
+          product: "shishi01",
+          placement: "footer",
+          festival_slug: match ? match[1] : "none",
+          link_url: productLink.href,
+          transport_type: "beacon"
+        });
+      });
+      productLine.append("運営者の制作物｜", productLink, "（外部サイト）");
+      brand.append(productLine);
+    }
 
     const makeGroup = (heading, links) => {
       const group = document.createElement("div");

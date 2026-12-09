@@ -1275,3 +1275,84 @@ p {
     display: none;
   }
 }
+
+/* 運営者の制作物カード（SHISHI 01） */
+.shishi-card {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  padding: 14px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.shishi-card img {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.shishi-card-body {
+  min-width: 0;
+}
+
+.shishi-card-body p {
+  margin: 0;
+}
+
+.shishi-card-label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.shishi-card-title {
+  margin: 2px 0 4px !important;
+  color: var(--accent-strong);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.shishi-card-desc {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.shishi-card-deadline {
+  margin: 4px 0 8px !important;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.shishi-card-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 6px 14px;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.shishi-card:hover .shishi-card-button,
+.shishi-card:focus-visible .shishi-card-button {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.shishi-card-ext {
+  margin-left: 8px;
+  color: var(--subtle);
+  font-size: 0.72rem;
+}

@@ -1042,6 +1042,103 @@
     return "91+";
   }
 
+  // 運営者の制作物（SHISHI 01・Creema）のカード。獅子舞が実際に行われる祭りのページだけに出す。
+  // 対象はスラッグの一覧で管理する（祭りデータの形は変えない）。追加・削除はこの一覧を編集する。
+  const SHISHI_CTA = {
+    slugs: [
+      "akkeshi-natsu-matsuri",
+      "asakura-hashigo-jishi",
+      "hanazono-no-sasara",
+      "hanno-matsuri",
+      "ikiiki-yashiro-mura-matsuri",
+      "inazume-jinja-aki-reitaisai",
+      "koromo-matsuri",
+      "oyamazumi-ubusuna-taisai",
+      "takamatsu-usa-hachimangu-aki-reitaisai",
+      "takayama-sanno-matsuri",
+      "tsu-matsuri"
+    ],
+    url: "https://www.creema.jp/item/21631647/detail",
+    // この日（日本時間）まで「お正月に間に合う」表記。翌日から「年明けのお届け」に自動で切り替わる
+    newYearDeadline: "2026-12-20"
+  };
+
+  function renderShishiCta(currentFestival) {
+    if (LOCALE === "en") return;
+    if (!SHISHI_CTA.slugs.includes(currentFestival.id)) return;
+    const anchor = byId("related-festivals-section")
+      || document.querySelector('[data-accordion-section="lodging"]');
+    if (!anchor || document.querySelector(".shishi-card")) return;
+
+    const todayJst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    const beforeDeadline = todayJst <= SHISHI_CTA.newYearDeadline;
+    const deadlineText = beforeDeadline
+      ? "12月20日までのご注文は、お正月に間に合うよう発送します。"
+      : "ご注文は年明けのお届けになります。";
+    const commonParams = {
+      product: "shishi01",
+      placement: "card",
+      festival_slug: currentFestival.id,
+      festival_name: festivalName,
+      prefecture: currentFestival.prefecture || "",
+      deadline_status: beforeDeadline ? "before" : "after",
+      transport_type: "beacon"
+    };
+
+    const card = document.createElement("a");
+    card.className = "shishi-card";
+    card.href = SHISHI_CTA.url;
+    card.target = "_blank";
+    card.rel = "noopener noreferrer";
+    card.setAttribute("aria-label", "獅子頭の置物 SHISHI 01をCreemaで見る（外部サイト・運営者の制作物）");
+
+    const img = document.createElement("img");
+    img.src = `${sharedBasePath}/brand/shishi01.jpg`;
+    img.alt = "";
+    img.width = 84;
+    img.height = 84;
+    img.loading = "lazy";
+
+    const body = document.createElement("div");
+    body.className = "shishi-card-body";
+    const parts = [
+      ["p", "shishi-card-label", "運営者の制作物｜獅子舞の祭りがお好きな方へ"],
+      ["p", "shishi-card-title", "獅子頭の置物 SHISHI 01"],
+      ["p", "shishi-card-desc", "3Dプリントの獅子頭と専用収納箱。正月飾り・縁起物に。¥6,800（受注生産）"],
+      ["p", "shishi-card-deadline", deadlineText]
+    ];
+    parts.forEach(([tag, cls, text]) => {
+      const el = document.createElement(tag);
+      el.className = cls;
+      el.textContent = text;
+      body.append(el);
+    });
+    const action = document.createElement("span");
+    action.className = "shishi-card-button";
+    action.textContent = "Creemaで見る ↗";
+    const ext = document.createElement("span");
+    ext.className = "shishi-card-ext";
+    ext.textContent = "外部サイト";
+    body.append(action, ext);
+
+    card.append(img, body);
+    card.addEventListener("click", () => {
+      sendGaEvent("shishi_cta_click", { ...commonParams, link_url: SHISHI_CTA.url });
+    });
+    anchor.insertAdjacentElement(anchor.id === "related-festivals-section" ? "afterend" : "beforebegin", card);
+
+    // 実際に見えたら1回だけ送る
+    if (typeof IntersectionObserver === "function") {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          sendGaEvent("shishi_cta_view", commonParams);
+        }
+      }, { threshold: 0.5 });
+      observer.observe(card);
+    }
+  }
+
   function renderLodgingCta(currentFestival) {
     const section = byId("lodging-section");
     if (!section) return;
@@ -1324,6 +1421,7 @@
   renderMonthHubLink(festival, currentYear);
   renderPrefectureHubLink(festival);
   renderLodgingCta(festival);
+  renderShishiCta(festival);
 
   byId("constant-sources").append(
     createSourceBlock(
