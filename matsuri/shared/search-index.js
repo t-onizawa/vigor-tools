@@ -3590,5 +3590,21 @@ const SEARCH_INDEX = [
     "prefecture": "和歌山県",
     "city": "有田市",
     "firstDate": "2026-10-24"
+  },
+  {
+    "slug": "yuasa-osakana-matsuri",
+    "name": "紀州湯浅のギョギョっとお魚まつり",
+    "officialName": "紀州湯浅のギョギョっとお魚まつり",
+    "prefecture": "和歌山県",
+    "city": "湯浅町",
+    "firstDate": "2026-10-25"
+  },
+  {
+    "slug": "higashiomi-nigohachi-matsuri",
+    "name": "二五八祭",
+    "officialName": "二五八祭",
+    "prefecture": "滋賀県",
+    "city": "東近江市",
+    "firstDate": "2026-11-03"
   }
 ];

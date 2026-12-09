@@ -87,3 +87,4 @@ FESTIVAL_SLUGS.push("nakatsugawa-roku-saiichi", "gifu-park-aki-matsuri");
 FESTIVAL_SLUGS.push("minokamo-shimin-matsuri", "gifu-hashima-ekimae-fes", "sakahogi-chomin-matsuri", "seki-nishi-aki-no-saiten");
 FESTIVAL_SLUGS.push("kainan-okashi-matsuri");
 FESTIVAL_SLUGS.push("arida-umaimon-matsuri");
+FESTIVAL_SLUGS.push("yuasa-osakana-matsuri", "higashiomi-nigohachi-matsuri");
