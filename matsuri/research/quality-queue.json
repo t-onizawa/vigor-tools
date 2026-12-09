@@ -196,7 +196,7 @@
     { "slug": "isono-jinja-sairei", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-06", "result": "added-image", "memo": "伊曽乃神社祭礼の川入り画像を採用。動画は川入りの一場面のため代表動画として見送り。" },
     { "slug": "izena-nakada-honensai", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-08", "result": "rejected-all", "memo": "記録動画は長尺。画像は題字が見出しと重なり、代替フレームも低解像度のため見送り。" },
     { "slug": "gifu-hashima-ekimae-fes", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-07", "result": "rejected-all", "memo": "公式案内と2024年告知動画を直接確認。動画は告知主体で、各画像は地名・文字やチラシが中心のため見送り。" },
-    { "slug": "kagoshima-jingu-hamakudari", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "in_progress", "lastTouchedOn": "2026-12-08", "result": null, "memo": "霧島市公式とKTS報道動画ページを再確認。報道動画の内容比率と別の背景候補を確認する。" },
+    { "slug": "kagoshima-jingu-hamakudari", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-09", "result": "rejected-all", "memo": "KTS報道は雨天で通常の武者行列が中止された年の解説中心。画像は文字・地図、他候補は旅行と創作を含む長尺のため見送り。" },
     { "slug": "kainan-okashi-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" },
     { "slug": "kaku-no-ichi", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" },
     { "slug": "kikuma-otouma-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" }
