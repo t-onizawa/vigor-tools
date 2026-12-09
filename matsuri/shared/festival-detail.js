@@ -1139,6 +1139,75 @@
     }
   }
 
+  // 獅子系以外の祭りページ用の薄い帯。山車または神輿のある祭りに、データのフラグで自動判定して出す。
+  // 獅子系（SHISHI_CTA.slugs）は大きなカードが出るため重複させない。英語ページには出さない。
+  function renderShishiStrip(currentFestival) {
+    if (LOCALE === "en") return;
+    if (SHISHI_CTA.slugs.includes(currentFestival.id)) return;
+    const flags = (currentFestival.constantInfo && currentFestival.constantInfo.features) || {};
+    if (flags.hasDashi !== true && flags.hasMikoshi !== true) return;
+    const anchor = byId("alternate-links-section");
+    const after = document.querySelector('[data-accordion-section="sources"]');
+    if (!anchor && !after) return;
+    if (document.querySelector(".shishi-strip")) return;
+
+    const commonParams = {
+      product: "shishi01",
+      placement: "strip",
+      festival_slug: currentFestival.id,
+      festival_name: festivalName,
+      prefecture: currentFestival.prefecture || "",
+      transport_type: "beacon"
+    };
+
+    const strip = document.createElement("a");
+    strip.className = "shishi-strip";
+    strip.href = SHISHI_CTA.url;
+    strip.target = "_blank";
+    strip.rel = "noopener noreferrer";
+    strip.setAttribute("aria-label", "獅子頭の置物 SHISHI 01をCreemaで見る（外部サイト・運営者の制作物）");
+
+    const img = document.createElement("img");
+    img.src = `${sharedBasePath}/brand/shishi01.jpg`;
+    img.alt = "";
+    img.width = 56;
+    img.height = 56;
+    img.loading = "lazy";
+
+    const body = document.createElement("div");
+    body.className = "shishi-strip-body";
+    [
+      ["shishi-strip-label", "運営者の制作物"],
+      ["shishi-strip-title", "獅子頭の置物 SHISHI 01"],
+      ["shishi-strip-sub", "¥6,800｜Creema（外部サイト）"]
+    ].forEach(([cls, text]) => {
+      const el = document.createElement("p");
+      el.className = cls;
+      el.textContent = text;
+      body.append(el);
+    });
+    const go = document.createElement("span");
+    go.className = "shishi-strip-go";
+    go.textContent = "見る ↗";
+
+    strip.append(img, body, go);
+    strip.addEventListener("click", () => {
+      sendGaEvent("shishi_cta_click", { ...commonParams, link_url: SHISHI_CTA.url });
+    });
+    if (anchor) anchor.insertAdjacentElement("beforebegin", strip);
+    else after.insertAdjacentElement("afterend", strip);
+
+    if (typeof IntersectionObserver === "function") {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          sendGaEvent("shishi_cta_view", commonParams);
+        }
+      }, { threshold: 0.5 });
+      observer.observe(strip);
+    }
+  }
+
   function renderLodgingCta(currentFestival) {
     const section = byId("lodging-section");
     if (!section) return;
@@ -1422,6 +1491,7 @@
   renderPrefectureHubLink(festival);
   renderLodgingCta(festival);
   renderShishiCta(festival);
+  renderShishiStrip(festival);
 
   byId("constant-sources").append(
     createSourceBlock(

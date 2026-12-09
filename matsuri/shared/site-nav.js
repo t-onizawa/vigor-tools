@@ -450,6 +450,25 @@
     searchButton.addEventListener("click", openSearchModal);
   }
 
+  // トップの運営者の制作物の帯（SHISHI 01）。表示とクリックをGA4へ送る
+  function setupTopShishiStrip() {
+    const strip = document.querySelector("[data-shishi-top]");
+    if (!strip) return;
+    const params = { product: "shishi01", placement: "top", festival_slug: "none", transport_type: "beacon" };
+    strip.addEventListener("click", () => {
+      sendGaEvent("shishi_cta_click", { ...params, link_url: strip.href });
+    });
+    if (typeof IntersectionObserver === "function") {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect();
+          sendGaEvent("shishi_cta_view", params);
+        }
+      }, { threshold: 0.5 });
+      observer.observe(strip);
+    }
+  }
+
   function buildFooter(locale) {
     if (document.querySelector(".site-footer")) return;
 
@@ -666,6 +685,7 @@
     document.body.append(nav);
     buildSearchModal(searchButton);
     setupFavoriteHearts();
+    setupTopShishiStrip();
 
     function closeMenu() {
       menu.hidden = true;

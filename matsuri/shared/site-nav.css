@@ -559,3 +559,71 @@
     bottom: auto;
   }
 }
+
+/* 運営者の制作物の薄い帯（SHISHI 01）。トップと祭りページで共通 */
+.shishi-strip {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 18px 0;
+  border: 1px solid var(--line, #d9d9d9);
+  border-radius: 8px;
+  background: var(--surface, #ffffff);
+  padding: 10px 12px;
+  color: var(--text, #111111);
+  text-decoration: none;
+}
+
+.shishi-strip img {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.shishi-strip-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.shishi-strip-body p {
+  margin: 0;
+}
+
+.shishi-strip-label {
+  color: var(--muted, #5f6368);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+.shishi-strip-title {
+  margin-top: 1px !important;
+  color: var(--accent-strong, #1a2e42);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.shishi-strip-sub {
+  margin-top: 1px !important;
+  color: var(--muted, #5f6368);
+  font-size: 0.76rem;
+}
+
+.shishi-strip-go {
+  flex: none;
+  border: 1px solid var(--accent, #26415e);
+  border-radius: 999px;
+  padding: 5px 10px;
+  color: var(--accent, #26415e);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.shishi-strip:hover .shishi-strip-go,
+.shishi-strip:focus-visible .shishi-strip-go {
+  background: var(--accent, #26415e);
+  color: #ffffff;
+}
