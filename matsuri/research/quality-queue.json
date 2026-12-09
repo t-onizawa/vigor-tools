@@ -198,7 +198,7 @@
     { "slug": "gifu-hashima-ekimae-fes", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-07", "result": "rejected-all", "memo": "公式案内と2024年告知動画を直接確認。動画は告知主体で、各画像は地名・文字やチラシが中心のため見送り。" },
     { "slug": "kagoshima-jingu-hamakudari", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-09", "result": "rejected-all", "memo": "KTS報道は雨天で通常の武者行列が中止された年の解説中心。画像は文字・地図、他候補は旅行と創作を含む長尺のため見送り。" },
     { "slug": "kainan-okashi-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-09", "result": "rejected-all", "memo": "県公式と現地動画を確認。動画は投稿者の解説中心、画像は大きな文字・低解像度・顔の接写のため見送り。" },
-    { "slug": "kaku-no-ichi", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" },
+    { "slug": "kaku-no-ichi", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "in_progress", "lastTouchedOn": "2026-12-09", "result": null, "memo": "市公式と大名行列の2動画を確認。6年に一度の特別年である点を踏まえ、動画の構成と公開年を次回判定する。" },
     { "slug": "kikuma-otouma-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" }
   ]
 }
