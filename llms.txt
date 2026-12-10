@@ -67,3 +67,14 @@ URLは `https://vigorlab.net/matsuri/festivals/（祭りのID）/` です（例�
 
 - [Japanese Matsuri Festival Guide](https://vigorlab.net/matsuri/en/): A small
   English section covering selected festivals. The Japanese pages are the main source.
+
+## 地域ガイド（日帰り温泉・道の駅・車中泊・市町村）
+
+公式ページや国の一覧で確認した事実を、出典と確認日つきで掲載しています。
+値が「未確認」の項目は、「なし」という意味ではありません。
+
+- [日帰り温泉](https://vigorlab.net/onsen/llms.txt): 営業時間・料金・定休日
+- [道の駅](https://vigorlab.net/michi-no-eki/llms.txt): 全国の道の駅。住所・設備は関東・甲信から掲載
+- [車中泊スポット](https://vigorlab.net/shachuhaku/llms.txt): 宿泊利用できる有料区画の料金と受付時間
+- [市町村](https://vigorlab.net/municipality/llms.txt): 市区町村から祭り・温泉・道の駅・車中泊をたどる入口
+
