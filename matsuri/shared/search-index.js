@@ -3606,5 +3606,21 @@ const SEARCH_INDEX = [
     "prefecture": "滋賀県",
     "city": "東近江市",
     "firstDate": "2026-11-03"
+  },
+  {
+    "slug": "yamashina-gishi-matsuri",
+    "name": "山科義士まつり",
+    "officialName": "山科義士まつり",
+    "prefecture": "京都府",
+    "city": "京都市山科区",
+    "firstDate": "2026-12-14"
+  },
+  {
+    "slug": "ako-gishi-sai",
+    "name": "赤穂義士祭",
+    "officialName": "赤穂義士祭",
+    "prefecture": "兵庫県",
+    "city": "赤穂市",
+    "firstDate": "2026-12-14"
   }
 ];
