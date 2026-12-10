@@ -199,6 +199,9 @@
     { "slug": "kagoshima-jingu-hamakudari", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-09", "result": "rejected-all", "memo": "KTS報道は雨天で通常の武者行列が中止された年の解説中心。画像は文字・地図、他候補は旅行と創作を含む長尺のため見送り。" },
     { "slug": "kainan-okashi-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-09", "result": "rejected-all", "memo": "県公式と現地動画を確認。動画は投稿者の解説中心、画像は大きな文字・低解像度・顔の接写のため見送り。" },
     { "slug": "kaku-no-ichi", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "in_progress", "lastTouchedOn": "2026-12-10", "result": null, "memo": "OBSの2023年報道と画像を発見。6年に一度の大名行列の背景適否と動画の構成を次回確認。" },
-    { "slug": "kikuma-otouma-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-10", "result": "added-image", "memo": "神社公式動画の走り込む馬の実写を背景に採用。動画は長尺、読み間違い、単一行事中心で見送り。" }
+    { "slug": "kikuma-otouma-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-10", "result": "added-image", "memo": "神社公式動画の走り込む馬の実写を背景に採用。動画は長尺、読み間違い、単一行事中心で見送り。" },
+    { "slug": "arida-umaimon-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" },
+    { "slug": "higashiomi-nigohachi-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" },
+    { "slug": "kimiidera-sennichi-mairi", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" }
   ]
 }
