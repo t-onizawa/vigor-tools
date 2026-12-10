@@ -21,7 +21,7 @@ const FESTIVAL = {
     "mapReference": null,
     "highlightComment": "加茂神社の参道を、少年の乗子を乗せた装飾馬が駆け抜ける。",
     "atmosphereMedia": [],
-    "backgroundImage": null,
+    "backgroundImage": { "type": "youtube", "contentId": "T7n-DRck4pg", "sourceUrl": "https://www.youtube.com/watch?v=T7n-DRck4pg", "publisher": "お供馬の加茂神社", "publisherType": "official", "checkedDate": "2026-12-10", "note": "優先度1。加茂神社公式動画の、観客の前で参道を駆けるお供馬を写した実写。" },
     "confirmation": {
       "verified": true,
       "confirmedDate": "2026-11-05",
