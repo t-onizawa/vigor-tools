@@ -20,5 +20,5 @@
 
 - [日帰り温泉](https://vigorlab.net/onsen/)
 - [道の駅](https://vigorlab.net/michi-no-eki/)
-- [車中泊スポット](https://vigorlab.net/car-sleep/)
+- [車中泊スポット](https://vigorlab.net/shachuhaku/)
 - [祭りガイド（VIGOR MATSURI）](https://vigorlab.net/matsuri/)

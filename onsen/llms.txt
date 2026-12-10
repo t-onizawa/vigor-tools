@@ -19,6 +19,6 @@
 ## 関連
 
 - [道の駅](https://vigorlab.net/michi-no-eki/)
-- [車中泊スポット](https://vigorlab.net/car-sleep/)
+- [車中泊スポット](https://vigorlab.net/shachuhaku/)
 - [市町村](https://vigorlab.net/municipality/)
 - [祭りガイド（VIGOR MATSURI）](https://vigorlab.net/matsuri/)

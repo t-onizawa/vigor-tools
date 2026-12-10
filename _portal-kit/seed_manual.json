@@ -11,7 +11,7 @@
  {"id":"tsutakijuku-onsen","name":"道の駅信州蔦木宿 温泉","prefecture":"長野県","city":"富士見町","address":"長野県諏訪郡富士見町落合1984-1","hours":"10:00〜21:00（受付終了20:30）","closed":"火曜（祝日の場合は翌日）","fee":"大人800円・小学生400円・未就学児無料","officialUrl":"https://www.tsutakijuku.jp/spa/","sources":["https://www.tsutakijuku.jp/spa/"]},
  {"id":"pokapokaland-miasa","name":"ぽかぽかランド美麻","prefecture":"長野県","city":"大町市","address":"長野県大町市美麻16784","hours":"7:00〜21:00","closed":null,"fee":"大人700円・小学生500円","officialUrl":"http://miasa-pokapokaland.com/","sources":["http://miasa-pokapokaland.com/"]}
 ],
-"car-sleep": [
+"shachuhaku": [
  {"id":"rvpark-hota-shogakko","name":"RVパーク（道の駅保田小学校）","prefecture":"千葉県","city":"鋸南町","address":"千葉県安房郡鋸南町保田724","fee":"1泊1枠3,500円（電気・水道・指定ゴミ袋1枚込み）","checkIn":"12:00〜17:00","checkOut":"10:00","capacity":"2枠","facilities":["電源","水道","24時間トイレ"],"officialUrl":"https://hotasho.jp/play/rvpark/","sources":["https://hotasho.jp/play/rvpark/"]},
  {"id":"rvpark-tsuru","name":"RV Park つる（道の駅つる）","prefecture":"山梨県","city":"都留市","address":null,"fee":"2,552円（駐車場代・電気・ごみ処理込み）","checkIn":"13:00〜17:00","checkOut":"翌10:00","closed":"12月31日〜1月4日、1〜3月の臨時休館日","facilities":["電源","ごみ処理"],"officialUrl":"http://1000nentsuru.com/rvpark","sources":["http://1000nentsuru.com/rvpark"]},
  {"id":"rvpark-munakata","name":"RVパーク（道の駅むなかた）","prefecture":"福岡県","city":"宗像市","address":"福岡県宗像市田野1303","postalCode":"811-3514","fee":"4,158円（サービス料・税込）","checkIn":"13時以降","checkOut":"11時まで","capacity":"6区画","facilities":["電源"],"officialUrl":"https://www.michinoekimunakata.co.jp/pages/123/","sources":["https://www.michinoekimunakata.co.jp/pages/123/"]},

@@ -84,7 +84,7 @@ save('michi-no-eki', michi, source='国土交通省「道の駅」一覧（2026-
 
 # 温泉・車中泊は手で確認した種データ
 seed = json.load(open(os.path.join(ROOT, '_portal-kit', 'seed_manual.json'), encoding='utf-8'))
-for portal in ('onsen', 'car-sleep'):
+for portal in ('onsen', 'shachuhaku'):
     items = []
     for it in seed[portal]:
         pref = it['prefecture']

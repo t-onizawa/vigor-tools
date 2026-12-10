@@ -2,7 +2,7 @@
 :root { --ink:#1a2e42; --ink-2:#26415e; --muted:#5f6368; --line:#d9d9d9; --wash:#eef1f4; --paper:#fff; --accent:#26415e; }
 body[data-portal="onsen"] { --accent:#0b6e6e; }
 body[data-portal="michi-no-eki"] { --accent:#1d6b3a; }
-body[data-portal="car-sleep"] { --accent:#3d3a8c; }
+body[data-portal="shachuhaku"] { --accent:#3d3a8c; }
 body[data-portal="municipality"] { --accent:#7a4a12; }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--paper); color:var(--ink); line-height:1.7; font-size:16px;

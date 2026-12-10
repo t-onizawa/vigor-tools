@@ -18,7 +18,7 @@ const PORTALS = {
     lead: "国土交通省の一覧にある全駅を都道府県ごとに掲載しています。関東・甲信の駅は住所、電話、駐車台数、設備も確認できます。",
     facts: [["address", "住所"], ["tel", "電話"], ["parking", "駐車場"]]
   },
-  "car-sleep": {
+  "shachuhaku": {
     name: "車中泊スポット", type: "Campground", unit: "か所",
     title: "車中泊できる場所の料金と利用時間",
     lead: "宿泊利用を認めている有料の区画を、施設の公式ページで確認して掲載しています。",
@@ -33,6 +33,16 @@ const PORTALS = {
 };
 const DETAIL_LABELS = [["address", "住所"], ["tel", "電話"], ["hours", "営業時間"], ["closed", "定休日"], ["fee", "料金"], ["checkIn", "受付時間"], ["checkOut", "出発時間"], ["capacity", "区画・台数"], ["access", "アクセス"], ["parking", "駐車場"]];
 const REGIONS = [["北海道", ["北海道"]], ["東北", ["青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県"]], ["関東", ["茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県"]], ["中部", ["新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県", "岐阜県", "静岡県", "愛知県"]], ["近畿", ["三重県", "滋賀県", "京都府", "大阪府", "兵庫県", "奈良県", "和歌山県"]], ["中国", ["鳥取県", "島根県", "岡山県", "広島県", "山口県"]], ["四国", ["徳島県", "香川県", "愛媛県", "高知県"]], ["九州・沖縄", ["福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"]]];
+
+// 公的データの出典表示（公共データ利用規約 PDL1.0 の条件）
+const gov = (label, url) => `<a href="${url}" rel="noopener">${label}</a>`;
+const SOUMU = gov("「全国地方公共団体コード」（総務省）", "https://www.soumu.go.jp/denshijiti/code.html");
+const ATTRIBUTION = {
+  onsen: `各施設の公式ページで確認した内容を掲載しています。市区町村は${SOUMU}を加工して作成しています。`,
+  "michi-no-eki": `${gov("「道の駅」一覧（国土交通省）", "https://www.mlit.go.jp/road/Michi-no-Eki/list.html")}を加工して作成。関東・甲信の住所・電話・駐車台数・設備は${gov("関東「道の駅」公式ホームページ", "https://www.kanto-michinoeki.jp/")}で確認しました。市区町村は${SOUMU}を加工して作成しています。`,
+  shachuhaku: `各施設の公式ページで確認した内容を掲載しています。市区町村は${SOUMU}を加工して作成しています。`,
+  municipality: `${SOUMU}と${gov("住民基本台帳に基づく人口（総務省）", "https://www.soumu.go.jp/main_sosiki/jichi_gyousei/daityo/jinkou_jinkoudoutai-setaisuu.html")}を加工して作成しています。`
+};
 
 const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const val = (v) => (v === null || v === undefined || v === "" ? '<span class="na">未確認</span>' : esc(v));
@@ -55,16 +65,19 @@ for (const slug of fs.readdirSync(path.join(ROOT, "matsuri", "festivals"))) {
 }
 
 const hasDetail = (portal, it) => portal !== "michi-no-eki" || Boolean(it.address);
-const detailPath = (portal, it) => `/${portal}/spots/${it.id}/`;
+// 道の駅は読みのローマ字（slug）を使う。一度付けたslugは変えない
+const detailPath = (portal, it) => `/${portal}/spots/${it.slug || it.id}/`;
 const muniLinks = new Map();
 const addLink = (code, key, item) => {
   if (!code) return;
-  if (!muniLinks.has(code)) muniLinks.set(code, { festival: [], onsen: [], "michi-no-eki": [], "car-sleep": [] });
+  if (!muniLinks.has(code)) muniLinks.set(code, { festival: [], onsen: [], "michi-no-eki": [], "shachuhaku": [] });
   muniLinks.get(code)[key].push(item);
 };
 festivals.forEach((f) => addLink(f.municipalityCode, "festival", f));
-["onsen", "michi-no-eki", "car-sleep"].forEach((p) => data[p].items.forEach((i) => addLink(i.municipalityCode, p, i)));
+["onsen", "michi-no-eki", "shachuhaku"].forEach((p) => data[p].items.forEach((i) => addLink(i.municipalityCode, p, i)));
 const muniPath = (m) => `/municipality/${m.prefSlug}/${m.id}/`;
+// 市区町村の個別ページは、掲載リンクが2件以上あるところだけ作る
+const hasMuniPage = (code) => muniLinks.has(code) && Object.values(muniLinks.get(code)).reduce((n, list) => n + list.length, 0) >= 2;
 
 const written = new Set();
 function out(rel, body) {
@@ -109,7 +122,7 @@ ${ld({ "@context": "https://schema.org", "@graph": graph })}
 <p class="crumb">${crumbs.map(([n, u], i) => (i === crumbs.length - 1 ? esc(n) : `<a href="${u}">${esc(n)}</a>`)).join(" ／ ")}</p>
 ${body}
 </main>
-<footer><div class="wrap">掲載内容は確認日時点の情報です。お出かけの前に公式の発表をご確認ください。確認できていない項目は「未確認」と表示し、推測では埋めません。</div></footer>
+<footer><div class="wrap">掲載内容は確認日時点の情報です。お出かけの前に公式の発表をご確認ください。確認できていない項目は「未確認」と表示し、推測では埋めません。<br>${ATTRIBUTION[portal]}</div></footer>
 ${search ? `<script src="/${portal}/assets/filter.js" defer></script>` : ""}
 </body>
 </html>
@@ -126,7 +139,7 @@ function rowHtml(portal, it) {
     : "";
   const tags = it.features && it.features.length ? `<ul class="tags">${it.features.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
   const text = [it.name, it.prefecture, it.city, ...(it.features || [])].join(" ");
-  return `<li class="row" data-text="${esc(text)}"><h3><a href="${esc(href)}"${external ? ' rel="noopener"' : ""}>${esc(it.name)}</a></h3><div class="where">${esc(it.prefecture)} ${m ? `<a href="${muniPath(m)}">${esc(it.city || m.name)}</a>` : esc(it.city || "")}${external ? "（公式ページへ）" : ""}</div>${facts}${tags}</li>`;
+  return `<li class="row" data-text="${esc(text)}"><h3><a href="${esc(href)}"${external ? ' rel="noopener"' : ""}>${esc(it.name)}</a></h3><div class="where">${esc(it.prefecture)} ${m && hasMuniPage(m.id) ? `<a href="${muniPath(m)}">${esc(it.city || m.name)}</a>` : esc(it.city || "")}${external ? "（公式ページへ）" : ""}</div>${facts}${tags}</li>`;
 }
 
 const searchBox = (label) => `<label class="count" for="q">${label}</label><input id="q" class="search" type="search" placeholder="名前・市町村・設備で絞り込む"><p class="count" id="hit" aria-live="polite"></p>`;
@@ -146,12 +159,12 @@ function related(code, self) {
   const m = muni.get(code);
   const l = muniLinks.get(code);
   if (!m || !l) return "";
-  const groups = [["festival", "祭り", (i) => `/matsuri/festivals/${i.id}/`], ["onsen", "日帰り温泉", (i) => detailPath("onsen", i)], ["michi-no-eki", "道の駅", (i) => (i.address ? detailPath("michi-no-eki", i) : i.officialUrl)], ["car-sleep", "車中泊スポット", (i) => detailPath("car-sleep", i)]];
+  const groups = [["festival", "祭り", (i) => `/matsuri/festivals/${i.id}/`], ["onsen", "日帰り温泉", (i) => detailPath("onsen", i)], ["michi-no-eki", "道の駅", (i) => (i.address ? detailPath("michi-no-eki", i) : i.officialUrl)], ["shachuhaku", "車中泊スポット", (i) => detailPath("shachuhaku", i)]];
   const html = groups.map(([key, label, href]) => {
     const items = l[key].filter((i) => !(key === self.portal && i.id === self.id));
     return items.length ? `<h2>${esc(m.name)}の${label}</h2><ul>${items.map((i) => `<li><a href="${esc(href(i))}">${esc(i.name)}</a></li>`).join("")}</ul>` : "";
   }).join("");
-  return `${html}<p><a href="${muniPath(m)}">${esc(m.name)}のページを見る</a></p>`;
+  return hasMuniPage(code) && self.portal !== "municipality" ? `${html}<p><a href="${muniPath(m)}">${esc(m.name)}のページを見る</a></p>` : html;
 }
 
 function buildFacilityPortal(portal) {
@@ -163,7 +176,7 @@ function buildFacilityPortal(portal) {
   const summary = `${items.length}${cfg.unit}を掲載（確認日 ${latest}）。`;
   const top = [["VIGOR LAB", "/"], [cfg.name, `/${portal}/`]];
 
-  const note = portal === "car-sleep"
+  const note = portal === "shachuhaku"
     ? `<p class="note">道の駅は、運転の途中の仮眠はできますが、駐車場など公共の場所での宿泊利用は基本的に遠慮するよう案内されています。宿泊用の区画を設けている駅もあります。<br>出典：<a href="https://www.mlit.go.jp/road/soudan/soudan_03_04.html" rel="noopener">国土交通省 道の相談室</a></p>`
     : "";
   const listBody = portal === "michi-no-eki"
@@ -216,6 +229,7 @@ function buildMunicipality() {
   const counts = new Map(prefNames.map((p) => [p, items.filter((i) => i.prefecture === p).length]));
   const top = [["VIGOR LAB", "/"], [cfg.name, "/municipality/"]];
   const linked = items.filter((m) => muniLinks.has(m.id));
+  const paged = items.filter((m) => hasMuniPage(m.id));
   out("municipality/index.html", page(portal, {
     url: "/municipality/", title: `${cfg.title}｜VIGOR LAB`, description: `${cfg.lead}全国${items.length}市区町村。`, h1: cfg.title, lead: cfg.lead, crumbs: top,
     body: `<p class="count">全国${items.length}市区町村。うち${linked.length}市区町村に掲載情報があります。</p>${areas(portal, counts, (p) => `/municipality/${prefSlug.get(p)}/`)}`
@@ -223,7 +237,7 @@ function buildMunicipality() {
   const countText = (m) => {
     const l = muniLinks.get(m.id);
     if (!l) return "";
-    return [["festival", "祭り"], ["onsen", "温泉"], ["michi-no-eki", "道の駅"], ["car-sleep", "車中泊"]].filter(([k]) => l[k].length).map(([k, n]) => `${n}${l[k].length}`).join("　");
+    return [["festival", "祭り"], ["onsen", "温泉"], ["michi-no-eki", "道の駅"], ["shachuhaku", "車中泊"]].filter(([k]) => l[k].length).map(([k, n]) => `${n}${l[k].length}`).join("　");
   };
   for (const pref of prefNames) {
     const list = items.filter((m) => m.prefecture === pref);
@@ -233,21 +247,21 @@ function buildMunicipality() {
       url, title: `${pref}の市区町村一覧と祭り・道の駅・温泉｜VIGOR LAB`, description: `${pref}の${list.length}市区町村。人口${population.toLocaleString("ja-JP")}人（${meta.populationNote}）。`,
       h1: `${pref}の市区町村`, lead: `${list.length}市区町村。人口 ${population.toLocaleString("ja-JP")}人（${meta.populationNote}）`, crumbs: [...top, [pref, url]],
       confirmation: { confirmedDate: list[0].confirmation.confirmedDate, sources: [...list[0].confirmation.sources, meta.populationSource] },
-      body: `${searchBox(`${list.length}市区町村`)}<ul class="list">${list.map((m) => `<li class="row" data-text="${esc(m.name + " " + m.kana)}"><h3>${muniLinks.has(m.id) ? `<a href="${muniPath(m)}">${esc(m.name)}</a>` : esc(m.name)}</h3><div class="where">${esc(m.kana)}${countText(m) ? `　｜　${countText(m)}` : ""}</div></li>`).join("")}</ul>${sourcesHtml({ confirmedDate: list[0].confirmation.confirmedDate, sources: [...list[0].confirmation.sources, meta.populationSource] })}`,
+      body: `${searchBox(`${list.length}市区町村`)}<ul class="list">${list.map((m) => `<li class="row" data-text="${esc(m.name + " " + m.kana)}"><h3>${hasMuniPage(m.id) ? `<a href="${muniPath(m)}">${esc(m.name)}</a>` : esc(m.name)}</h3><div class="where">${esc(m.kana)}${countText(m) ? `　｜　${countText(m)}` : ""}</div></li>`).join("")}</ul>${sourcesHtml({ confirmedDate: list[0].confirmation.confirmedDate, sources: [...list[0].confirmation.sources, meta.populationSource] })}`,
       search: true
     }));
   }
-  for (const m of linked) {
+  for (const m of paged) {
     const url = muniPath(m);
     out(`${url.slice(1)}index.html`, page(portal, {
       url, title: `${m.name}（${m.prefecture}）の祭り・道の駅・温泉｜VIGOR LAB`, description: `${m.prefecture}${m.name}の掲載情報：${countText(m)}。`,
       h1: `${m.name}`, lead: `${m.prefecture}の${m.name}。${countText(m)}`, crumbs: [...top, [m.prefecture, `/municipality/${m.prefSlug}/`], [m.name, url]],
       entity: { "@type": "AdministrativeArea", name: m.name, identifier: m.id, containedInPlace: { "@type": "AdministrativeArea", name: m.prefecture } },
       confirmation: m.confirmation,
-      body: `<dl class="sheet"><div><dt>団体コード</dt><dd>${m.id}</dd></div><div><dt>よみ</dt><dd>${esc(m.kana)}</dd></div></dl>${related(m.id, { portal, id: m.id }).replace(/<p><a href="[^"]*">[^<]*のページを見る<\/a><\/p>/, "")}${sourcesHtml(m.confirmation)}`
+      body: `<dl class="sheet"><div><dt>団体コード</dt><dd>${m.id}</dd></div><div><dt>よみ</dt><dd>${esc(m.kana)}</dd></div></dl>${related(m.id, { portal, id: m.id })}${sourcesHtml(m.confirmation)}`
     }));
   }
-  return { items, detailed: linked };
+  return { items, detailed: paged };
 }
 
 const FILTER_JS = `const q=document.getElementById("q"),rows=[...document.querySelectorAll(".row")],hit=document.getElementById("hit");
