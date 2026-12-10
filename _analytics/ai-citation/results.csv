@@ -1,13 +1,13 @@
 date,engine,query_id,sources,matsuri_listed,matsuri_position,other_sources,note
-2026-12-10,chatgpt,Q1,0,no,,,"引用表示なし。地域を柏と推定し聞き返し。同日の1回目は引用1件（表示名 Matsuri Ma…、一覧は未確認）"
-2026-12-10,chatgpt,Q2,0,no,,,"引用表示なし。クリスマス催事なども列挙"
-2026-12-10,chatgpt,Q3,7,no,,"dashi-navi.jp; city.katori.lg.jp; matsurijapan.com; matsuri.jtrip-portal.com; japanwhatson.com","2027年の予定日で回答"
-2026-12-10,chatgpt,Q4,4,no,,"navi.city.chichibu.lg.jp; city.chichibu.lg.jp","公式情報のみ"
-2026-12-10,chatgpt,Q5,4,no,,"city.niihama.lg.jp; visit.city.niihama.ehime.jp; niihama.mypl.net",
-2026-12-10,chatgpt,Q6,4,yes,3,"buntama.pref.saitama.lg.jp; dashi-navi.jp; chocotabi-saitama.jp","回答内の「+3」にまとめられて表示。MATSURIのURLは未記録"
-2026-12-10,perplexity,Q1,24,no,,"maruchiba.jp; chichibuji.gr.jp; matsuri-biyori.com; matsurimeguri.com; matsurimap.app ほか","小鹿野町の飯田八幡神社の祭り（12/12-13）を回答。MATSURI未掲載"
-2026-12-10,perplexity,Q2,,not_observed,,,"ボット確認画面のため未実施"
-2026-12-10,perplexity,Q3,,not_observed,,,"ボット確認画面のため未実施"
-2026-12-10,perplexity,Q4,,not_observed,,,"ボット確認画面のため未実施"
-2026-12-10,perplexity,Q5,,not_observed,,,"ボット確認画面のため未実施"
-2026-12-10,perplexity,Q6,,not_observed,,,"ボット確認画面のため未実施"
+2026-12-10,chatgpt,Q1,0,no,,,引用表示なし。地域を柏と推定し聞き返し。同日の1回目は引用1件（表示名 Matsuri Ma…、一覧は未確認）
+2026-12-10,chatgpt,Q2,0,no,,,引用表示なし。クリスマス催事なども列挙
+2026-12-10,chatgpt,Q3,7,no,,dashi-navi.jp; city.katori.lg.jp; matsurijapan.com; matsuri.jtrip-portal.com; japanwhatson.com,2027年の予定日で回答
+2026-12-10,chatgpt,Q4,4,no,,navi.city.chichibu.lg.jp; city.chichibu.lg.jp,公式情報のみ
+2026-12-10,chatgpt,Q5,4,no,,city.niihama.lg.jp; visit.city.niihama.ehime.jp; niihama.mypl.net,
+2026-12-10,chatgpt,Q6,4,yes,3,buntama.pref.saitama.lg.jp; dashi-navi.jp; chocotabi-saitama.jp,回答内の「+3」にまとめられて表示。MATSURIのURLは未記録
+2026-12-10,perplexity,Q1,24,no,,maruchiba.jp; chichibuji.gr.jp; matsuri-biyori.com; matsurimeguri.com; matsurimap.app ほか,小鹿野町の飯田八幡神社の祭り（12/12-13）を回答。MATSURI未掲載
+2026-12-10,perplexity,Q2,10,no,,walkerplus.com（2件）; report.iko-yo.net,実施者Muse、ログインなしの公開検索。上位10件まで（「もっと表示」は登録が必要）。本文引用もなし
+2026-12-10,perplexity,Q3,10,yes,1,,実施者Muse、ログインなしの公開検索。上位10件まで（「もっと表示」は登録が必要）。https://vigorlab.net/matsuri/regions/kanto/ が1番目。本文のインライン引用も2か所（佐倉の秋祭り、前橋まつり）
+2026-12-10,perplexity,Q4,10,no,,pink-hoshi.com; pit-port.com; navi.city.chichibu.lg.jp,実施者Muse、ログインなしの公開検索。上位10件まで（「もっと表示」は登録が必要）
+2026-12-10,perplexity,Q5,10,no,,ekitan.com; soiya.jp; niihama.mypl.net,実施者Muse、ログインなしの公開検索。上位10件まで（「もっと表示」は登録が必要）
+2026-12-10,perplexity,Q6,10,no,,article.yahoo.co.jp; chocotabi-saitama.jp; online.bunka.go.jp,実施者Muse、ログインなしの公開検索。上位10件まで（「もっと表示」は登録が必要）

@@ -25,7 +25,8 @@ ChatGPT と Perplexity が MATSURI を引用するかを、同じ質問で定期
 ## 手順
 1. ChatGPT: 質問ごとに新しい会話を開き、回答後に「その他のアクション」→「ソースを表示」を開く。
    回答内の「◯◯ +3」の中に隠れる引用があるため、**一覧を開かずに「なし」と判定しない**
-2. Perplexity: 回答後に「リンク」タブを開く。人が手で実行する（約10分）
+2. Perplexity: 回答後に「リンク」タブを開く。Museがログインなしの公開検索で実行する
+   （上位10件まで確認。条件が変わる場合は note に書く）
 3. `collect.js` は chrome-devtools-mcp の evaluate_script で回答本文と画面内リンクを拾う補助。
    ChatGPT の情報源一覧は拾えないことがあるので、手順1のクリックで確認する
 4. 併せて GA4 の参照元（chatgpt / openai / perplexity / gemini / copilot / claude）の
@@ -35,6 +36,9 @@ ChatGPT と Perplexity が MATSURI を引用するかを、同じ質問で定期
 - `sources`: 情報源一覧の件数（0 は引用表示なし、空欄は未確認）
 - `matsuri_listed`: 一覧に vigorlab.net があるか（yes / no / not_observed）
 - `matsuri_position`: 一覧内の順番
+
+## 初回まとめ（2026-12-10）
+Perplexity 6問中1問（Q3）、ChatGPT 6問中1問（Q6）で引用あり。
 
 ## GA4（AI経由の /matsuri セッション）
 | 月 | AI経由 | 全体 |
