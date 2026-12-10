@@ -46,7 +46,11 @@ const ATTRIBUTION = {
 
 const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const val = (v) => (v === null || v === undefined || v === "" ? '<span class="na">未確認</span>' : esc(v));
-const lines = (v) => val(v).replace(/／/g, "<br>"); // 料金・営業時間は区切りで改行する
+// 料金・営業時間は区切りで改行する。料金は「・」の単位で折り返し、金額の途中で切れないようにする
+const phrase = (line) => (line.includes("円") && line.includes("・") ? line.split(/(?<=・)/).map((x) => `<span class="nb">${x}</span>`).join("") : line);
+const lines = (v) => val(v).split("／").map(phrase).join("<br>");
+// 出典は長いURLをそのまま見せず、サイト名で示す
+const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
 const load = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p, "data", "items.json"), "utf8"));
 const data = Object.fromEntries(Object.keys(PORTALS).map((p) => [p, load(p)]));
 const muni = new Map(data.municipality.items.map((m) => [m.id, m]));
@@ -101,7 +105,7 @@ function page(portal, { url, title, description, h1, lead, crumbs, body, entity,
     },
     { "@type": "BreadcrumbList", itemListElement: crumbs.map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: ORIGIN + u })) }
   ];
-  const nav = Object.entries(PORTALS).map(([k, p]) => `<a class="nav" href="/${k}/"${k === portal ? ' aria-current="page"' : ""}>${p.name}</a>`).join("");
+  const nav = Object.entries(PORTALS).map(([k, p]) => `<a class="nav" href="/${k}/"${k === portal ? ' aria-current="page"' : ""}>${k === "shachuhaku" ? "車中泊" : p.name}</a>`).join("");
   return `<!doctype html>
 <html lang="ja">
 <head>
@@ -114,13 +118,16 @@ function page(portal, { url, title, description, h1, lead, crumbs, body, entity,
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${ORIGIN}${url}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="/${portal}/assets/portal.css?v=${CSS_VERSION}">
 <script src="/assets/analytics.js" defer></script>
 ${ld({ "@context": "https://schema.org", "@graph": graph })}
 </head>
 <body data-portal="${portal}">
-<header class="bar"><div class="wrap"><a class="brand" href="/">VIGOR LAB</a>${nav}<a class="nav" href="/matsuri/">祭り</a></div></header>
-<div class="hero"><div class="wrap"><p class="crumb">${crumbs.map(([n, u], i) => (i === crumbs.length - 1 ? esc(n) : `<a href="${u}">${esc(n)}</a>`)).join(" ／ ")}</p><h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p>${tool}</div></div>
+<header class="bar"><div class="wrap"><a class="brand" href="/">VIGOR LAB</a><nav>${nav}<a class="nav" href="/matsuri/">祭り</a></nav></div></header>
+<div class="hero"><div class="wrap"><p class="crumb">${crumbs.map(([n, u], i) => (i === crumbs.length - 1 ? esc(n) : `<a href="${u}">${esc(n)}</a>`)).join('<span aria-hidden="true">›</span>')}</p><h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p>${tool}</div></div>
 <main class="wrap">
 ${body}
 </main>
@@ -154,7 +161,7 @@ function areas(portal, counts, hrefOf) {
 }
 
 function sourcesHtml(confirmation) {
-  return `<h2>出典と確認日</h2><p class="sources">確認日：${confirmation.confirmedDate}</p><ul class="sources">${confirmation.sources.map((s) => `<li><a href="${esc(s)}" rel="noopener">${esc(s)}</a></li>`).join("")}</ul>`;
+  return `<h2>出典と確認日</h2><p class="sources">確認日：${confirmation.confirmedDate}</p><ul class="sources">${confirmation.sources.map((s) => `<li><a href="${esc(s)}" rel="noopener">${esc(host(s))} の掲載ページ</a></li>`).join("")}</ul>`;
 }
 
 function related(code, self) {
@@ -164,9 +171,9 @@ function related(code, self) {
   const groups = [["festival", "祭り", (i) => `/matsuri/festivals/${i.id}/`], ["onsen", "日帰り温泉", (i) => detailPath("onsen", i)], ["michi-no-eki", "道の駅", (i) => (i.address ? detailPath("michi-no-eki", i) : i.officialUrl)], ["shachuhaku", "車中泊スポット", (i) => detailPath("shachuhaku", i)]];
   const html = groups.map(([key, label, href]) => {
     const items = l[key].filter((i) => !(key === self.portal && i.id === self.id));
-    return items.length ? `<h2>${esc(m.name)}の${label}</h2><ul>${items.map((i) => `<li><a href="${esc(href(i))}">${esc(i.name)}</a></li>`).join("")}</ul>` : "";
+    return items.length ? `<h2>${esc(m.name)}の${label}</h2><ul class="links">${items.map((i) => `<li><a href="${esc(href(i))}">${esc(i.name)}</a></li>`).join("")}</ul>` : "";
   }).join("");
-  return hasMuniPage(code) && self.portal !== "municipality" ? `${html}<p><a href="${muniPath(m)}">${esc(m.name)}のページを見る</a></p>` : html;
+  return hasMuniPage(code) && self.portal !== "municipality" ? `${html}<p><a class="button ghost" href="${muniPath(m)}">${esc(m.name)}のページを見る</a></p>` : html;
 }
 
 function buildFacilityPortal(portal) {
@@ -218,7 +225,7 @@ function buildFacilityPortal(portal) {
       description: `${it.prefecture}の${it.name}。${summaryText}。確認日${it.confirmation.confirmedDate}。`.slice(0, 200),
       h1: it.name, lead: `${it.prefecture}${it.city || ""}の${cfg.name}`, crumbs: [...top, [it.prefecture, `/${portal}/prefectures/${it.prefSlug}/`], [it.name, url]],
       entity, confirmation: it.confirmation,
-      body: `<dl class="sheet">${rows.map(([k, l]) => `<div><dt>${l}</dt><dd>${lines(it[k])}</dd></div>`).join("")}${it.officialUrl ? `<div><dt>公式ページ</dt><dd><a href="${esc(it.officialUrl)}" rel="noopener">${esc(it.officialUrl)}</a></dd></div>` : ""}</dl>${it.feeNote ? `<p class="note">${esc(it.feeNote)}</p>` : ""}${it.features && it.features.length ? `<h2>設備</h2><ul class="tags">${it.features.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${sourcesHtml(it.confirmation)}${related(it.municipalityCode, { portal, id: it.id })}`
+      body: `<dl class="sheet">${rows.map(([k, l]) => `<div><dt>${l}</dt><dd>${k === "tel" && it.tel ? `<a href="tel:${esc(it.tel.replace(/[^0-9+]/g, ""))}">${esc(it.tel)}</a>` : lines(it[k])}</dd></div>`).join("")}</dl>${it.officialUrl ? `<p><a class="button" href="${esc(it.officialUrl)}" rel="noopener">公式ページを開く</a></p>` : ""}${it.feeNote ? `<p class="note">${esc(it.feeNote)}</p>` : ""}${it.features && it.features.length ? `<h2>設備</h2><ul class="tags">${it.features.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${sourcesHtml(it.confirmation)}${related(it.municipalityCode, { portal, id: it.id })}`
     }));
   }
   return { items, detailed };
@@ -260,7 +267,7 @@ function buildMunicipality() {
       h1: `${m.name}`, lead: `${m.prefecture}の${m.name}。${countText(m)}`, crumbs: [...top, [m.prefecture, `/municipality/${m.prefSlug}/`], [m.name, url]],
       entity: { "@type": "AdministrativeArea", name: m.name, identifier: m.id, containedInPlace: { "@type": "AdministrativeArea", name: m.prefecture } },
       confirmation: m.confirmation,
-      body: `<dl class="sheet"><div><dt>団体コード</dt><dd>${m.id}</dd></div><div><dt>よみ</dt><dd>${esc(m.kana)}</dd></div></dl>${related(m.id, { portal, id: m.id })}${sourcesHtml(m.confirmation)}`
+      body: `${related(m.id, { portal, id: m.id })}<h2>基本情報</h2><dl class="sheet"><div><dt>団体コード</dt><dd>${m.id}</dd></div><div><dt>よみ</dt><dd>${esc(m.kana)}</dd></div></dl>${sourcesHtml(m.confirmation)}`
     }));
   }
   return { items, detailed: paged };
