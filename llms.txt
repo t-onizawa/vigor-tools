@@ -17,16 +17,53 @@
 
 ## VIGOR MATSURI
 
-日本各地の祭りを紹介する祭りガイドです。開催情報・アクセス・駐車場・
-見どころを、自治体・神社・寺院・観光協会などの一次情報に基づいて掲載
-しています。
+日本各地の祭りを紹介する祭りガイドです。開催日・アクセス・駐車場・
+見どころを、祭りの公式サイト、自治体、観光協会、神社・寺院などの
+一次情報に基づいて掲載しています。
 
-- [まつり一覧](https://vigorlab.net/matsuri/): 都道府県・特徴
-  （山車／神輿／踊り／曳き回し）・開催月で絞り込めます
-- 各祭りの詳細ページ（例：
-  [石岡のおまつり](https://vigorlab.net/matsuri/festivals/ishioka-omatsuri/)）
-  には、2026年の開催情報、駐車場・アクセス情報、確認できた祭りでは
-  当日の目安スケジュール、よくある質問（開催日・駐車場・アクセス）を
-  掲載しています
-- 情報の正確性を重視し、確認できていない情報は「未確認」と明記します。
-  推測では補いません
+### 入口
+
+- [まつり一覧](https://vigorlab.net/matsuri/): 都道府県・特徴・開催月で絞り込めます
+- [今週末の祭り](https://vigorlab.net/matsuri/this-weekend/): 次の土日に開催を
+  確認できた祭り。毎日更新します。確認できた祭りがない週末は「ありません」と表示します
+- [このサイトについて（情報掲載の考え方）](https://vigorlab.net/matsuri/about.html)
+
+### 開催月から探す
+
+[1月](https://vigorlab.net/matsuri/months/january/)／[2月](https://vigorlab.net/matsuri/months/february/)／[3月](https://vigorlab.net/matsuri/months/march/)／[4月](https://vigorlab.net/matsuri/months/april/)／[5月](https://vigorlab.net/matsuri/months/may/)／[6月](https://vigorlab.net/matsuri/months/june/)／[7月](https://vigorlab.net/matsuri/months/july/)／[8月](https://vigorlab.net/matsuri/months/august/)／[9月](https://vigorlab.net/matsuri/months/september/)／[10月](https://vigorlab.net/matsuri/months/october/)／[11月](https://vigorlab.net/matsuri/months/november/)／[12月](https://vigorlab.net/matsuri/months/december/)
+
+### 地方から探す
+
+[北海道](https://vigorlab.net/matsuri/regions/hokkaido/)／[東北](https://vigorlab.net/matsuri/regions/tohoku/)／[関東](https://vigorlab.net/matsuri/regions/kanto/)／[中部](https://vigorlab.net/matsuri/regions/chubu/)／[近畿](https://vigorlab.net/matsuri/regions/kinki/)／[中国](https://vigorlab.net/matsuri/regions/chugoku/)／[四国](https://vigorlab.net/matsuri/regions/shikoku/)／[九州](https://vigorlab.net/matsuri/regions/kyushu/)／[沖縄](https://vigorlab.net/matsuri/regions/okinawa/)
+
+都道府県ごとの一覧もあります（例：
+[埼玉県の祭り](https://vigorlab.net/matsuri/prefectures/saitama/)）。
+
+### 特徴・時間帯から探す
+
+[山車](https://vigorlab.net/matsuri/features/dashi/)／[神輿](https://vigorlab.net/matsuri/features/mikoshi/)／[踊り](https://vigorlab.net/matsuri/features/odori/)／[曳き回し](https://vigorlab.net/matsuri/features/hikimawashi/)／[昼が見どころ](https://vigorlab.net/matsuri/features/day/)／[夕方が見どころ](https://vigorlab.net/matsuri/features/evening/)／[夜が見どころ](https://vigorlab.net/matsuri/features/night/)
+
+### 祭りの詳細ページ
+
+URLは `https://vigorlab.net/matsuri/festivals/（祭りのID）/` です（例：
+[秩父夜祭](https://vigorlab.net/matsuri/festivals/chichibu-yomatsuri/)）。
+開催年と日付、開催状態、特徴、最寄り駅、駐車場、出典を掲載し、確認できた
+祭りには当日の目安スケジュールもあります。
+
+### データの読み方
+
+- **開催年を必ず確認してください。** 日付は、ページに書かれた年の情報です。
+  翌年の日程は推測しません。「例年」と書かれたものは参考情報です
+- **開催状態:** 「開催確認済み」は公式発表を確認した予定、「終了」はその年の
+  開催日が過ぎたもの（実施結果を確認したという意味ではありません）。
+  ほかに「日程未確認」「中止」などがあります
+- **「未確認」は「なし」ではありません。** 一次情報で確認できていない項目です
+- **確認日と出典:** 詳細ページに、情報を確認した日と出典を掲載しています。
+  確認日より後の変更は反映されていない場合があります
+- お出かけの前には、主催者や自治体の最新の発表を確認してください
+- 引用する場合は、祭りの詳細ページのURLを出典として示してください
+
+### English
+
+- [Japanese Matsuri Festival Guide](https://vigorlab.net/matsuri/en/): A small
+  English section covering selected festivals. The Japanese pages are the main source.
