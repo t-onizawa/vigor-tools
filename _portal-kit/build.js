@@ -46,6 +46,7 @@ const ATTRIBUTION = {
 
 const esc = (v) => String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const val = (v) => (v === null || v === undefined || v === "" ? '<span class="na">未確認</span>' : esc(v));
+const lines = (v) => val(v).replace(/／/g, "<br>"); // 料金・営業時間は区切りで改行する
 const load = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p, "data", "items.json"), "utf8"));
 const data = Object.fromEntries(Object.keys(PORTALS).map((p) => [p, load(p)]));
 const muni = new Map(data.municipality.items.map((m) => [m.id, m]));
@@ -87,9 +88,11 @@ function out(rel, body) {
   written.add(file);
 }
 
-const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
+// CSSを変えたら自動でURLが変わるようにする（キャッシュされた古いCSSが当たらないように）
+const CSS_VERSION = require("crypto").createHash("sha1").update(fs.readFileSync(path.join(__dirname, "portal.css"))).digest("hex").slice(0, 8);
+const ld = (o) =>`<script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`;
 
-function page(portal, { url, title, description, h1, lead, crumbs, body, entity, confirmation, search }) {
+function page(portal, { url, title, description, h1, lead, crumbs, body, entity, confirmation, search, tool = "" }) {
   const graph = [
     {
       "@type": "WebPage", "@id": ORIGIN + url, url: ORIGIN + url, name: h1, inLanguage: "ja",
@@ -111,15 +114,14 @@ function page(portal, { url, title, description, h1, lead, crumbs, body, entity,
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${ORIGIN}${url}">
-<link rel="stylesheet" href="/${portal}/assets/portal.css">
+<link rel="stylesheet" href="/${portal}/assets/portal.css?v=${CSS_VERSION}">
 <script src="/assets/analytics.js" defer></script>
 ${ld({ "@context": "https://schema.org", "@graph": graph })}
 </head>
 <body data-portal="${portal}">
 <header class="bar"><div class="wrap"><a class="brand" href="/">VIGOR LAB</a>${nav}<a class="nav" href="/matsuri/">祭り</a></div></header>
-<div class="hero"><div class="wrap"><h1>${esc(h1)}</h1><p>${esc(lead)}</p></div></div>
+<div class="hero"><div class="wrap"><p class="crumb">${crumbs.map(([n, u], i) => (i === crumbs.length - 1 ? esc(n) : `<a href="${u}">${esc(n)}</a>`)).join(" ／ ")}</p><h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p>${tool}</div></div>
 <main class="wrap">
-<p class="crumb">${crumbs.map(([n, u], i) => (i === crumbs.length - 1 ? esc(n) : `<a href="${u}">${esc(n)}</a>`)).join(" ／ ")}</p>
 ${body}
 </main>
 <footer><div class="wrap">掲載内容は確認日時点の情報です。お出かけの前に公式の発表をご確認ください。確認できていない項目は「未確認」と表示し、推測では埋めません。<br>${ATTRIBUTION[portal]}</div></footer>
@@ -135,14 +137,14 @@ function rowHtml(portal, it) {
   const external = href && href.startsWith("http");
   const m = muni.get(it.municipalityCode);
   const facts = hasDetail(portal, it)
-    ? `<dl class="facts">${cfg.facts.map(([k, l]) => `<div><dt>${l}</dt><dd>${val(it[k])}</dd></div>`).join("")}</dl>`
+    ? `<dl class="facts">${cfg.facts.map(([k, l]) => `<div><dt>${l}</dt><dd>${lines(it[k])}</dd></div>`).join("")}</dl>`
     : "";
   const tags = it.features && it.features.length ? `<ul class="tags">${it.features.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
   const text = [it.name, it.prefecture, it.city, ...(it.features || [])].join(" ");
   return `<li class="row" data-text="${esc(text)}"><h3><a href="${esc(href)}"${external ? ' rel="noopener"' : ""}>${esc(it.name)}</a></h3><div class="where">${esc(it.prefecture)} ${m && hasMuniPage(m.id) ? `<a href="${muniPath(m)}">${esc(it.city || m.name)}</a>` : esc(it.city || "")}${external ? "（公式ページへ）" : ""}</div>${facts}${tags}</li>`;
 }
 
-const searchBox = (label) => `<label class="count" for="q">${label}</label><input id="q" class="search" type="search" placeholder="名前・市町村・設備で絞り込む"><p class="count" id="hit" aria-live="polite"></p>`;
+const searchBox = (label) => `<div class="finder"><input id="q" class="search" type="search" aria-label="一覧を絞り込む" placeholder="名前・市町村・設備で絞り込む"><p class="count">${label}</p><p class="count" id="hit" aria-live="polite"></p></div>`;
 
 function areas(portal, counts, hrefOf) {
   return REGIONS.map(([region, prefs]) => {
@@ -181,11 +183,11 @@ function buildFacilityPortal(portal) {
     : "";
   const listBody = portal === "michi-no-eki"
     ? areas(portal, counts, (p) => `/${portal}/prefectures/${prefSlug.get(p)}/`)
-    : `${searchBox(summary)}<ul class="list">${items.map((i) => rowHtml(portal, i)).join("")}</ul><h2>都道府県から探す</h2>${areas(portal, counts, (p) => `/${portal}/prefectures/${prefSlug.get(p)}/`)}`;
+    : `<ul class="list">${items.map((i) => rowHtml(portal, i)).join("")}</ul><h2>都道府県から探す</h2>${areas(portal, counts, (p) => `/${portal}/prefectures/${prefSlug.get(p)}/`)}`;
   out(`${portal}/index.html`, page(portal, {
     url: `/${portal}/`, title: `${cfg.title}｜VIGOR LAB`, description: `${cfg.lead}${summary}`, h1: cfg.title, lead: cfg.lead, crumbs: top,
     body: `${portal === "michi-no-eki" ? `<p class="count">${summary}うち住所・設備まで確認できるのは${detailed.length}駅です。</p>` : ""}${note}${listBody}`,
-    search: portal !== "michi-no-eki"
+    search: portal !== "michi-no-eki", tool: portal !== "michi-no-eki" ? searchBox(summary) : ""
   }));
 
   for (const pref of prefNames) {
@@ -195,7 +197,7 @@ function buildFacilityPortal(portal) {
     out(`${url.slice(1)}index.html`, page(portal, {
       url, title: `${pref}の${cfg.name}一覧｜VIGOR LAB`, description: `${pref}の${cfg.name}${list.length}${cfg.unit}の一覧。確認日${latest}。`,
       h1: `${pref}の${cfg.name}`, lead: `${list.length}${cfg.unit}を掲載しています。`, crumbs: [...top, [pref, url]],
-      body: `${note}${searchBox(`${list.length}${cfg.unit}`)}<ul class="list">${list.map((i) => rowHtml(portal, i)).join("")}</ul>`, search: true
+      body: `${note}<ul class="list">${list.map((i) => rowHtml(portal, i)).join("")}</ul>`, search: true, tool: searchBox(`${list.length}${cfg.unit}`)
     }));
   }
 
@@ -216,7 +218,7 @@ function buildFacilityPortal(portal) {
       description: `${it.prefecture}の${it.name}。${summaryText}。確認日${it.confirmation.confirmedDate}。`.slice(0, 200),
       h1: it.name, lead: `${it.prefecture}${it.city || ""}の${cfg.name}`, crumbs: [...top, [it.prefecture, `/${portal}/prefectures/${it.prefSlug}/`], [it.name, url]],
       entity, confirmation: it.confirmation,
-      body: `<dl class="sheet">${rows.map(([k, l]) => `<div><dt>${l}</dt><dd>${val(it[k])}</dd></div>`).join("")}${it.officialUrl ? `<div><dt>公式ページ</dt><dd><a href="${esc(it.officialUrl)}" rel="noopener">${esc(it.officialUrl)}</a></dd></div>` : ""}</dl>${it.feeNote ? `<p class="note">${esc(it.feeNote)}</p>` : ""}${it.features && it.features.length ? `<h2>設備</h2><ul class="tags">${it.features.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${sourcesHtml(it.confirmation)}${related(it.municipalityCode, { portal, id: it.id })}`
+      body: `<dl class="sheet">${rows.map(([k, l]) => `<div><dt>${l}</dt><dd>${lines(it[k])}</dd></div>`).join("")}${it.officialUrl ? `<div><dt>公式ページ</dt><dd><a href="${esc(it.officialUrl)}" rel="noopener">${esc(it.officialUrl)}</a></dd></div>` : ""}</dl>${it.feeNote ? `<p class="note">${esc(it.feeNote)}</p>` : ""}${it.features && it.features.length ? `<h2>設備</h2><ul class="tags">${it.features.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${sourcesHtml(it.confirmation)}${related(it.municipalityCode, { portal, id: it.id })}`
     }));
   }
   return { items, detailed };
@@ -247,8 +249,8 @@ function buildMunicipality() {
       url, title: `${pref}の市区町村一覧と祭り・道の駅・温泉｜VIGOR LAB`, description: `${pref}の${list.length}市区町村。人口${population.toLocaleString("ja-JP")}人（${meta.populationNote}）。`,
       h1: `${pref}の市区町村`, lead: `${list.length}市区町村。人口 ${population.toLocaleString("ja-JP")}人（${meta.populationNote}）`, crumbs: [...top, [pref, url]],
       confirmation: { confirmedDate: list[0].confirmation.confirmedDate, sources: [...list[0].confirmation.sources, meta.populationSource] },
-      body: `${searchBox(`${list.length}市区町村`)}<ul class="list">${list.map((m) => `<li class="row" data-text="${esc(m.name + " " + m.kana)}"><h3>${hasMuniPage(m.id) ? `<a href="${muniPath(m)}">${esc(m.name)}</a>` : esc(m.name)}</h3><div class="where">${esc(m.kana)}${countText(m) ? `　｜　${countText(m)}` : ""}</div></li>`).join("")}</ul>${sourcesHtml({ confirmedDate: list[0].confirmation.confirmedDate, sources: [...list[0].confirmation.sources, meta.populationSource] })}`,
-      search: true
+      body: `<ul class="list">${list.map((m) => `<li class="row" data-text="${esc(m.name + " " + m.kana)}"><h3>${hasMuniPage(m.id) ? `<a href="${muniPath(m)}">${esc(m.name)}</a>` : esc(m.name)}</h3><div class="where">${esc(m.kana)}${countText(m) ? `　｜　${countText(m)}` : ""}</div></li>`).join("")}</ul>${sourcesHtml({ confirmedDate: list[0].confirmation.confirmedDate, sources: [...list[0].confirmation.sources, meta.populationSource] })}`,
+      search: true, tool: searchBox(`${list.length}市区町村`)
     }));
   }
   for (const m of paged) {
