@@ -1,0 +1,24 @@
+# VIGOR LAB 車中泊スポット
+
+> 宿泊利用を認めている有料の区画を、施設の公式ページで確認して掲載しています。
+
+- [トップ](https://vigorlab.net/car-sleep/)
+- [データ（JSON）](https://vigorlab.net/car-sleep/data/v1/index.json): 8件、更新日 2026-12-10
+
+## 都道府県から探す
+
+[北海道](https://vigorlab.net/car-sleep/prefectures/hokkaido/)／[千葉県](https://vigorlab.net/car-sleep/prefectures/chiba/)／[山梨県](https://vigorlab.net/car-sleep/prefectures/yamanashi/)／[静岡県](https://vigorlab.net/car-sleep/prefectures/shizuoka/)／[福岡県](https://vigorlab.net/car-sleep/prefectures/fukuoka/)
+
+## データの読み方
+
+- 値が null、画面で「未確認」の項目は、確認できていないという意味です。「なし」ではありません
+- 営業時間・料金は確認日時点の情報です。確認日より後の変更は反映されていない場合があります
+- 出典は各ページの「出典と確認日」と、JSONの confirmation.sources にあります
+- 市区町村は総務省の団体コード（municipalityCode）で、ほかのポータルとつながります
+
+## 関連
+
+- [日帰り温泉](https://vigorlab.net/onsen/)
+- [道の駅](https://vigorlab.net/michi-no-eki/)
+- [市町村](https://vigorlab.net/municipality/)
+- [祭りガイド（VIGOR MATSURI）](https://vigorlab.net/matsuri/)

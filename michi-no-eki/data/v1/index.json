@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "portal": "michi-no-eki",
+  "name": "道の駅",
+  "updated": "2026-12-10",
+  "count": 1234,
+  "files": {
+    "items": "https://vigorlab.net/michi-no-eki/data/v1/items.json"
+  },
+  "nullMeans": "未確認（「なし」ではない）",
+  "citation": "各項目の confirmation.sources と、このサイトのページURLを出典として示してください"
+}

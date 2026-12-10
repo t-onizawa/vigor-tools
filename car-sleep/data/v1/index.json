@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "portal": "car-sleep",
+  "name": "車中泊スポット",
+  "updated": "2026-12-10",
+  "count": 8,
+  "files": {
+    "items": "https://vigorlab.net/car-sleep/data/v1/items.json"
+  },
+  "nullMeans": "未確認（「なし」ではない）",
+  "citation": "各項目の confirmation.sources と、このサイトのページURLを出典として示してください"
+}

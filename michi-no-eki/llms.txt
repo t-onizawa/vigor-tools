@@ -1,0 +1,24 @@
+# VIGOR LAB 道の駅
+
+> 国土交通省の一覧にある全駅を都道府県ごとに掲載しています。関東・甲信の駅は住所、電話、駐車台数、設備も確認できます。
+
+- [トップ](https://vigorlab.net/michi-no-eki/)
+- [データ（JSON）](https://vigorlab.net/michi-no-eki/data/v1/index.json): 1234件、更新日 2026-12-10
+
+## 都道府県から探す
+
+[北海道](https://vigorlab.net/michi-no-eki/prefectures/hokkaido/)／[青森県](https://vigorlab.net/michi-no-eki/prefectures/aomori/)／[岩手県](https://vigorlab.net/michi-no-eki/prefectures/iwate/)／[宮城県](https://vigorlab.net/michi-no-eki/prefectures/miyagi/)／[秋田県](https://vigorlab.net/michi-no-eki/prefectures/akita/)／[山形県](https://vigorlab.net/michi-no-eki/prefectures/yamagata/)／[福島県](https://vigorlab.net/michi-no-eki/prefectures/fukushima/)／[茨城県](https://vigorlab.net/michi-no-eki/prefectures/ibaraki/)／[栃木県](https://vigorlab.net/michi-no-eki/prefectures/tochigi/)／[群馬県](https://vigorlab.net/michi-no-eki/prefectures/gunma/)／[埼玉県](https://vigorlab.net/michi-no-eki/prefectures/saitama/)／[千葉県](https://vigorlab.net/michi-no-eki/prefectures/chiba/)／[東京都](https://vigorlab.net/michi-no-eki/prefectures/tokyo/)／[神奈川県](https://vigorlab.net/michi-no-eki/prefectures/kanagawa/)／[新潟県](https://vigorlab.net/michi-no-eki/prefectures/niigata/)／[富山県](https://vigorlab.net/michi-no-eki/prefectures/toyama/)／[石川県](https://vigorlab.net/michi-no-eki/prefectures/ishikawa/)／[福井県](https://vigorlab.net/michi-no-eki/prefectures/fukui/)／[山梨県](https://vigorlab.net/michi-no-eki/prefectures/yamanashi/)／[長野県](https://vigorlab.net/michi-no-eki/prefectures/nagano/)／[岐阜県](https://vigorlab.net/michi-no-eki/prefectures/gifu/)／[静岡県](https://vigorlab.net/michi-no-eki/prefectures/shizuoka/)／[愛知県](https://vigorlab.net/michi-no-eki/prefectures/aichi/)／[三重県](https://vigorlab.net/michi-no-eki/prefectures/mie/)／[滋賀県](https://vigorlab.net/michi-no-eki/prefectures/shiga/)／[京都府](https://vigorlab.net/michi-no-eki/prefectures/kyoto/)／[大阪府](https://vigorlab.net/michi-no-eki/prefectures/osaka/)／[兵庫県](https://vigorlab.net/michi-no-eki/prefectures/hyogo/)／[奈良県](https://vigorlab.net/michi-no-eki/prefectures/nara/)／[和歌山県](https://vigorlab.net/michi-no-eki/prefectures/wakayama/)／[鳥取県](https://vigorlab.net/michi-no-eki/prefectures/tottori/)／[島根県](https://vigorlab.net/michi-no-eki/prefectures/shimane/)／[岡山県](https://vigorlab.net/michi-no-eki/prefectures/okayama/)／[広島県](https://vigorlab.net/michi-no-eki/prefectures/hiroshima/)／[山口県](https://vigorlab.net/michi-no-eki/prefectures/yamaguchi/)／[徳島県](https://vigorlab.net/michi-no-eki/prefectures/tokushima/)／[香川県](https://vigorlab.net/michi-no-eki/prefectures/kagawa/)／[愛媛県](https://vigorlab.net/michi-no-eki/prefectures/ehime/)／[高知県](https://vigorlab.net/michi-no-eki/prefectures/kochi/)／[福岡県](https://vigorlab.net/michi-no-eki/prefectures/fukuoka/)／[佐賀県](https://vigorlab.net/michi-no-eki/prefectures/saga/)／[長崎県](https://vigorlab.net/michi-no-eki/prefectures/nagasaki/)／[熊本県](https://vigorlab.net/michi-no-eki/prefectures/kumamoto/)／[大分県](https://vigorlab.net/michi-no-eki/prefectures/oita/)／[宮崎県](https://vigorlab.net/michi-no-eki/prefectures/miyazaki/)／[鹿児島県](https://vigorlab.net/michi-no-eki/prefectures/kagoshima/)／[沖縄県](https://vigorlab.net/michi-no-eki/prefectures/okinawa/)
+
+## データの読み方
+
+- 値が null、画面で「未確認」の項目は、確認できていないという意味です。「なし」ではありません
+- 営業時間・料金は確認日時点の情報です。確認日より後の変更は反映されていない場合があります
+- 出典は各ページの「出典と確認日」と、JSONの confirmation.sources にあります
+- 市区町村は総務省の団体コード（municipalityCode）で、ほかのポータルとつながります
+
+## 関連
+
+- [日帰り温泉](https://vigorlab.net/onsen/)
+- [車中泊スポット](https://vigorlab.net/car-sleep/)
+- [市町村](https://vigorlab.net/municipality/)
+- [祭りガイド（VIGOR MATSURI）](https://vigorlab.net/matsuri/)

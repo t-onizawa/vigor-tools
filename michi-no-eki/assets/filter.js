@@ -1,0 +1,2 @@
+const q=document.getElementById("q"),rows=[...document.querySelectorAll(".row")],hit=document.getElementById("hit");
+q.addEventListener("input",()=>{const words=q.value.trim().split(/\s+/).filter(Boolean);let n=0;for(const r of rows){const ok=words.every(w=>r.dataset.text.includes(w));r.hidden=!ok;if(ok)n++}hit.textContent=words.length?(n?n+"件見つかりました":"見つかりません。市町村名や設備名（温泉施設・シャワーなど）で試してください。"):""});

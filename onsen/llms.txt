@@ -1,0 +1,24 @@
+# VIGOR LAB 日帰り温泉
+
+> 営業時間、料金、定休日を公式ページで確認して並べています。確認できない項目は「未確認」のままにします。
+
+- [トップ](https://vigorlab.net/onsen/)
+- [データ（JSON）](https://vigorlab.net/onsen/data/v1/index.json): 10件、更新日 2026-12-10
+
+## 都道府県から探す
+
+[茨城県](https://vigorlab.net/onsen/prefectures/ibaraki/)／[栃木県](https://vigorlab.net/onsen/prefectures/tochigi/)／[群馬県](https://vigorlab.net/onsen/prefectures/gunma/)／[埼玉県](https://vigorlab.net/onsen/prefectures/saitama/)／[長野県](https://vigorlab.net/onsen/prefectures/nagano/)
+
+## データの読み方
+
+- 値が null、画面で「未確認」の項目は、確認できていないという意味です。「なし」ではありません
+- 営業時間・料金は確認日時点の情報です。確認日より後の変更は反映されていない場合があります
+- 出典は各ページの「出典と確認日」と、JSONの confirmation.sources にあります
+- 市区町村は総務省の団体コード（municipalityCode）で、ほかのポータルとつながります
+
+## 関連
+
+- [道の駅](https://vigorlab.net/michi-no-eki/)
+- [車中泊スポット](https://vigorlab.net/car-sleep/)
+- [市町村](https://vigorlab.net/municipality/)
+- [祭りガイド（VIGOR MATSURI）](https://vigorlab.net/matsuri/)
