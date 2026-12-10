@@ -1,0 +1,48 @@
+name: Rebuild regional portals
+
+on:
+  schedule:
+    - cron: '37 20 * * *' # 翌日05:37 JST（祭りの終了処理の後）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: portals-build-main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Rebuild, commit and publish if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          node _portal-kit/build.js | tee -a "$GITHUB_STEP_SUMMARY"
+          node _portal-kit/sitemap.js | tee -a "$GITHUB_STEP_SUMMARY"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add onsen michi-no-eki shachuhaku municipality sitemap.xml
+          if git diff --cached --quiet; then
+            echo '差分なし：コミットしません。' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git commit -m 'content: 地域ポータルを自動で再生成'
+          git pull --rebase origin main
+          git push origin HEAD:main
+          # GITHUB_TOKENのpushではPagesが起動しないため明示的に要求する
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

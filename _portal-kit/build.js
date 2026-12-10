@@ -15,7 +15,7 @@ const PORTALS = {
   "michi-no-eki": {
     name: "道の駅", type: "TouristInformationCenter", unit: "駅",
     title: "全国の道の駅一覧",
-    lead: "国土交通省の一覧にある全駅を都道府県ごとに掲載しています。関東・甲信の駅は住所、電話、駐車台数、設備も確認できます。",
+    lead: "国土交通省の一覧にある全駅を都道府県ごとに掲載しています。住所、電話、駐車台数、設備は、公式ページで確認できた駅から順に追加しています。",
     facts: [["address", "住所"], ["tel", "電話"], ["parking", "駐車場"]]
   },
   "shachuhaku": {
@@ -39,7 +39,7 @@ const gov = (label, url) => `<a href="${url}" rel="noopener">${label}</a>`;
 const SOUMU = gov("「全国地方公共団体コード」（総務省）", "https://www.soumu.go.jp/denshijiti/code.html");
 const ATTRIBUTION = {
   onsen: `各施設の公式ページで確認した内容を掲載しています。市区町村は${SOUMU}を加工して作成しています。`,
-  "michi-no-eki": `${gov("「道の駅」一覧（国土交通省）", "https://www.mlit.go.jp/road/Michi-no-Eki/list.html")}を加工して作成。関東・甲信の住所・電話・駐車台数・設備は${gov("関東「道の駅」公式ホームページ", "https://www.kanto-michinoeki.jp/")}で確認しました。市区町村は${SOUMU}を加工して作成しています。`,
+  "michi-no-eki": `${gov("「道の駅」一覧（国土交通省）", "https://www.mlit.go.jp/road/Michi-no-Eki/list.html")}を加工して作成。住所などの詳細は、関東・甲信は${gov("関東「道の駅」公式ホームページ", "https://www.kanto-michinoeki.jp/")}、そのほかは各駅の公式ページで確認し、出典を各ページに掲載しています。市区町村は${SOUMU}を加工して作成しています。`,
   shachuhaku: `各施設の公式ページで確認した内容を掲載しています。市区町村は${SOUMU}を加工して作成しています。`,
   municipality: `${SOUMU}と${gov("住民基本台帳に基づく人口（総務省）", "https://www.soumu.go.jp/main_sosiki/jichi_gyousei/daityo/jinkou_jinkoudoutai-setaisuu.html")}を加工して作成しています。`
 };
