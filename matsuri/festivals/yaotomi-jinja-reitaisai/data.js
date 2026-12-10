@@ -20,8 +20,8 @@ const FESTIVAL = {
       "label": "八百富神社",
       "pointType": "shrine",
       "query": "八百富神社 愛知県蒲郡市竹島町3-15",
-      "lat": null,
-      "lng": null,
+      "lat": 34.815277,
+      "lng": 137.23439,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%85%AB%E7%99%BE%E5%AF%8C%E7%A5%9E%E7%A4%BE%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E8%92%B2%E9%83%A1%E5%B8%82%E7%AB%B9%E5%B3%B6%E7%94%BA3-15",
       "note": "例大祭の中心となる八百富神社を基準とする。"
     },

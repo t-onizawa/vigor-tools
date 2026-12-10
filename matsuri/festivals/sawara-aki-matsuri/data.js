@@ -22,8 +22,8 @@ const FESTIVAL = {
       label: "諏訪神社",
       pointType: "shrine",
       query: "諏訪神社 千葉県香取市佐原イ1020",
-      lat: null,
-      lng: null,
+      lat: 35.891201,
+      lng: 140.489624,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=諏訪神社+千葉県香取市佐原イ1020",
       note: "諏訪神社は秋祭りの祭礼の中心となる神社です。山車の曳き回しは新宿地区（小野川西側、佐原駅前一帯）に広がります。"
     },

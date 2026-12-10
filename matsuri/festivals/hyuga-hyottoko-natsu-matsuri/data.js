@@ -22,8 +22,8 @@ const FESTIVAL = {
       "label": "あくがれ広場",
       "pointType": "main_venue",
       "query": "宮崎県日向市上町1丁目 あくがれ広場",
-      "lat": null,
-      "lng": null,
+      "lat": 32.425213,
+      "lng": 131.627563,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=日向市+あくがれ広場",
       "note": "JR日向市駅前の主会場。市街地周辺でもパレードを行う。"
     },

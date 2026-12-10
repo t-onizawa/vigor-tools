@@ -22,8 +22,8 @@ const FESTIVAL = {
       label: "住吉神社",
       pointType: "shrine",
       query: "住吉神社 東京都青梅市住江町12",
-      lat: null,
-      lng: null,
+      lat: 35.789597,
+      lng: 139.261322,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=住吉神社+東京都青梅市住江町12",
       note: "住吉神社は青梅大祭の中心となる神社です。山車と居囃子は青梅街道周辺に展開します。"
     },

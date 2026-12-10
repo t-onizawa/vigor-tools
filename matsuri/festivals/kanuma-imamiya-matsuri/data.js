@@ -22,8 +22,8 @@ const FESTIVAL = {
       label: "今宮神社",
       pointType: "shrine",
       query: "今宮神社 栃木県鹿沼市今宮町1692",
-      lat: null,
-      lng: null,
+      lat: 36.566959,
+      lng: 139.743912,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=今宮神社+栃木県鹿沼市今宮町1692",
       note: "今宮神社は市内34ヶ町の氏神で、鹿沼今宮神社祭の屋台行事の中心です。"
     },

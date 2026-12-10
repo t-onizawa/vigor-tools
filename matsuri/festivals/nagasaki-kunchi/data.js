@@ -22,8 +22,8 @@ const FESTIVAL = {
       "label": "諏訪神社",
       "pointType": "shrine",
       "query": "長崎県長崎市上西山町18-15 諏訪神社",
-      "lat": null,
-      "lng": null,
+      "lat": 32.753712,
+      "lng": 129.882538,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=長崎市+諏訪神社",
       "note": "秋季大祭の奉納踊が行われる中心会場。"
     },

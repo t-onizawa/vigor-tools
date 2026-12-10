@@ -22,8 +22,8 @@ const FESTIVAL = {
       label: "八重垣神社",
       pointType: "shrine",
       query: "八重垣神社 千葉県匝瑳市八日市場イ2939",
-      lat: null,
-      lng: null,
+      lat: 35.701485,
+      lng: 140.549744,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=八重垣神社+千葉県匝瑳市八日市場イ2939",
       note: "八重垣神社は八日市場の祇園祭の中心となる神社です。"
     },

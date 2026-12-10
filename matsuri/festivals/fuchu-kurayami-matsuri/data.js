@@ -22,8 +22,8 @@ const FESTIVAL = {
       label: "大國魂神社",
       pointType: "shrine",
       query: "大國魂神社 東京都府中市宮町3-1",
-      lat: null,
-      lng: null,
+      lat: 35.669147,
+      lng: 139.479401,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=大國魂神社+東京都府中市宮町3-1",
       note: "大國魂神社は府中くらやみ祭の中心となる神社です。"
     },

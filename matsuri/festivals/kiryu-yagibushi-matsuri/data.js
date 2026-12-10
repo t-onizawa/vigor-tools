@@ -22,8 +22,8 @@ const FESTIVAL = {
       label: "美和神社",
       pointType: "shrine",
       query: "美和神社 群馬県桐生市宮本町2丁目1-1",
-      lat: null,
-      lng: null,
+      lat: 36.417706,
+      lng: 139.340317,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=美和神社+群馬県桐生市宮本町2丁目1-1",
       note: "美和神社は神輿の宵の出御・還御の基点です。"
     },

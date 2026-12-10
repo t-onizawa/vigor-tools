@@ -130,6 +130,16 @@ function checkFestival(slug, hubs, searchIndex) {
   if (status === "postponed" && !/延期/.test(head)) add(slug, "WARN", "status.postponed-wording", "postponedだがtitle/descriptionに「延期」がない");
   if (["scheduled_pending_official", "unconfirmed"].includes(status) && !/予定|未発表|発表待ち|未定|未確認/.test(head)) add(slug, "WARN", "status.uncertain-wording", `${status}だがtitle/descriptionに未確定を示す表現がない`, title);
 
+  // 静的な出典欄（JavaScriptなしで読める部分）がdata.jsと一致するか
+  const yearConf = (F.yearlyInfo[0] || {}).confirmation || {};
+  for (const [id, conf] of [["constant-sources", F.constantInfo.confirmation || {}], ["yearly-sources", yearConf]]) {
+    const block = decode((html.match(new RegExp(`id="${id}">([\\s\\S]*?)</div>`)) || [])[1] || "");
+    const missing = (conf.sources || []).filter((u) => !block.includes(`href="${u}"`));
+    if (missing.length || (conf.confirmedDate && !block.includes(`確認日：${conf.confirmedDate}`))) {
+      add(slug, "ERROR", "sources.static", "静的な出典欄がdata.jsと一致しない（generate-static-content.jsの再実行が必要）", id);
+    }
+  }
+
   // JSON-LD
   const lds = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => { try { return JSON.parse(m[1]); } catch (e) { return { __parseError: true }; } });
   if (lds.some((x) => x.__parseError)) add(slug, "ERROR", "jsonld.parse", "JSON-LDがJSONとして壊れている");

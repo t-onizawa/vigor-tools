@@ -22,8 +22,8 @@ const FESTIVAL = {
       "label": "知立神社",
       "pointType": "shrine",
       "query": "知立神社 愛知県知立市西町神田12",
-      "lat": null,
-      "lng": null,
+      "lat": 35.012943,
+      "lng": 137.040588,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%9F%A5%E7%AB%8B%E7%A5%9E%E7%A4%BE%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E7%9F%A5%E7%AB%8B%E5%B8%82%E8%A5%BF%E7%94%BA%E7%A5%9E%E7%94%B012",
       "note": "手筒花火奉納会場を基準とする。"
     },

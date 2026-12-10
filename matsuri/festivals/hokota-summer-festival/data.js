@@ -23,8 +23,8 @@ const FESTIVAL = {
       label: "鉾神社",
       pointType: "shrine",
       query: "鉾神社 茨城県鉾田市鉾田2044",
-      lat: null,
-      lng: null,
+      lat: 36.154022,
+      lng: 140.510147,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=鉾神社+茨城県鉾田市鉾田2044",
       note: "神輿は鉾神社から宮出しされ、山車とともに鉾田市街地を巡行します。"
     },

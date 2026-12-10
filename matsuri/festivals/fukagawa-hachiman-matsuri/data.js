@@ -22,8 +22,8 @@ const FESTIVAL = {
       label: "富岡八幡宮",
       pointType: "shrine",
       query: "富岡八幡宮 東京都江東区富岡1-20-3",
-      lat: null,
-      lng: null,
+      lat: 35.671265,
+      lng: 139.800003,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=富岡八幡宮+東京都江東区富岡1-20-3",
       note: "富岡八幡宮は深川八幡祭りの中心となる神社です。"
     },

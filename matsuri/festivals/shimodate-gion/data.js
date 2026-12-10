@@ -22,8 +22,8 @@ const FESTIVAL = {
       label: "羽黒神社",
       pointType: "shrine",
       query: "羽黒神社 茨城県筑西市甲26-37-1",
-      lat: null,
-      lng: null,
+      lat: 36.310314,
+      lng: 139.977615,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=羽黒神社+茨城県筑西市甲26-37-1",
       note: "下館羽黒神社は下館祇園まつりの中心となる神社です。"
     },

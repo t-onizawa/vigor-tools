@@ -22,8 +22,8 @@ const FESTIVAL = {
       label: "八剱八幡神社",
       pointType: "shrine",
       query: "八剱八幡神社 千葉県木更津市富士見1丁目6-15",
-      lat: null,
-      lng: null,
+      lat: 35.381168,
+      lng: 139.922882,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=八剱八幡神社+千葉県木更津市富士見1丁目6-15",
       note: "八剱八幡神社は木更津祇園祭の中心となる神社です。"
     },

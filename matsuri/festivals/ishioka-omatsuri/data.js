@@ -22,8 +22,8 @@ const FESTIVAL = {
       label: "常陸國總社宮",
       pointType: "shrine",
       query: "常陸國總社宮 茨城県石岡市総社2丁目8-1",
-      lat: null,
-      lng: null,
+      lat: 36.188885,
+      lng: 140.269577,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=常陸國總社宮+石岡市総社2丁目8-1",
       note: "総社宮は祭礼の中心となる神社です。祭りの巡行・観覧は石岡駅周辺の市街地に広がり、総社宮からは徒歩約20分離れています。"
     },

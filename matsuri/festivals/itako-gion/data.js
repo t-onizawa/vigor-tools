@@ -22,8 +22,8 @@ const FESTIVAL = {
       label: "素鵞熊野神社",
       pointType: "shrine",
       query: "素鵞熊野神社 茨城県潮来市潮来1337",
-      lat: null,
-      lng: null,
+      lat: 35.947628,
+      lng: 140.552505,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=素鵞熊野神社+茨城県潮来市潮来1337",
       note: "素鵞熊野神社は天王山に鎮座し、潮来祇園祭禮の中心となる神社です。"
     },

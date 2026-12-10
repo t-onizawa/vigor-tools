@@ -173,7 +173,12 @@ function buildAccessListHtml(festival, currentYear) {
 
 function buildEventLocation(festival) {
   const mapReference = festival.constantInfo.mapReference;
-  const address = `${festival.prefecture}${festival.city}`;
+  const address = {
+    "@type": "PostalAddress",
+    addressCountry: "JP",
+    addressRegion: festival.prefecture,
+    addressLocality: festival.city
+  };
   if (mapReference) {
     const location = { "@type": "Place", name: mapReference.label, address };
     if (typeof mapReference.lat === "number" && typeof mapReference.lng === "number") {
@@ -232,7 +237,11 @@ function buildEventJsonLd(festival, currentYear, canonicalUrl) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Event",
+    ...(canonicalUrl ? { "@id": `${canonicalUrl}#event` } : {}),
     name: festival.name,
+    ...(festival.officialName && festival.officialName !== festival.name
+      ? { alternateName: festival.officialName }
+      : {}),
     startDate: dates[0],
     endDate: dates[dates.length - 1],
     eventStatus: SCHEMA_EVENT_STATUS[currentYear.eventStatus] || "https://schema.org/EventScheduled",
@@ -277,6 +286,69 @@ function buildEventJsonLd(festival, currentYear, canonicalUrl) {
   }
 
   return jsonLd;
+}
+
+// 出典欄と確認日。festival-detail.jsのcreateSourceBlockと同じ構造で静的に書き出す
+// （JavaScriptを実行しないクローラーにも出典が読めるようにする）。
+function buildSourceBlockHtml(title, confirmation) {
+  const items = (confirmation.sources || [])
+    .map((url) => `<li><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(url)}</a></li>`)
+    .join("");
+  const note = confirmation.note ? `<p class="source-note">${escapeHtml(confirmation.note)}</p>` : "";
+  return (
+    `<p class="source-title">${escapeHtml(title)}</p>` +
+    `<p class="source-meta">確認日：${escapeHtml(confirmation.confirmedDate)}</p>` +
+    `<ul class="source-list">${items}</ul>` +
+    note
+  );
+}
+
+// ページ自体の情報（出典・確認日・パンくず）。Eventとは別のscriptに出す。
+function buildPageJsonLd(festival, currentYear, canonicalUrl, hasEvent) {
+  const sources = [
+    ...((festival.constantInfo.confirmation || {}).sources || []),
+    ...((currentYear.confirmation || {}).sources || [])
+  ];
+  const page = {
+    "@type": "WebPage",
+    "@id": canonicalUrl,
+    url: canonicalUrl,
+    name: festival.name,
+    inLanguage: "ja",
+    isPartOf: { "@type": "WebSite", name: "MATSURI", url: `${SITE_ORIGIN}/matsuri/` },
+    breadcrumb: { "@id": `${canonicalUrl}#breadcrumb` }
+  };
+  const confirmed = getLatestConfirmedDate(festival, currentYear);
+  if (confirmed) {
+    page.lastReviewed = confirmed;
+    page.dateModified = confirmed;
+  }
+  if (sources.length > 0) page.citation = [...new Set(sources)];
+  if (hasEvent) page.mainEntity = { "@id": `${canonicalUrl}#event` };
+
+  const crumbs = [{ name: "MATSURI", item: `${SITE_ORIGIN}/matsuri/` }];
+  const hubFile = path.join(__dirname, "..", "prefectures", String(festival.areaTag), "index.html");
+  if (festival.areaTag && fs.existsSync(hubFile)) {
+    crumbs.push({ name: `${festival.prefecture}の祭り`, item: `${SITE_ORIGIN}/matsuri/prefectures/${festival.areaTag}/` });
+  }
+  crumbs.push({ name: festival.name, item: canonicalUrl });
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      page,
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${canonicalUrl}#breadcrumb`,
+        itemListElement: crumbs.map((crumb, i) => ({ "@type": "ListItem", position: i + 1, ...crumb }))
+      }
+    ]
+  };
+}
+
+function buildJsonLdScript(data) {
+  const json = JSON.stringify(data).replace(/</g, "\\u003c");
+  return `<script type="application/ld+json" data-generated="static-content">${json}</script>`;
 }
 
 function replaceOnce(html, target, replacement, label) {
@@ -353,7 +425,9 @@ function removeIfFound(html, range) {
 const PRISTINE = {
   eventStatus: '<span class="status-badge" id="event-status"></span>',
   featureGrid: '<div class="feature-grid" id="feature-grid"></div>',
-  accessList: '<div class="detail-list" id="access-list"></div>'
+  accessList: '<div class="detail-list" id="access-list"></div>',
+  constantSources: '<div class="source-block" id="constant-sources"></div>',
+  yearlySources: '<div class="source-block" id="yearly-sources"></div>'
 };
 
 // 旧バージョンのスクリプトで既に静的化済みのページ、および本バージョンで
@@ -381,12 +455,12 @@ function revertStaticContent(html) {
   const accessListRange = findElementById(html, "access-list", "div");
   if (accessListRange) html = html.slice(0, accessListRange.start) + PRISTINE.accessList + html.slice(accessListRange.end);
 
-  const jsonLdStart = html.indexOf('<script type="application/ld+json"');
-  if (jsonLdStart !== -1) {
-    const jsonLdEnd = html.indexOf("</script>", jsonLdStart) + "</script>".length;
-    const trailingNewline = html[jsonLdEnd] === "\n" ? 1 : 0;
-    html = html.slice(0, jsonLdStart) + html.slice(jsonLdEnd + trailingNewline);
+  for (const [id, pristine] of [["constant-sources", PRISTINE.constantSources], ["yearly-sources", PRISTINE.yearlySources]]) {
+    const range = findElementById(html, id, "div");
+    if (range) html = html.slice(0, range.start) + pristine + html.slice(range.end);
   }
+
+  html = html.replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>\n?/g, "");
 
   html = html.replace("<body data-static-content>", "<body>");
   return html;
@@ -438,12 +512,26 @@ function generateForSlug(slug) {
     "access-list"
   );
 
+  html = replaceOnce(
+    html,
+    PRISTINE.constantSources,
+    `<div class="source-block" id="constant-sources">${buildSourceBlockHtml("恒常情報", festival.constantInfo.confirmation)}</div>`,
+    "constant-sources"
+  );
+  html = replaceOnce(
+    html,
+    PRISTINE.yearlySources,
+    `<div class="source-block" id="yearly-sources">${buildSourceBlockHtml(`${currentYear.year}年情報`, currentYear.confirmation)}</div>`,
+    "yearly-sources"
+  );
+
   html = replaceOnce(html, "<body>", "<body data-static-content>", "body-attribute");
 
-  if (jsonLd) {
-    const script = `<script type="application/ld+json" data-generated="static-content">${JSON.stringify(jsonLd)}</script>`;
-    html = replaceOnce(html, "</head>", `${script}\n</head>`, "event-jsonld");
-  }
+  const scripts = [jsonLd, buildPageJsonLd(festival, currentYear, canonicalUrl, Boolean(jsonLd))]
+    .filter(Boolean)
+    .map(buildJsonLdScript)
+    .join("\n");
+  html = replaceOnce(html, "</head>", `${scripts}\n</head>`, "jsonld");
 
   fs.writeFileSync(filePath, html);
   console.log(`[generate-static-content] 更新: festivals/${slug}/index.html`);

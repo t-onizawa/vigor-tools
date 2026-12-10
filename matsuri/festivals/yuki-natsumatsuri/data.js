@@ -22,8 +22,8 @@ const FESTIVAL = {
       label: "健田須賀神社",
       pointType: "shrine",
       query: "健田須賀神社 茨城県結城市結城195",
-      lat: null,
-      lng: null,
+      lat: 36.302643,
+      lng: 139.874771,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=健田須賀神社+茨城県結城市結城195",
       note: "健田須賀神社と氏子町内が祭りの会場です。"
     },

@@ -22,8 +22,8 @@ const FESTIVAL = {
       label: "八坂神社",
       pointType: "shrine",
       query: "八坂神社 茨城県土浦市真鍋5丁目9-1",
-      lat: null,
-      lng: null,
+      lat: 36.098377,
+      lng: 140.200302,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=八坂神社+茨城県土浦市真鍋5丁目9-1",
       note: "八坂神社は土浦祇園祭の中心となる神社です。"
     },

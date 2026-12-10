@@ -1493,14 +1493,15 @@
   renderShishiCta(festival);
   renderShishiStrip(festival);
 
-  byId("constant-sources").append(
+  // 静的に書き出した出典がある場合も、常に最新のdata.jsの内容へ差し替える（二重表示しない）
+  byId("constant-sources").replaceChildren(
     createSourceBlock(
       EN?.labels?.constantSourceTitle || "恒常情報",
       festival.constantInfo.confirmation,
       "constant"
     )
   );
-  byId("yearly-sources").append(
+  byId("yearly-sources").replaceChildren(
     createSourceBlock(
       EN?.labels?.yearlySourceTitle
         ? EN.labels.yearlySourceTitle(currentYear.year)

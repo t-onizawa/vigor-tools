@@ -22,8 +22,8 @@ const FESTIVAL = {
       label: "神峰神社",
       pointType: "shrine",
       query: "神峰神社 茨城県日立市宮田町5-1-1",
-      lat: null,
-      lng: null,
+      lat: 36.60574,
+      lng: 140.658035,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=神峰神社+茨城県日立市宮田町5-1-1",
       note: "神峰神社は7年に1度の大祭礼で4台の山車が一堂に会する中心地です。"
     },

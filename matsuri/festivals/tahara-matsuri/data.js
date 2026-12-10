@@ -22,8 +22,8 @@ const FESTIVAL = {
       "label": "田原まつり会館",
       "pointType": "venue",
       "query": "田原まつり会館 愛知県田原市田原町稗田17",
-      "lat": null,
-      "lng": null,
+      "lat": 34.668579,
+      "lng": 137.266617,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%94%B0%E5%8E%9F%E3%81%BE%E3%81%A4%E3%82%8A%E4%BC%9A%E9%A4%A8%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E7%94%B0%E5%8E%9F%E5%B8%82%E7%94%B0%E5%8E%9F%E7%94%BA%E7%A8%97%E7%94%B017",
       "note": "祭りの中心会場を基準とする。"
     },

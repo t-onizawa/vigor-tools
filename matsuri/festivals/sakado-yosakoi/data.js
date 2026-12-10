@@ -13,7 +13,7 @@ const FESTIVAL = {
     },
     access: { nearestStation: "東武東上線・越生線 坂戸駅北口から徒歩圏" },
     mapReference: {
-      label: "坂戸市文化会館ふれあ大駐車場", pointType: "main_venue", query: "坂戸市文化会館ふれあ 埼玉県坂戸市元町17-1", lat: null, lng: null,
+      label: "坂戸市文化会館ふれあ大駐車場", pointType: "main_venue", query: "坂戸市文化会館ふれあ 埼玉県坂戸市元町17-1", lat: 35.965855, lng: 139.397629,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=坂戸市文化会館ふれあ+埼玉県坂戸市元町17-1",
       note: "坂戸市が案内する会場のうち文化会館ふれあ大駐車場を基準地点とした。演舞は周辺の県道・市道を含む複数会場で行われる。"
     },

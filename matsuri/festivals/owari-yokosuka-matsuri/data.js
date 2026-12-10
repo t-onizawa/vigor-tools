@@ -22,8 +22,8 @@ const FESTIVAL = {
       "label": "愛宕神社",
       "pointType": "shrine",
       "query": "愛宕神社 愛知県東海市横須賀町四ノ割23-1",
-      "lat": null,
-      "lng": null,
+      "lat": 35.013542,
+      "lng": 136.885071,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%84%9B%E5%AE%95%E7%A5%9E%E7%A4%BE%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E6%9D%B1%E6%B5%B7%E5%B8%82%E6%A8%AA%E9%A0%88%E8%B3%80%E7%94%BA%E5%9B%9B%E3%83%8E%E5%89%B223-1",
       "note": "祭りの中心会場を基準とする。"
     },

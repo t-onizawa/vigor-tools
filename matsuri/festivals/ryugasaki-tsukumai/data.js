@@ -22,8 +22,8 @@ const FESTIVAL = {
       label: "八坂神社",
       pointType: "shrine",
       query: "八坂神社 茨城県龍ケ崎市上町4279",
-      lat: null,
-      lng: null,
+      lat: 35.905621,
+      lng: 140.185272,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=八坂神社+茨城県龍ケ崎市上町4279",
       note: "八坂神社は龍ケ崎の撞舞・祇園祭の中心となる神社です。"
     },

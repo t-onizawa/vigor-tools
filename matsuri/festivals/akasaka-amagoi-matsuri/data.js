@@ -20,8 +20,8 @@ const FESTIVAL = {
       "label": "宮道天神社",
       "pointType": "shrine",
       "query": "宮道天神社 愛知県豊川市赤坂町宮路1120",
-      "lat": null,
-      "lng": null,
+      "lat": 34.853931,
+      "lng": 137.298218,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%AE%AE%E9%81%93%E5%A4%A9%E7%A5%9E%E7%A4%BE%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E8%B1%8A%E5%B7%9D%E5%B8%82%E8%B5%A4%E5%9D%82%E7%94%BA%E5%AE%AE%E8%B7%AF1120",
       "note": "祭礼会場の宮道天神社を基準とする。"
     },

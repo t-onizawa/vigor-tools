@@ -22,8 +22,8 @@ const FESTIVAL = {
       label: "鹿島神社",
       pointType: "shrine",
       query: "鹿島神社 千葉県いすみ市大原1595",
-      lat: null,
-      lng: null,
+      lat: 35.237278,
+      lng: 140.391479,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=鹿島神社+千葉県いすみ市大原1595",
       note: "鹿島神社は大原地区の神輿10基が集まる中心地点です。"
     },

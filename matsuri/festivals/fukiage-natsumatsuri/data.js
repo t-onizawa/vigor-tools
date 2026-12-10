@@ -22,8 +22,8 @@ const FESTIVAL = {
       label: "吹上神社",
       pointType: "shrine",
       query: "吹上神社 埼玉県鴻巣市吹上本町4-14",
-      lat: null,
-      lng: null,
+      lat: 36.105713,
+      lng: 139.450104,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=吹上神社+埼玉県鴻巣市吹上本町4-14",
       note: "会場は吹上神社前と中山道の一部です。"
     },

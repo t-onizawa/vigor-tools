@@ -22,8 +22,8 @@ const FESTIVAL = {
       label: "五所駒瀧神社",
       pointType: "shrine",
       query: "五所駒瀧神社 茨城県桜川市真壁町山尾503",
-      lat: null,
-      lng: null,
+      lat: 36.264458,
+      lng: 140.115387,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=五所駒瀧神社+茨城県桜川市真壁町山尾503",
       note: "五所駒瀧神社は真壁祇園祭の中心となる神社です。1986年に国の記録作成等の措置を講ずべき無形民俗文化財に指定されました。"
     },

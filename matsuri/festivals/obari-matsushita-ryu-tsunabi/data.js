@@ -13,7 +13,7 @@ const FESTIVAL = {
     },
     access: { nearestStation: "つくばエクスプレス みらい平駅から会場行き無料シャトルバス（2026年公式案内）" },
     mapReference: {
-      label: "小張愛宕神社", pointType: "shrine", query: "小張愛宕神社 茨城県つくばみらい市小張3235", lat: null, lng: null,
+      label: "小張愛宕神社", pointType: "shrine", query: "小張愛宕神社 茨城県つくばみらい市小張3235", lat: 35.987427, lng: 140.044159,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=小張愛宕神社+茨城県つくばみらい市小張3235",
       note: "小張松下流綱火が奉納される小張愛宕神社を基準地点とした。"
     },
