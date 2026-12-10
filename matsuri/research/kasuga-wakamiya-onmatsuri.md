@@ -52,3 +52,16 @@
 
 - 背景画像：採用。https://www.youtube.com/watch?v=sqDwCwSmWSA の動画ページで投稿者 BinsukeIPO、2024年のお渡り式、25分40秒を直接確認。https://i.ytimg.com/vi/sqDwCwSmWSA/hqdefault.jpg を直接開き、時代装束の騎馬行列を写した文字のない現地実写であることを確認した（優先度1）。
 - 雰囲気動画：同動画は25分40秒のお渡り式の通し記録で、入口向けの祭り全体の短いダイジェストではないため採用しない。https://www.youtube.com/watch?v=gazSq8px984 は紙芝居で実写ではなく見送り。
+
+### 2026-12-11 実用情報の追記（Founder GO）
+
+- 追記: 12/17の時刻、特別桟敷席（料金・席数・締切）、交通規制、バス、駐車場。原文を直接取得して確認。
+- 二次サイト（japan-in-moments、may-money）は出典にしていない。
+- 観光協会ページの桟敷席見出しに「令和7年12月17日（水）」の旧表記が残るが、同ページの概要表「12月17日（木）」と予約期間「2026年10月20日〜12月14日」を採用。
+- 規制の時間帯・区域は県警の添付資料を未確認のため載せていない。
+- https://narashikanko.or.jp/feature/onmatsuri
+- https://reserve.narashikanko.or.jp/naratime/ja/
+- https://www.kasugataisha.or.jp/news/2026/11872/
+- https://www.police.pref.nara.jp/0000008253.html
+- https://www.narakotsu.co.jp/news/general/35885/
+- https://www.kasugataisha.or.jp/en/about_en/basic/
