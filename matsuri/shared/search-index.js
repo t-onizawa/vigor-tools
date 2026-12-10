@@ -3622,5 +3622,13 @@ const SEARCH_INDEX = [
     "prefecture": "兵庫県",
     "city": "赤穂市",
     "firstDate": "2026-12-14"
+  },
+  {
+    "slug": "ogano-teppo-matsuri",
+    "name": "鉄砲まつり",
+    "officialName": "八幡神社例大祭「鉄砲まつり」",
+    "prefecture": "埼玉県",
+    "city": "小鹿野町",
+    "firstDate": "2026-12-12"
   }
 ];
