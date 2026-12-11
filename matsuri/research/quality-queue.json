@@ -201,7 +201,7 @@
     { "slug": "kaku-no-ichi", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-11", "result": "added-image", "memo": "通常年の奉納神楽の実写を背景に採用。動画は長尺や開催年表示の問題のため見送り。" },
     { "slug": "kikuma-otouma-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-10", "result": "added-image", "memo": "神社公式動画の走り込む馬の実写を背景に採用。動画は長尺、読み間違い、単一行事中心で見送り。" },
     { "slug": "arida-umaimon-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-11", "result": "rejected-all", "memo": "商工会議所と現地動画を確認。動画は長尺記録・演舞のみ、画像は文字や飲食の主軸が分からない構図のため見送り。" },
-    { "slug": "higashiomi-nigohachi-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" },
+    { "slug": "higashiomi-nigohachi-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "in_progress", "lastTouchedOn": "2026-12-11", "result": null, "memo": "主催者と2021年活動動画、2026年ダンス動画を確認。通常の祭り会場を表すか次回判定。" },
     { "slug": "kimiidera-sennichi-mairi", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" }
   ]
 }
