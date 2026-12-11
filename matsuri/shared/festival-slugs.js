@@ -89,4 +89,5 @@ FESTIVAL_SLUGS.push("kainan-okashi-matsuri");
 FESTIVAL_SLUGS.push("arida-umaimon-matsuri");
 FESTIVAL_SLUGS.push("yuasa-osakana-matsuri", "higashiomi-nigohachi-matsuri");
 FESTIVAL_SLUGS.push("yamashina-gishi-matsuri", "ako-gishi-sai");
+FESTIVAL_SLUGS.push("tarobogu-ohitaki-taisai");
 FESTIVAL_SLUGS.push("ogano-teppo-matsuri");

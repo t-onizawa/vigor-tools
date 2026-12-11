@@ -3624,6 +3624,14 @@ const SEARCH_INDEX = [
     "firstDate": "2026-12-14"
   },
   {
+    "slug": "tarobogu-ohitaki-taisai",
+    "name": "太郎坊宮お火焚大祭",
+    "officialName": "お火焚大祭",
+    "prefecture": "滋賀県",
+    "city": "東近江市",
+    "firstDate": "2026-12-06"
+  },
+  {
     "slug": "ogano-teppo-matsuri",
     "name": "鉄砲まつり",
     "officialName": "八幡神社例大祭「鉄砲まつり」",
