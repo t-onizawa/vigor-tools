@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "portal": "onsen",
   "name": "日帰り温泉",
-  "updated": "2026-12-10",
-  "count": 10,
+  "updated": "2026-12-11",
+  "count": 11,
   "files": {
     "items": "https://vigorlab.net/onsen/data/v1/items.json"
   },

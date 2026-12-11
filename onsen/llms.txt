@@ -3,11 +3,11 @@
 > 営業時間、料金、定休日を公式ページで確認して並べています。確認できない項目は「未確認」のままにします。
 
 - [トップ](https://vigorlab.net/onsen/)
-- [データ（JSON）](https://vigorlab.net/onsen/data/v1/index.json): 10件、更新日 2026-12-10
+- [データ（JSON）](https://vigorlab.net/onsen/data/v1/index.json): 11件、更新日 2026-12-11
 
 ## 都道府県から探す
 
-[茨城県](https://vigorlab.net/onsen/prefectures/ibaraki/)／[栃木県](https://vigorlab.net/onsen/prefectures/tochigi/)／[群馬県](https://vigorlab.net/onsen/prefectures/gunma/)／[埼玉県](https://vigorlab.net/onsen/prefectures/saitama/)／[長野県](https://vigorlab.net/onsen/prefectures/nagano/)
+[茨城県](https://vigorlab.net/onsen/prefectures/ibaraki/)／[栃木県](https://vigorlab.net/onsen/prefectures/tochigi/)／[群馬県](https://vigorlab.net/onsen/prefectures/gunma/)／[埼玉県](https://vigorlab.net/onsen/prefectures/saitama/)／[千葉県](https://vigorlab.net/onsen/prefectures/chiba/)／[長野県](https://vigorlab.net/onsen/prefectures/nagano/)
 
 ## データの読み方
 
