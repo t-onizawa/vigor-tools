@@ -7,7 +7,7 @@
 //   node matsuri/scripts/finalize-additions.js notify <slug...> [--urls <url>...]
 //     push・Pages反映後：本番が200のURLだけをIndexNowへ一括通知する。失敗しても公開には影響しない（終了コード0）。
 //   node matsuri/scripts/finalize-additions.js x-draft <slug...> [--date YYYY-MM-DD] [--links first|all]
-//     X投稿下書きを標準出力へ出す（既定は1件目のみリンク付き）。
+//     X投稿下書きを標準出力へ出す（既定は全件リンク付き）。
 //
 // sitemap.xmlへの書き込みは、追加したページ分を`</urlset>`直前へ追記するだけ（root CLAUDE.md の例外ルール）。
 
@@ -170,7 +170,7 @@ function shortPrefecture(name) {
 function xDraft(slugs, opts) {
   requireSlugs(slugs);
   const date = opts.date || todayJst();
-  const linkAll = opts.links === "all";
+  const linkAll = opts.links !== "first";
   const lines = ["【お祭り追加】", `新しいお祭りを${slugs.length}件追加しました。`, ""];
   slugs.forEach((slug, i) => {
     const f = loadFestival(slug);

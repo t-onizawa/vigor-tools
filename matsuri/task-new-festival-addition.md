@@ -865,19 +865,20 @@ x-draft {追加順のslug...}` の出力（2026-10-20：スクリプト化）を
 {1件目の祭り名}（{1件目の都道府県。「県」「都」「府」は省略可}）
 https://vigorlab.net/matsuri/festivals/{1件目のslug}/?utm_source=x&utm_medium=social&utm_campaign=new_festival&utm_content={実行日、YYYY-MM-DD形式}
 {2件目の祭り名}（{2件目の都道府県}）
+https://vigorlab.net/matsuri/festivals/{2件目のslug}/?utm_source=x&utm_medium=social&utm_campaign=new_festival&utm_content={実行日、YYYY-MM-DD形式}
 {3件目の祭り名}（{3件目の都道府県}）
-（3件を超える場合も同様に列挙する）
+https://vigorlab.net/matsuri/festivals/{3件目のslug}/?utm_source=x&utm_medium=social&utm_campaign=new_festival&utm_content={実行日、YYYY-MM-DD形式}
+（3件を超える場合も祭り名とURLの組を同じように並べる）
 
 #祭り #山車 #神輿
 ```
 
 ルール：
 
-- リンクを付けるのは**追加順で1件目の祭りのみ**。2件目以降は祭り名
-  ＋都道府県のみを列挙し、リンクは付けない（Xの仕様上プレビュー
-  カードは1つしか表示されず、複数貼ると文字数を圧迫するだけのため）
+- **2件目以降も含め、追加した全件にUTM付きURLを付ける**。追加順に
+  祭り名と都道府県を記載し、その直下に対応するURLを置く
 - 追加が1件のみの場合は、その1件だけを上記フォーマットで出力する
-  （「1件追加しました」＋リンク付き1行のみ）
+  （「1件追加しました」＋祭り名とURLの1組）
 - ハッシュタグは`#祭り #山車 #神輿`で固定する
 - 見送った候補・不採用にした候補は含めない（実際に公開できた祭り
   のみ）
