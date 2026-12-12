@@ -3,7 +3,7 @@
 > 国土交通省の一覧にある全駅を都道府県ごとに掲載しています。住所、電話、駐車台数、設備は、公式ページで確認できた駅から順に追加しています。
 
 - [トップ](https://vigorlab.net/michi-no-eki/)
-- [データ（JSON）](https://vigorlab.net/michi-no-eki/data/v1/index.json): 1234件、更新日 2026-12-11
+- [データ（JSON）](https://vigorlab.net/michi-no-eki/data/v1/index.json): 1234件、更新日 2026-12-12
 
 ## 都道府県から探す
 
