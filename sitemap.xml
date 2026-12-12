@@ -7620,4 +7620,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/akihasan-jinja-hi-matsuri/</loc>
+    <lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/akihasan-shuyoji-hi-matsuri/</loc>
+    <lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
 </urlset>

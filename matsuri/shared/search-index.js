@@ -3638,5 +3638,21 @@ const SEARCH_INDEX = [
     "prefecture": "埼玉県",
     "city": "小鹿野町",
     "firstDate": "2026-12-12"
+  },
+  {
+    "slug": "akihasan-jinja-hi-matsuri",
+    "name": "秋葉神社 秋葉の火まつり",
+    "officialName": "秋葉の火まつり",
+    "prefecture": "静岡県",
+    "city": "浜松市天竜区",
+    "firstDate": "2026-12-15"
+  },
+  {
+    "slug": "akihasan-shuyoji-hi-matsuri",
+    "name": "秋葉寺の火まつり",
+    "officialName": "火まつり",
+    "prefecture": "静岡県",
+    "city": "浜松市天竜区",
+    "firstDate": "2026-12-15"
   }
 ];
