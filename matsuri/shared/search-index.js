@@ -3654,5 +3654,21 @@ const SEARCH_INDEX = [
     "prefecture": "静岡県",
     "city": "浜松市天竜区",
     "firstDate": "2026-12-15"
+  },
+  {
+    "slug": "sensoji-hagoita-ichi",
+    "name": "浅草寺歳の市（羽子板市）",
+    "officialName": "浅草寺歳の市（羽子板市）",
+    "prefecture": "東京都",
+    "city": "台東区",
+    "firstDate": "2026-12-17"
+  },
+  {
+    "slug": "kawaguchi-jinja-okame-ichi",
+    "name": "川口神社おかめ市",
+    "officialName": "おかめ市（大歳祭）",
+    "prefecture": "埼玉県",
+    "city": "川口市",
+    "firstDate": "2026-12-15"
   }
 ];
