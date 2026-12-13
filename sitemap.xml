@@ -3217,6 +3217,14 @@
     <lastmod>2026-12-12</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/matsuri/festivals/akihasan-jinja-hi-matsuri/</loc>
+    <lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/akihasan-shuyoji-hi-matsuri/</loc>
+    <lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/michi-no-eki/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -3519,6 +3527,12 @@
   <url>
     <loc>https://vigorlab.net/michi-no-eki/spots/aguripaku-yumesugito/</loc>
     <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/michi-no-eki/spots/airandoyuubetsu/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -4069,6 +4083,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/michi-no-eki/spots/kuromatsunai/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/michi-no-eki/spots/kusatsuundoujayakouen/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -4243,6 +4263,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/michi-no-eki/spots/moritomizuuminosatohorokanai/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/michi-no-eki/spots/motegi/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -4317,6 +4343,12 @@
   <url>
     <loc>https://vigorlab.net/michi-no-eki/spots/nasunoyoichinosato/</loc>
     <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/michi-no-eki/spots/natowa-esan/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -4483,6 +4515,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/michi-no-eki/spots/oumu/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/michi-no-eki/spots/ozekatashina/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -4567,6 +4605,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/michi-no-eki/spots/sarufutsukouen/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/michi-no-eki/spots/sashibanosatoichikai/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -4645,6 +4689,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/michi-no-eki/spots/shiretokorausu/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/michi-no-eki/spots/shiriuchi/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
@@ -4695,6 +4745,12 @@
   <url>
     <loc>https://vigorlab.net/michi-no-eki/spots/takeyuranosatoootaki/</loc>
     <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/michi-no-eki/spots/takikawa/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -4777,6 +4833,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/michi-no-eki/spots/tsurunuma/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/michi-no-eki/spots/ueda-michitokawanoeki/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -4785,6 +4847,12 @@
   <url>
     <loc>https://vigorlab.net/michi-no-eki/spots/ueno/</loc>
     <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/michi-no-eki/spots/utashinaichirorunoyu/</loc>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -7619,13 +7687,5 @@
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/akihasan-jinja-hi-matsuri/</loc>
-    <lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/akihasan-shuyoji-hi-matsuri/</loc>
-    <lastmod>2026-12-13</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
   </url>
 </urlset>
