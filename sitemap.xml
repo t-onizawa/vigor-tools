@@ -7762,4 +7762,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/toji-shimai-kobo/</loc>
+    <lastmod>2026-12-15</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/kitano-tenmangu-shimai-tenjin/</loc>
+    <lastmod>2026-12-15</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
 </urlset>

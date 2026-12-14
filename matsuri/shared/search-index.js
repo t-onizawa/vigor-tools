@@ -3670,5 +3670,21 @@ const SEARCH_INDEX = [
     "prefecture": "埼玉県",
     "city": "川口市",
     "firstDate": "2026-12-15"
+  },
+  {
+    "slug": "toji-shimai-kobo",
+    "name": "東寺 終い弘法",
+    "officialName": "終い弘法",
+    "prefecture": "京都府",
+    "city": "京都市南区",
+    "firstDate": "2026-12-21"
+  },
+  {
+    "slug": "kitano-tenmangu-shimai-tenjin",
+    "name": "北野天満宮 終い天神",
+    "officialName": "終い天神",
+    "prefecture": "京都府",
+    "city": "京都市上京区",
+    "firstDate": "2026-12-25"
   }
 ];
