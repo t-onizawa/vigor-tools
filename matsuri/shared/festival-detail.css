@@ -1452,3 +1452,45 @@ h2 {
 .accordion-section > summary {
   font-size: 1.0625rem;
 }
+
+/* 近くの道の駅・温泉・車中泊（相互リンク） */
+.nearby-subhead {
+  margin: 18px 0 10px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.nearby-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nearby-list a,
+.nearby-muni {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-radius: 10px;
+  background: var(--badge, #f1f1f1);
+  padding: 10px 16px;
+  color: var(--text, #111111);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nearby-muni {
+  margin-top: 14px;
+  color: var(--accent, #26415e);
+}
+
+.nearby-list .km {
+  flex: none;
+  color: var(--muted, #5f6368);
+  font-size: 0.9rem;
+  font-weight: 400;
+}

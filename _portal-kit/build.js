@@ -66,7 +66,8 @@ for (const slug of fs.readdirSync(path.join(ROOT, "matsuri", "festivals"))) {
   const city = String(F.city || "");
   const forms = [city, ...[...city.slice(0, 8)].map((c, i) => (c === "郡" ? city.slice(i + 1) : null)).filter(Boolean)];
   const hit = data.municipality.items.filter((m) => m.prefecture === F.prefecture && forms.some((x) => x.startsWith(m.name))).sort((a, b) => b.name.length - a.name.length)[0];
-  if (hit) festivals.push({ id: slug, name: F.name, municipalityCode: hit.id, season: F.constantInfo.schedulePattern });
+  const mr = (F.constantInfo && F.constantInfo.mapReference) || {};
+  if (hit) festivals.push({ id: slug, name: F.name, municipalityCode: hit.id, season: F.constantInfo.schedulePattern, lat: typeof mr.lat === "number" ? mr.lat : undefined, lng: typeof mr.lng === "number" ? mr.lng : undefined });
 }
 
 const hasDetail = (portal, it) => portal !== "michi-no-eki" || Boolean(it.address);
@@ -83,6 +84,42 @@ festivals.forEach((f) => addLink(f.municipalityCode, "festival", f));
 const muniPath = (m) => `/municipality/${m.prefSlug}/${m.id}/`;
 // 市区町村の個別ページは、掲載リンクが2件以上あるところだけ作る
 const hasMuniPage = (code) => muniLinks.has(code) && Object.values(muniLinks.get(code)).reduce((n, list) => n + list.length, 0) >= 2;
+
+
+// 近くの祭り・施設へのリンク（相互リンク）。座標が無いものは同じ市区町村→市区町村の代表点の近さで拾う
+const NEAR = require("./nearby");
+const entities = NEAR.makeEntities({ data, festivals, detailPath, hasDetail });
+function relatedFacility(portal, it) {
+  const self = entities.find((e) => e.type === portal && e.id === it.id);
+  const groups = self ? NEAR.nearby(entities, self, ["festival", "michi-no-eki", "onsen", "shachuhaku"].filter((t) => t !== portal)) : {};
+  const m = muni.get(it.municipalityCode);
+  const btn = m && hasMuniPage(m.id) ? `<p><a class="button ghost" href="${muniPath(m)}" data-nearby="municipality" data-portal="${portal}" data-item="${esc(it.id)}" data-target="${m.id}">${esc(m.name)}のページを見る</a></p>` : "";
+  return NEAR.nearbyHtml(portal, it.id, groups) + btn;
+}
+// 祭り詳細ページ（静的HTML）に「近くの道の駅・温泉・車中泊」を書き込む。マーカーで囲み、何度実行しても同じ結果になる
+function injectFestivalNearby() {
+  let n = 0;
+  for (const f of festivals) {
+    const file = path.join(ROOT, "matsuri", "festivals", f.id, "index.html");
+    if (!fs.existsSync(file)) continue;
+    const html = fs.readFileSync(file, "utf8");
+    const self = entities.find((e) => e.type === "festival" && e.id === f.id);
+    const groups = self ? NEAR.nearby(entities, self, ["michi-no-eki", "onsen", "shachuhaku"]) : {};
+    const m = muni.get(f.municipalityCode);
+    const muniLink = m && hasMuniPage(m.id) ? `<p><a class="nearby-muni" href="${muniPath(m)}" data-nearby="municipality" data-portal="matsuri" data-item="${esc(f.id)}" data-target="${m.id}">${esc(m.name)}の祭り・温泉・道の駅をまとめて見る</a></p>` : "";
+    const inner = NEAR.nearbyHtml("matsuri", f.id, groups, "nearby-list").replace(/<h2>/g, '<h3 class="nearby-subhead">').replace(/<\/h2>/g, "</h3>");
+    const block = inner || muniLink ? `<!--nearby:start--><section class="info-section nearby-section" id="nearby-section" aria-labelledby="nearby-heading"><h2 id="nearby-heading">この祭りの近くで</h2>${inner}${muniLink}<script src="/assets/consult.js" defer></script></section><!--nearby:end-->` : "<!--nearby:start--><!--nearby:end-->";
+    let next;
+    if (html.includes("<!--nearby:start-->")) next = html.replace(/<!--nearby:start-->[\s\S]*?<!--nearby:end-->/, () => block);
+    else {
+      const at = html.indexOf('<section class="info-section" id="related-festivals-section"');
+      if (at < 0) continue;
+      next = html.slice(0, at) + block + html.slice(at);
+    }
+    if (next !== html) { fs.writeFileSync(file, next); n++; }
+  }
+  return n;
+}
 
 const written = new Set();
 function out(rel, body) {
@@ -184,7 +221,7 @@ function placeHtml(portal, it) {
   const g = mapUrl(it);
   const prompt = consultPrompt(portal, it);
   const d = 0.006;
-  const embed = hasXY ? `<iframe class="map-frame" title="${esc(it.name)}の地図" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=${(it.lng - d).toFixed(5)}%2C${(it.lat - d).toFixed(5)}%2C${(it.lng + d).toFixed(5)}%2C${(it.lat + d).toFixed(5)}&amp;layer=mapnik&amp;marker=${it.lat}%2C${it.lng}"></iframe><p class="map-credit">地図：<a href="https://www.openstreetmap.org/?mlat=${it.lat}&amp;mlon=${it.lng}#map=17/${it.lat}/${it.lng}" rel="noopener">© OpenStreetMap contributors</a>。ピンの位置は住所から<a href="https://msearch.gsi.go.jp/address-search/AddressSearch" rel="noopener">国土地理院の住所検索</a>で求めた概略です。</p>` : "";
+  const embed = hasXY ? `<iframe class="map-frame" title="${esc(it.name)}の地図" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=${(it.lng - d).toFixed(5)}%2C${(it.lat - d).toFixed(5)}%2C${(it.lng + d).toFixed(5)}%2C${(it.lat + d).toFixed(5)}&amp;layer=mapnik&amp;marker=${it.lat}%2C${it.lng}"></iframe><p class="map-credit">地図：<a href="https://www.openstreetmap.org/?mlat=${it.lat}&amp;mlon=${it.lng}#map=17/${it.lat}/${it.lng}" rel="noopener">© OpenStreetMap contributors</a>。${it.geoSource === "osm" ? "ピンの位置は OpenStreetMap のデータ（ODbL）をもとにした概略です。" : `ピンの位置は住所から<a href="https://msearch.gsi.go.jp/address-search/AddressSearch" rel="noopener">国土地理院の住所検索</a>で求めた概略です。`}</p>` : "";
   const attrs = (k) => `data-consult="${k}" data-portal="${portal}" data-item="${esc(it.id)}"`;
   return `<h2>場所を調べる・AIに相談する</h2><div class="place" data-consult-scope>${embed}${g ? `<p><a class="button ghost" href="${esc(g)}" target="_blank" rel="noopener" ${attrs("gmaps")}>Googleマップで開く</a></p>` : ""}<ul class="ai">${AI_SERVICES.map(([k, label, url]) => `<li><a href="${esc(url(prompt))}" target="_blank" rel="noopener" ${attrs(k)} data-prompt="${esc(prompt)}">${label}</a></li>`).join("")}</ul><p class="consult-note" role="status" aria-live="polite" data-consult-note></p><details class="prompt"><summary>送る質問文を見る</summary><p>${esc(prompt)}</p></details><script src="/assets/consult.js" defer></script></div>`;
 }
@@ -254,7 +291,7 @@ function buildFacilityPortal(portal) {
       description: `${it.prefecture}の${it.name}。${summaryText}。確認日${it.confirmation.confirmedDate}。`.slice(0, 200),
       h1: it.name, lead: `${it.prefecture}${it.city || ""}の${cfg.name}`, crumbs: [...top, [it.prefecture, `/${portal}/prefectures/${it.prefSlug}/`], [it.name, url]],
       entity, confirmation: it.confirmation,
-      body: `<dl class="sheet">${rows.map(([k, l]) => `<div><dt>${l}</dt><dd>${k === "tel" && it.tel ? `<a href="tel:${esc(it.tel.replace(/[^0-9+]/g, ""))}">${esc(it.tel)}</a>` : lines(it[k])}</dd></div>`).join("")}</dl>${it.officialUrl ? `<p><a class="button" href="${esc(it.officialUrl)}" rel="noopener">公式ページを開く</a></p>` : ""}${it.otherSites && it.otherSites.length ? `<h2>ほかのサイトの施設ページ</h2><ul class="links">${it.otherSites.map((o) => `<li><a href="${esc(o.url)}" rel="noopener">${esc(o.label)}</a></li>`).join("")}</ul>` : ""}${placeHtml(portal, it)}${it.feeNote ? `<p class="note">${esc(it.feeNote)}</p>` : ""}${it.features && it.features.length ? `<h2>設備</h2><ul class="tags">${it.features.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${sourcesHtml(it.confirmation)}${related(it.municipalityCode, { portal, id: it.id })}`
+      body: `<dl class="sheet">${rows.map(([k, l]) => `<div><dt>${l}</dt><dd>${k === "tel" && it.tel ? `<a href="tel:${esc(it.tel.replace(/[^0-9+]/g, ""))}">${esc(it.tel)}</a>` : lines(it[k])}</dd></div>`).join("")}</dl>${it.officialUrl ? `<p><a class="button" href="${esc(it.officialUrl)}" rel="noopener">公式ページを開く</a></p>` : ""}${it.otherSites && it.otherSites.length ? `<h2>ほかのサイトの施設ページ</h2><ul class="links">${it.otherSites.map((o) => `<li><a href="${esc(o.url)}" rel="noopener">${esc(o.label)}</a></li>`).join("")}</ul>` : ""}${placeHtml(portal, it)}${it.feeNote ? `<p class="note">${esc(it.feeNote)}</p>` : ""}${it.features && it.features.length ? `<h2>設備</h2><ul class="tags">${it.features.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${sourcesHtml(it.confirmation)}${relatedFacility(portal, it)}`
     }));
   }
   return { items, detailed };
@@ -314,7 +351,7 @@ for (const [portal, cfg] of Object.entries(PORTALS)) {
   const { items, detailed } = portal === "municipality" ? buildMunicipality() : buildFacilityPortal(portal);
   const latest = items.map((i) => i.confirmation.confirmedDate).sort().pop();
   out(`${portal}/data/v1/items.json`, JSON.stringify({ schemaVersion: 1, portal, updated: latest, items }));
-  out(`${portal}/data/v1/index.json`, JSON.stringify({ schemaVersion: 1, portal, name: cfg.name, updated: latest, count: items.length, files: { items: `${ORIGIN}/${portal}/data/v1/items.json` }, nullMeans: "未確認（「なし」ではない）", citation: "各項目の confirmation.sources と、このサイトのページURLを出典として示してください" }, null, 2) + "\n");
+  out(`${portal}/data/v1/index.json`, JSON.stringify({ schemaVersion: 1, portal, name: cfg.name, updated: latest, count: items.length, files: { items: `${ORIGIN}/${portal}/data/v1/items.json` }, nullMeans: "未確認（「なし」ではない）", citation: "各項目の confirmation.sources と、このサイトのページURLを出典として示してください", geoNote: "lat/lng のうち geoSource が osm のものは © OpenStreetMap contributors（ODbL）のデータをもとにしています。それ以外は国土地理院の住所検索による概略位置です" }, null, 2) + "\n");
   const prefs = prefNames.filter((p) => items.some((i) => i.prefecture === p));
   const prefUrl = (p) => (portal === "municipality" ? `${ORIGIN}/municipality/${prefSlug.get(p)}/` : `${ORIGIN}/${portal}/prefectures/${prefSlug.get(p)}/`);
   out(`${portal}/llms.txt`, `# VIGOR LAB ${cfg.name}
@@ -345,3 +382,4 @@ ${Object.entries(PORTALS).filter(([k]) => k !== portal).map(([k, p]) => `- [${p.
 console.log("portal / items / detail pages");
 report.forEach((r) => console.log(r.join(" / ")));
 console.log("festivals linked to municipalities:", festivals.length, "files:", written.size);
+console.log("festival pages with nearby block updated:", injectFestivalNearby());

@@ -102,4 +102,8 @@ footer .wrap { padding-block:32px 48px; }
 .prompt { margin:0 0 8px; font-size:14px; color:var(--muted); }
 .prompt summary { display:flex; align-items:center; min-height:44px; cursor:pointer; }
 .prompt p { margin:0; padding:16px 20px; border-radius:16px; background:var(--surface); user-select:all; }
+
+/* 近くの祭り・施設（距離つき） */
+.links.nearby a { justify-content:space-between; gap:12px; }
+.km { flex:none; color:var(--muted); font-size:14px; font-weight:400; }
 .row[hidden]{display:none}

@@ -36,7 +36,7 @@ jobs:
           node _portal-kit/sitemap.js | tee -a "$GITHUB_STEP_SUMMARY"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add onsen michi-no-eki shachuhaku municipality sitemap.xml
+          git add onsen michi-no-eki shachuhaku municipality matsuri/festivals sitemap.xml
           if git diff --cached --quiet; then
             echo '差分なし：コミットしません。' >> "$GITHUB_STEP_SUMMARY"
             exit 0
