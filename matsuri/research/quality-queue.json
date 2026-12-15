@@ -203,6 +203,6 @@
     { "slug": "arida-umaimon-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-11", "result": "rejected-all", "memo": "商工会議所と現地動画を確認。動画は長尺記録・演舞のみ、画像は文字や飲食の主軸が分からない構図のため見送り。" },
     { "slug": "higashiomi-nigohachi-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-13", "result": "rejected-all", "memo": "主催団体案内と動画・画像を直接確認。上映用インタビューや一団体のダンスは代表動画に不適、画像は祭りの主役が分かりにくく見送り。" },
     { "slug": "kimiidera-sennichi-mairi", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-14", "result": "added-image", "memo": "紀三井寺関係者の動画の乙姫行脚画像を背景に採用。動画は行脚主体のため代表動画への追加を見送り。" },
-    { "slug": "ako-gishi-sai", "lane": "0", "reason": "開催当日で背景画像と動画が未設定", "status": "in_progress", "lastTouchedOn": "2026-12-14", "result": null, "memo": "赤穂市公式動画の投稿者・尺と文字入りサムネイルを確認。代替フレームと本編を次回確認。" }
+    { "slug": "ako-gishi-sai", "lane": "0", "reason": "開催当日で背景画像と動画が未設定", "status": "done", "lastTouchedOn": "2026-12-15", "result": "added-video", "memo": "赤穂市公式の2024年パレード映像を採用。画像候補は大きな文字または低解像度で見送り。" }
   ]
 }

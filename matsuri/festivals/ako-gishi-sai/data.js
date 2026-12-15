@@ -20,7 +20,17 @@ const FESTIVAL = {
     },
     "mapReference": null,
     "highlightComment": "赤穂城跡から続くお城通りを義士行列が進み、忠臣蔵の名場面を表現した山車や大名行列も登場します。",
-    "atmosphereMedia": [],
+    "atmosphereMedia": [{
+      "type": "youtube",
+      "url": "https://www.youtube.com/watch?v=3717C6wrNJY",
+      "contentId": "3717C6wrNJY",
+      "title": "第121回赤穂義士祭",
+      "publisher": "赤穂市公式動画チャンネル-Channel AKO-",
+      "publisherType": "government",
+      "purpose": "festival_atmosphere",
+      "publishedYear": 2024,
+      "checkedDate": "2026-12-15"
+    }],
     "backgroundImage": null,
     "confirmation": {
       "verified": true,
