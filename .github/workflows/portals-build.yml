@@ -34,9 +34,10 @@ jobs:
           set -euo pipefail
           node _portal-kit/build.js | tee -a "$GITHUB_STEP_SUMMARY"
           node _portal-kit/sitemap.js | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$(date -u +%u)" = "1" ]; then python3 _portal-kit/photo_report.py >> "$GITHUB_STEP_SUMMARY"; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add onsen michi-no-eki shachuhaku municipality matsuri/festivals sitemap.xml
+          git add onsen michi-no-eki shachuhaku municipality matsuri/festivals _analytics/photo-coverage sitemap.xml
           if git diff --cached --quiet; then
             echo '差分なし：コミットしません。' >> "$GITHUB_STEP_SUMMARY"
             exit 0
