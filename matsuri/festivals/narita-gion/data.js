@@ -6,6 +6,7 @@ const FESTIVAL = {
   city: "成田市",
   areaTag: "chiba",
   constantInfo: {
+    commonsPhoto: {"file": "Narita-gion-festival-1,Narita-city,Japan.jpg", "page": "https://commons.wikimedia.org/wiki/File:Narita-gion-festival-1,Narita-city,Japan.jpg", "artist": "katorisi", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Narita-gion-festival-1%2CNarita-city%2CJapan.jpg/960px-Narita-gion-festival-1%2CNarita-city%2CJapan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 3872, "height": 2592, "article": "成田祇園祭", "checked": "2026-12-15"},
     schedulePattern: "例年7月上旬〜中旬の3日間",
     features: {
       hasDashi: true,
@@ -20,10 +21,11 @@ const FESTIVAL = {
     },
     mapReference: {
       label: "成田山新勝寺",
+      lat: 35.786306,
+      lng: 140.318572,
+      geoSource: "osm",
       pointType: "other",
       query: "成田山新勝寺 千葉県成田市成田1",
-      lat: null,
-      lng: null,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=成田山新勝寺+千葉県成田市成田1",
       note: "成田山新勝寺は成田祇園祭の中心となる宗教施設です。"
     },

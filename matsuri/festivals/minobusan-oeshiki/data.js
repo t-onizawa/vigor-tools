@@ -22,8 +22,6 @@ const FESTIVAL = {
       "label": "身延山久遠寺",
       "pointType": "main_venue",
       "query": "身延山久遠寺 山梨県身延町身延3567",
-      "lat": 35.3814886,
-      "lng": 138.4260761,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%BA%AB%E5%BB%B6%E5%B1%B1%E4%B9%85%E9%81%A0%E5%AF%BA%20%E5%B1%B1%E6%A2%A8%E7%9C%8C%E8%BA%AB%E5%BB%B6%E7%94%BA%E8%BA%AB%E5%BB%B63567",
       "note": "身延山久遠寺を示す基準地点。総門からの万灯練供養の経路全体を表す座標ではない。"
     },

@@ -13,7 +13,12 @@ const FESTIVAL = {
     },
     access: { nearestStation: "真岡鐵道 真岡駅" },
     mapReference: {
-      label: "大前神社", pointType: "shrine", query: "大前神社 栃木県真岡市", lat: null, lng: null,
+      label: "大前神社",
+      lat: 36.449343,
+      lng: 140.026197,
+      geoSource: "osm",
+      pointType: "shrine",
+      query: "大前神社 栃木県真岡市",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=大前神社+栃木県真岡市",
       note: "大前神社から真岡市役所周辺、五行川河畔を巡ります。"
     },

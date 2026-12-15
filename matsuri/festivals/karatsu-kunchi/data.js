@@ -20,10 +20,11 @@ const FESTIVAL = {
     },
     "mapReference": {
       "label": "唐津神社",
+      "lat": 33.451951,
+      "lng": 129.969484,
+      "geoSource": "osm",
       "pointType": "shrine",
       "query": "佐賀県唐津市南城内3-13 唐津神社",
-      "lat": 33.4522177,
-      "lng": 129.9695701,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=唐津神社",
       "note": "秋季例大祭の中心となる神社。"
     },

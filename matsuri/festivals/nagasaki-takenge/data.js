@@ -6,6 +6,7 @@ const FESTIVAL = {
   "city": "長崎市",
   "areaTag": "nagasaki",
   "constantInfo": {
+    "commonsPhoto": {"file": "PA150042_copy.jpg", "page": "https://commons.wikimedia.org/wiki/File:PA150042_copy.jpg", "artist": "Yunima", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/PA150042_copy.jpg/960px-PA150042_copy.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 4288, "height": 3216, "article": "竹ン芸", "checked": "2026-12-15"},
     "schedulePattern": "毎年10月14日・15日",
     "features": {
       "hasDashi": null,
@@ -22,8 +23,6 @@ const FESTIVAL = {
       "label": "若宮稲荷神社",
       "pointType": "shrine",
       "query": "若宮稲荷神社 長崎市伊良林2-10-2",
-      "lat": 32.749121,
-      "lng": 129.887942,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%8B%A5%E5%AE%AE%E7%A8%B2%E8%8D%B7%E7%A5%9E%E7%A4%BE%20%E9%95%B7%E5%B4%8E%E5%B8%82%E4%BC%8A%E8%89%AF%E6%9E%972-10-2",
       "note": "公式案内の会場を観覧の基準とする。"
     },

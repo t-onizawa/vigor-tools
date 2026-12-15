@@ -6,6 +6,7 @@ const FESTIVAL = {
   "city": "徳島市",
   "areaTag": "tokushima",
   "constantInfo": {
+    "commonsPhoto": {"file": "Awa-odori_2008_Tokushima.jpg", "page": "https://commons.wikimedia.org/wiki/File:Awa-odori_2008_Tokushima.jpg", "artist": "Rosino", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Awa-odori_2008_Tokushima.jpg/960px-Awa-odori_2008_Tokushima.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 2667, "height": 2000, "article": "徳島市阿波おどり", "checked": "2026-12-15"},
     "schedulePattern": "毎年8月12日〜15日（前夜行事あり）",
     "features": {
       "hasDashi": false,

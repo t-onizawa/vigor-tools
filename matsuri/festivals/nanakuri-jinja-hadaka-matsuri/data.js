@@ -20,10 +20,11 @@ const FESTIVAL = {
     },
     "mapReference": {
       "label": "七久里神社",
+      "lat": 35.475492,
+      "lng": 137.757672,
+      "geoSource": "osm",
       "pointType": "shrine",
       "query": "七久里神社 長野県飯田市山本",
-      "lat": 35.4754938,
-      "lng": 137.7576262,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%83%E4%B9%85%E9%87%8C%E7%A5%9E%E7%A4%BE%20%E9%95%B7%E9%87%8E%E7%9C%8C%E9%A3%AF%E7%94%B0%E5%B8%82%E5%B1%B1%E6%9C%AC",
       "note": "祭礼に対応する神社の基準地点。巡行・観覧範囲全体を表す座標ではない。"
     },

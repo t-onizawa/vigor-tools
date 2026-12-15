@@ -20,5 +20,6 @@
 
 - [VIGOR ONSEN｜温泉](https://vigorlab.net/onsen/)
 - [VIGOR MICHINOEKI｜道の駅](https://vigorlab.net/michi-no-eki/)
+- [VIGOR STATION｜駅](https://vigorlab.net/station/)
 - [VIGOR TOWN｜市町村](https://vigorlab.net/municipality/)
 - [VIGOR MATSURI｜祭り](https://vigorlab.net/matsuri/)

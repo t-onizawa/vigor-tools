@@ -18,10 +18,11 @@ const FESTIVAL = {
     "access": {"nearestStation": "名鉄 豊田市駅などからバス「香嵐渓」下車"},
     "mapReference": {
       "label": "足助八幡宮",
+      "lat": 35.134201,
+      "lng": 137.3108,
+      "geoSource": "osm",
       "pointType": "shrine",
       "query": "足助八幡宮 愛知県豊田市足助町宮ノ後12",
-      "lat": null,
-      "lng": null,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%B6%B3%E5%8A%A9%E5%85%AB%E5%B9%A1%E5%AE%AE%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E8%B1%8A%E7%94%B0%E5%B8%82%E8%B6%B3%E5%8A%A9%E7%94%BA%E5%AE%AE%E3%83%8E%E5%BE%8C12",
       "note": "祭りの中心会場を基準とする。"
     },

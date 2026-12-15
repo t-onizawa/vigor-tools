@@ -22,8 +22,6 @@ const FESTIVAL = {
       "label": "西条中央公園（メイン会場・東側）",
       "pointType": "park",
       "query": "西条中央公園 広島県東広島市西条栄町",
-      "lat": 34.427639,
-      "lng": 132.7423633,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%A5%BF%E6%9D%A1%E4%B8%AD%E5%A4%AE%E5%85%AC%E5%9C%92%20%E5%BA%83%E5%B3%B6%E7%9C%8C%E6%9D%B1%E5%BA%83%E5%B3%B6%E5%B8%82%E8%A5%BF%E6%9D%A1%E6%A0%84%E7%94%BA",
       "note": "祭りの位置を理解するための基準地点。巡行や観覧の範囲全体を示す座標ではない。"
     },

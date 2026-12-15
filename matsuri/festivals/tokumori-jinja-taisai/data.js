@@ -20,10 +20,11 @@ const FESTIVAL = {
     },
     "mapReference": {
       "label": "徳守神社",
+      "lat": 35.060374,
+      "lng": 133.995093,
+      "geoSource": "osm",
       "pointType": "shrine",
       "query": "徳守神社 岡山県津山市宮脇町5",
-      "lat": 35.0602628,
-      "lng": 133.995036,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%BE%B3%E5%AE%88%E7%A5%9E%E7%A4%BE%20%E5%B2%A1%E5%B1%B1%E7%9C%8C%E6%B4%A5%E5%B1%B1%E5%B8%82%E5%AE%AE%E8%84%87%E7%94%BA5",
       "note": "祭りの位置を理解するための基準地点。巡行・観覧範囲全体を表す座標ではない。"
     },

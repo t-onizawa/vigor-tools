@@ -6,6 +6,7 @@ const FESTIVAL = {
   city: "越谷市",
   areaTag: "saitama",
   constantInfo: {
+    commonsPhoto: {"file": "Koshigayaawaodori.jpg", "page": "https://commons.wikimedia.org/wiki/File:Koshigayaawaodori.jpg", "artist": "Ocdp", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Koshigayaawaodori.jpg/960px-Koshigayaawaodori.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 2970, "height": 1970, "article": "南越谷阿波踊り", "checked": "2026-12-15"},
     schedulePattern: "例年8月下旬の金曜前夜祭・土曜日曜本祭",
     features: {
       hasDashi: "n/a", hasMikoshi: "n/a", hasDanceOnDashi: false, hasParade: true, highlightTime: "evening",

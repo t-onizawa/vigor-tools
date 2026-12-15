@@ -20,10 +20,11 @@ const FESTIVAL = {
     },
     "mapReference": {
       "label": "牛窓神社",
+      "lat": 34.622819,
+      "lng": 134.172526,
+      "geoSource": "osm",
       "pointType": "shrine",
       "query": "牛窓神社 岡山県瀬戸内市牛窓町牛窓2147",
-      "lat": null,
-      "lng": null,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%89%9B%E7%AA%93%E7%A5%9E%E7%A4%BE%20%E5%B2%A1%E5%B1%B1%E7%9C%8C%E7%80%AC%E6%88%B8%E5%86%85%E5%B8%82%E7%89%9B%E7%AA%93%E7%94%BA%E7%89%9B%E7%AA%932147",
       "note": "祭りの位置を理解するための基準地点。神社・本殿・社務所の複数候補があるため座標は未確定。巡行・観覧範囲全体を表す座標ではない。"
     },

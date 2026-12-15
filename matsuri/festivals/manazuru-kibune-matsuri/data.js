@@ -6,6 +6,7 @@ const FESTIVAL = {
   city: "真鶴町",
   areaTag: "kanagawa",
   constantInfo: {
+    commonsPhoto: {"file": "西小早船・貴宮丸_海上渡御.jpg", "page": "https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E5%B0%8F%E6%97%A9%E8%88%B9%E3%83%BB%E8%B2%B4%E5%AE%AE%E4%B8%B8_%E6%B5%B7%E4%B8%8A%E6%B8%A1%E5%BE%A1.jpg", "artist": "Kazuhiro.manazuru", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/%E8%A5%BF%E5%B0%8F%E6%97%A9%E8%88%B9%E3%83%BB%E8%B2%B4%E5%AE%AE%E4%B8%B8_%E6%B5%B7%E4%B8%8A%E6%B8%A1%E5%BE%A1.jpg/960px-%E8%A5%BF%E5%B0%8F%E6%97%A9%E8%88%B9%E3%83%BB%E8%B2%B4%E5%AE%AE%E4%B8%B8_%E6%B5%B7%E4%B8%8A%E6%B8%A1%E5%BE%A1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 4032, "height": 3024, "article": "貴船まつり", "checked": "2026-12-15"},
     schedulePattern: "例年7月最終土曜日とその前日",
     features: {
       hasDashi: false,
@@ -20,10 +21,11 @@ const FESTIVAL = {
     },
     mapReference: {
       label: "貴船神社",
+      lat: 35.149928,
+      lng: 139.146155,
+      geoSource: "osm",
       pointType: "shrine",
       query: "貴船神社 神奈川県真鶴町",
-      lat: null,
-      lng: null,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=貴船神社+神奈川県真鶴町",
       note: "貴船神社と真鶴港、町内が主な舞台です。"
     },

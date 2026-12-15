@@ -6,6 +6,7 @@ const FESTIVAL = {
   "city": "新居浜市",
   "areaTag": "ehime",
   "constantInfo": {
+    "commonsPhoto": {"file": "山根グラウンド（2009年新居浜太鼓祭り）_-_Panoramio_28123946.jpg", "page": "https://commons.wikimedia.org/wiki/File:%E5%B1%B1%E6%A0%B9%E3%82%B0%E3%83%A9%E3%82%A6%E3%83%B3%E3%83%89%EF%BC%882009%E5%B9%B4%E6%96%B0%E5%B1%85%E6%B5%9C%E5%A4%AA%E9%BC%93%E7%A5%AD%E3%82%8A%EF%BC%89_-_Panoramio_28123946.jpg", "artist": "osamu tanaka", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/%E5%B1%B1%E6%A0%B9%E3%82%B0%E3%83%A9%E3%82%A6%E3%83%B3%E3%83%89%EF%BC%882009%E5%B9%B4%E6%96%B0%E5%B1%85%E6%B5%9C%E5%A4%AA%E9%BC%93%E7%A5%AD%E3%82%8A%EF%BC%89_-_Panoramio_28123946.jpg/960px-%E5%B1%B1%E6%A0%B9%E3%82%B0%E3%83%A9%E3%82%A6%E3%83%B3%E3%83%89%EF%BC%882009%E5%B9%B4%E6%96%B0%E5%B1%85%E6%B5%9C%E5%A4%AA%E9%BC%93%E7%A5%AD%E3%82%8A%EF%BC%89_-_Panoramio_28123946.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 2560, "height": 1920, "article": "新居浜太鼓祭り", "checked": "2026-12-15"},
     "schedulePattern": "毎年10月中旬（地区により日程が異なる）",
     "features": {
       "hasDashi": true,
@@ -22,8 +23,6 @@ const FESTIVAL = {
       "label": "山根グラウンド",
       "pointType": "viewing_point",
       "query": "愛媛県新居浜市 山根グラウンド",
-      "lat": 33.9224939,
-      "lng": 133.3099683,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=新居浜市+山根グラウンド",
       "note": "主要なかきくらべ会場の一つ。地区ごとに会場と日程が異なる。"
     },

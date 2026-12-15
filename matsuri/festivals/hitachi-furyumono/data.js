@@ -6,6 +6,7 @@ const FESTIVAL = {
   city: "日立市",
   areaTag: "ibaraki",
   constantInfo: {
+    commonsPhoto: {"file": "Hitachi_Furyumono,_Ibaraki_13.jpg", "page": "https://commons.wikimedia.org/wiki/File:Hitachi_Furyumono,_Ibaraki_13.jpg", "artist": "Σ64", "license": "CC BY 4.0", "licenseUrl": "https://creativecommons.org/licenses/by/4.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Hitachi_Furyumono%2C_Ibaraki_13.jpg/960px-Hitachi_Furyumono%2C_Ibaraki_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 5048, "height": 3365, "article": "日立風流物", "checked": "2026-12-15"},
     schedulePattern: "毎年4月に日立さくらまつりで山車1基を公開。7年に1度、5月に神峰神社大祭礼で山車4基すべてを公開（前回・次回は令和8年〔2026年〕5月3日〜5日）",
     features: {
       hasDashi: true,
@@ -20,10 +21,11 @@ const FESTIVAL = {
     },
     mapReference: {
       label: "神峰神社",
+      lat: 36.605692,
+      lng: 140.658079,
+      geoSource: "osm",
       pointType: "shrine",
       query: "神峰神社 茨城県日立市宮田町5-1-1",
-      lat: 36.60574,
-      lng: 140.658035,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=神峰神社+茨城県日立市宮田町5-1-1",
       note: "神峰神社は7年に1度の大祭礼で4台の山車が一堂に会する中心地です。"
     },

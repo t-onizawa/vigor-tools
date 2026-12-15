@@ -13,7 +13,12 @@ const FESTIVAL = {
     },
     access: { nearestStation: "JR・私鉄・地下鉄各線 新宿駅から徒歩圏" },
     mapReference: {
-      label: "新宿駅東口", pointType: "viewing_point", query: "新宿駅東口 東京都新宿区", lat: null, lng: null,
+      label: "新宿駅東口",
+      lat: 35.692251,
+      lng: 139.701771,
+      geoSource: "osm",
+      pointType: "viewing_point",
+      query: "新宿駅東口 東京都新宿区",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=新宿駅東口+東京都新宿区",
       note: "新宿駅東西の複数の演舞会場のうち、東口側を観覧の基準地点とした。会場と時間は公式プログラムで要確認。"
     },

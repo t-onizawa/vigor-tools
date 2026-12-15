@@ -6,6 +6,7 @@ const FESTIVAL = {
   "city": "日向市",
   "areaTag": "miyazaki",
   "constantInfo": {
+    "commonsPhoto": {"file": "日向ひょっとこ夏祭りパレード.jpg", "page": "https://commons.wikimedia.org/wiki/File:%E6%97%A5%E5%90%91%E3%81%B2%E3%82%87%E3%81%A3%E3%81%A8%E3%81%93%E5%A4%8F%E7%A5%AD%E3%82%8A%E3%83%91%E3%83%AC%E3%83%BC%E3%83%89.jpg", "artist": "k.kuroki", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/%E6%97%A5%E5%90%91%E3%81%B2%E3%82%87%E3%81%A3%E3%81%A8%E3%81%93%E5%A4%8F%E7%A5%AD%E3%82%8A%E3%83%91%E3%83%AC%E3%83%BC%E3%83%89.jpg/960px-%E6%97%A5%E5%90%91%E3%81%B2%E3%82%87%E3%81%A3%E3%81%A8%E3%81%93%E5%A4%8F%E7%A5%AD%E3%82%8A%E3%83%91%E3%83%AC%E3%83%BC%E3%83%89.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 5472, "height": 3648, "article": "日向ひょっとこ夏祭り", "checked": "2026-12-15"},
     "schedulePattern": "毎年8月第1土曜日（前夜祭あり）",
     "features": {
       "hasDashi": false,

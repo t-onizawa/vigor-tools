@@ -6,6 +6,7 @@ const FESTIVAL = {
   city: "平塚市",
   areaTag: "kanagawa",
   constantInfo: {
+    commonsPhoto: {"file": "Hiratsuka_Tanabata_2008_daytime-1.jpg", "page": "https://commons.wikimedia.org/wiki/File:Hiratsuka_Tanabata_2008_daytime-1.jpg", "artist": "Cassiopeia sweet", "license": "Public domain", "licenseUrl": "", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Hiratsuka_Tanabata_2008_daytime-1.jpg/960px-Hiratsuka_Tanabata_2008_daytime-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 1600, "height": 1200, "article": "湘南ひらつか七夕まつり", "checked": "2026-12-15"},
     schedulePattern: "例年7月上旬の金曜から日曜",
     features: {
       hasDashi: "n/a", hasMikoshi: "n/a", hasDanceOnDashi: false, hasParade: true, highlightTime: "both",

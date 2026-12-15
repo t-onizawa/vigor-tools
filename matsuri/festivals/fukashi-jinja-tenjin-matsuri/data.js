@@ -20,10 +20,11 @@ const FESTIVAL = {
     },
     "mapReference": {
       "label": "深志神社",
+      "lat": 36.229752,
+      "lng": 137.973544,
+      "geoSource": "osm",
       "pointType": "shrine",
       "query": "深志神社 長野県松本市深志3丁目7-43",
-      "lat": 36.2298755,
-      "lng": 137.9737996,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%B7%B1%E5%BF%97%E7%A5%9E%E7%A4%BE%20%E9%95%B7%E9%87%8E%E7%9C%8C%E6%9D%BE%E6%9C%AC%E5%B8%82%E6%B7%B1%E5%BF%973%E4%B8%81%E7%9B%AE7-43",
       "note": "祭礼に対応する神社の基準地点。巡行・観覧範囲全体を表す座標ではない。"
     },

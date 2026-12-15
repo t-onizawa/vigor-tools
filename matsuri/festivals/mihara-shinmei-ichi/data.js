@@ -22,8 +22,6 @@ const FESTIVAL = {
       "label": "JR三原駅（神明市・北側会場への基準地点）",
       "pointType": "station",
       "query": "三原駅 広島県三原市城町",
-      "lat": 34.4007078,
-      "lng": 133.0831972,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E5%8E%9F%E9%A7%85%20%E5%BA%83%E5%B3%B6%E7%9C%8C%E4%B8%89%E5%8E%9F%E5%B8%82%E5%9F%8E%E7%94%BA",
       "note": "祭りの位置を理解するための基準地点。巡行や観覧の範囲全体を示す座標ではない。"
     },

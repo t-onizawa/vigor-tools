@@ -13,7 +13,12 @@ const FESTIVAL = {
     },
     access: { nearestStation: "JR内房線 館山駅から白浜方面行きバス" },
     mapReference: {
-      label: "野島崎公園", pointType: "main_venue", query: "野島崎公園 千葉県南房総市白浜町白浜627-9", lat: null, lng: null,
+      label: "野島崎公園",
+      lat: 34.901739,
+      lng: 139.888313,
+      geoSource: "osm",
+      pointType: "main_venue",
+      query: "野島崎公園 千葉県南房総市白浜町白浜627-9",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=野島崎公園+千葉県南房総市白浜町白浜627-9",
       note: "千葉県公式が2026年事業会場として示す野島崎公園・野島漁港のうち、野島崎公園を基準地点とした。"
     },

@@ -20,10 +20,11 @@ const FESTIVAL = {
     },
     mapReference: {
       label: "曲がり松商店街",
+      lat: 36.314949,
+      lng: 140.574313,
+      geoSource: "osm",
       pointType: "viewing_point",
       query: "曲がり松商店街 茨城県大洗町",
-      lat: null,
-      lng: null,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=曲がり松商店街+茨城県大洗町",
       note: "本祭では曲がり松商店街から大貫商店街までが歩行者天国となります。神事は大洗磯前神社で行われます。"
     },

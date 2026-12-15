@@ -6,6 +6,7 @@ const FESTIVAL = {
   "city": "豊田市",
   "areaTag": "aichi",
   "constantInfo": {
+    "commonsPhoto": {"file": "Koromo-matsuri-2026-7.jpg", "page": "https://commons.wikimedia.org/wiki/File:Koromo-matsuri-2026-7.jpg", "artist": "Evelyn-rose", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Koromo-matsuri-2026-7.jpg/960px-Koromo-matsuri-2026-7.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 2422, "height": 1816, "article": "挙母祭り", "checked": "2026-12-15"},
     "schedulePattern": "毎年10月第3日曜日と前日",
     "features": {
       "hasDashi": true,
@@ -20,10 +21,11 @@ const FESTIVAL = {
     },
     "mapReference": {
       "label": "挙母神社",
+      "lat": 35.085358,
+      "lng": 137.162028,
+      "geoSource": "osm",
       "pointType": "shrine",
       "query": "挙母神社 愛知県豊田市挙母町5-1",
-      "lat": 35.0852769,
-      "lng": 137.1620107,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%8C%99%E6%AF%8D%E7%A5%9E%E7%A4%BE%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E8%B1%8A%E7%94%B0%E5%B8%82%E6%8C%99%E6%AF%8D%E7%94%BA5-1",
       "note": "祭りの中心会場を基準とする。"
     },

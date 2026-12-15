@@ -6,6 +6,7 @@ const FESTIVAL = {
   city: "潮来市",
   areaTag: "ibaraki",
   constantInfo: {
+    commonsPhoto: {"file": "Hamacyo,itako-gion-festival,itako-city,japan.JPG", "page": "https://commons.wikimedia.org/wiki/File:Hamacyo,itako-gion-festival,itako-city,japan.JPG", "artist": "katorisi", "license": "CC BY 3.0", "licenseUrl": "https://creativecommons.org/licenses/by/3.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Hamacyo%2Citako-gion-festival%2Citako-city%2Cjapan.JPG/960px-Hamacyo%2Citako-gion-festival%2Citako-city%2Cjapan.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 1200, "height": 1600, "article": "潮来祇園祭禮", "checked": "2026-12-15"},
     schedulePattern: "例年8月第一金曜日〜日曜日の3日間",
     features: {
       hasDashi: true,

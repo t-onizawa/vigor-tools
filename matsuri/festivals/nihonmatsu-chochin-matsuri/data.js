@@ -20,10 +20,11 @@ const FESTIVAL = {
     },
     "mapReference": {
       "label": "二本松神社",
+      "lat": 37.592648,
+      "lng": 140.434517,
+      "geoSource": "osm",
       "pointType": "shrine",
       "query": "二本松神社 福島県二本松市本町1-61",
-      "lat": 37.5922556,
-      "lng": 140.4347891,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BA%8C%E6%9C%AC%E6%9D%BE%E7%A5%9E%E7%A4%BE%20%E7%A6%8F%E5%B3%B6%E7%9C%8C%E4%BA%8C%E6%9C%AC%E6%9D%BE%E5%B8%82%E6%9C%AC%E7%94%BA1-61",
       "note": "公式案内に対応する基準地点。巡行全域を表す座標ではなく、当日の運行・観覧場所は公式案内を確認。"
     },

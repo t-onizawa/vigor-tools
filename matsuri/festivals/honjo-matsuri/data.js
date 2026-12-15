@@ -6,6 +6,7 @@ const FESTIVAL = {
   city: "本庄市",
   areaTag: "saitama",
   constantInfo: {
+    commonsPhoto: {"file": "Floats_lined_up_at_the_Honjo_Festival,Honjo_city,Japan.jpg", "page": "https://commons.wikimedia.org/wiki/File:Floats_lined_up_at_the_Honjo_Festival,Honjo_city,Japan.jpg", "artist": "Katorisi", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Floats_lined_up_at_the_Honjo_Festival%2CHonjo_city%2CJapan.jpg/960px-Floats_lined_up_at_the_Honjo_Festival%2CHonjo_city%2CJapan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 2843, "height": 1853, "article": "本庄まつり", "checked": "2026-12-15"},
     schedulePattern: "毎年11月2日・3日",
     features: {
       hasDashi: true, hasMikoshi: null, hasDanceOnDashi: "n/a", hasParade: true, highlightTime: "both",
@@ -13,7 +14,12 @@ const FESTIVAL = {
     },
     access: { nearestStation: "JR高崎線 本庄駅" },
     mapReference: {
-      label: "金鑚神社", pointType: "shrine", query: "金鑚神社 本庄市", lat: 36.2431934, lng: 139.1769984,
+      label: "金鑚神社",
+      lat: 36.243369,
+      lng: 139.176945,
+      geoSource: "osm",
+      pointType: "shrine",
+      query: "金鑚神社 本庄市",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=金鑚神社+本庄市",
       note: "金鑚神社と中山道を中心とした本庄市街地で行われます。"
     },

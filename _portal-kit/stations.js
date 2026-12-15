@@ -7,6 +7,7 @@ const SOURCE = path.join(__dirname, "stations-data.json");
 const PILOT_LIMIT = 150;          // 公開する駅数の上限（パイロット）
 const MIN_PASSENGERS = 10000;     // 乗降客数（人/日）の下限
 const MIN_ITEMS = 3;              // 半径内の座標確定の施設・祭りの下限（薄いページを作らない）
+const PER_PREF_CAP = 35;          // 1都県あたりの上限（東京に偏らず、関東全体に広げる）
 
 // カテゴリごとの表示と半径。徒歩圏（グルメ・暮らし）は将来ここに足す（例: { type: "gourmet", title: "駅の近くで食べる", radiusKm: 1 }）
 const BLOCKS = [
@@ -60,7 +61,15 @@ function selectStations(entities, published) {
   }
   cands.sort((a, b) => b.cats - a.cats || b.total - a.total || b.s.maxPassengers - a.s.maxPassengers);
   const room = Math.max(0, PILOT_LIMIT - keep.length);
-  const added = cands.slice(0, room).map((c) => c.s);
+  const perPref = {};
+  published.forEach((p) => { perPref[p.prefecture] = (perPref[p.prefecture] || 0) + 1; });
+  const added = [];
+  for (const c of cands) {
+    if (added.length >= room) break;
+    if ((perPref[c.s.pref] || 0) >= PER_PREF_CAP) continue;
+    perPref[c.s.pref] = (perPref[c.s.pref] || 0) + 1;
+    added.push(c.s);
+  }
   return { added, eligible: cands.length, meta: src.meta, byId };
 }
 
@@ -70,4 +79,4 @@ function nearestStations(stations, pos, maxKm = 8, limit = 3) {
   return stations.map((s) => ({ s, km: hav(pos, [s.lat, s.lng]) })).filter((x) => x.km <= maxKm).sort((a, b) => a.km - b.km).slice(0, limit);
 }
 
-module.exports = { BLOCKS, PILOT_LIMIT, MIN_PASSENGERS, MIN_ITEMS, hav, loadSource, nearbyOf, selectStations, nearestStations };
+module.exports = { BLOCKS, PILOT_LIMIT, MIN_PASSENGERS, MIN_ITEMS, PER_PREF_CAP, hav, loadSource, nearbyOf, selectStations, nearestStations };

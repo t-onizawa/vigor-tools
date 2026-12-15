@@ -6,6 +6,7 @@ const FESTIVAL = {
   city: "水戸市",
   areaTag: "ibaraki",
   constantInfo: {
+    commonsPhoto: {"file": "Mito_komon_festival_Mitofurusatomikoshi.jpg", "page": "https://commons.wikimedia.org/wiki/File:Mito_komon_festival_Mitofurusatomikoshi.jpg", "artist": "常陸國民", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Mito_komon_festival_Mitofurusatomikoshi.jpg/960px-Mito_komon_festival_Mitofurusatomikoshi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 1600, "height": 1200, "article": "水戸黄門まつり", "checked": "2026-12-15"},
     schedulePattern: "例年8月上旬の土曜日・日曜日（本祭）",
     features: {
       hasDashi: true, hasMikoshi: true, hasDanceOnDashi: "n/a", hasParade: true, highlightTime: "both",

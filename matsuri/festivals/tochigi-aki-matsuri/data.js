@@ -6,6 +6,7 @@ const FESTIVAL = {
   city: "栃木市",
   areaTag: "tochigi",
   constantInfo: {
+    commonsPhoto: {"file": "Tochigi_autumn_festival,festival_car_of_Yorozucho1-2-3chome,tochigi_city,japan.jpg", "page": "https://commons.wikimedia.org/wiki/File:Tochigi_autumn_festival,festival_car_of_Yorozucho1-2-3chome,tochigi_city,japan.jpg", "artist": "katorisi", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Tochigi_autumn_festival%2Cfestival_car_of_Yorozucho1-2-3chome%2Ctochigi_city%2Cjapan.jpg/960px-Tochigi_autumn_festival%2Cfestival_car_of_Yorozucho1-2-3chome%2Ctochigi_city%2Cjapan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 3872, "height": 2592, "article": "とちぎ秋まつり", "checked": "2026-12-15"},
     schedulePattern: "2年に一度、11月中旬",
     features: {
       hasDashi: true, hasMikoshi: "n/a", hasDanceOnDashi: "n/a", hasParade: true, highlightTime: "both",

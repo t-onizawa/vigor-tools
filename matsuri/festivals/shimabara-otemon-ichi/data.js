@@ -22,8 +22,6 @@ const FESTIVAL = {
       "label": "島原市役所大手広場",
       "pointType": "main_venue",
       "query": "島原市役所大手広場 長崎県島原市上の町537",
-      "lat": 32.7879051,
-      "lng": 130.3700312,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%B3%B6%E5%8E%9F%E5%B8%82%E5%BD%B9%E6%89%80%E5%A4%A7%E6%89%8B%E5%BA%83%E5%A0%B4%20%E9%95%B7%E5%B4%8E%E7%9C%8C%E5%B3%B6%E5%8E%9F%E5%B8%82%E4%B8%8A%E3%81%AE%E7%94%BA537",
       "note": "公式案内の会場を観覧の基準とする。"
     },

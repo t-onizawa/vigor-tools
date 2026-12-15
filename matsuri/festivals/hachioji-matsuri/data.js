@@ -6,6 +6,7 @@ const FESTIVAL = {
   city: "八王子市",
   areaTag: "tokyo",
   constantInfo: {
+    commonsPhoto: {"file": "Hachioji-matsuri_2019a11.jpg", "page": "https://commons.wikimedia.org/wiki/File:Hachioji-matsuri_2019a11.jpg", "artist": "江戸村のとくぞう", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Hachioji-matsuri_2019a11.jpg/960px-Hachioji-matsuri_2019a11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 4496, "height": 3000, "article": "八王子まつり", "checked": "2026-12-15"},
     schedulePattern: "例年8月上旬の金・土・日曜日",
     features: {
       hasDashi: true,

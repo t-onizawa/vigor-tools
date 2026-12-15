@@ -145,7 +145,7 @@ const JST_TODAY = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
     for (const x of sel.added) {
       stationData.items.push({ id: x.id, name: x.name, prefecture: x.pref, prefSlug: prefSlug.get(x.pref), city: x.city, municipalityCode: x.municipalityCode, lat: x.lat, lng: x.lng, lines: x.lines, maxPassengers: x.maxPassengers, geoSource: "mlit-ksj", confirmation: { confirmedDate: JST_TODAY, sources: [sel.meta.sourceUrl] } });
     }
-    stationData.meta = { source: sel.meta.source, license: sel.meta.license, passengersYear: sel.meta.passengersYear, selection: `関東1都6県。乗降客数${ST.MIN_PASSENGERS}人/日以上、半径内の座標確定の施設・祭りが${ST.MIN_ITEMS}件以上。上限${ST.PILOT_LIMIT}駅（パイロット）` };
+    stationData.meta = { source: sel.meta.source, license: sel.meta.license, passengersYear: sel.meta.passengersYear, selection: `関東1都6県。乗降客数${ST.MIN_PASSENGERS}人/日以上、半径内の座標確定の施設・祭りが${ST.MIN_ITEMS}件以上。上限${ST.PILOT_LIMIT}駅（パイロット）、1都県${ST.PER_PREF_CAP}駅まで` };
     const dumpJ = (v) => JSON.stringify(v);
     fs.writeFileSync(path.join(ROOT, "station/data/items.json"), `{\n"meta": ${dumpJ(stationData.meta)},\n"items": [\n${stationData.items.map(dumpJ).join(",\n")}\n]\n}\n`);
     console.log(`station: 新規に公開する駅 ${sel.added.length}（条件を満たす候補 ${sel.eligible}）`);

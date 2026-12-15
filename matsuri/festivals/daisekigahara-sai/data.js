@@ -22,8 +22,6 @@ const FESTIVAL = {
       "label": "関ケ原ふれあいセンター（歴史対談の会場）",
       "pointType": "main_venue",
       "query": "関ケ原ふれあいセンター 岐阜県関ケ原町",
-      "lat": 35.3664785,
-      "lng": 136.4669283,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%96%A2%E3%82%B1%E5%8E%9F%E3%81%B5%E3%82%8C%E3%81%82%E3%81%84%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E5%B2%90%E9%98%9C%E7%9C%8C%E9%96%A2%E3%82%B1%E5%8E%9F%E7%94%BA",
       "note": "公式会場に対応する基準地点。複数会場・巡行範囲全体の座標ではない。"
     },

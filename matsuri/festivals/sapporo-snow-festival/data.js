@@ -6,6 +6,7 @@ const FESTIVAL = {
   "city": "札幌市",
   "areaTag": "hokkaido",
   "constantInfo": {
+    "commonsPhoto": {"file": "Odori_Park_Sapporo_Snow_Festival_2007.JPG", "page": "https://commons.wikimedia.org/wiki/File:Odori_Park_Sapporo_Snow_Festival_2007.JPG", "artist": "Eckhard Pecher", "license": "CC BY 2.5", "licenseUrl": "https://creativecommons.org/licenses/by/2.5", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Odori_Park_Sapporo_Snow_Festival_2007.JPG/960px-Odori_Park_Sapporo_Snow_Festival_2007.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 2260, "height": 3390, "article": "さっぽろ雪まつり", "checked": "2026-12-15"},
     "schedulePattern": "毎年2月上旬",
     "features": {
       "hasDashi": false,

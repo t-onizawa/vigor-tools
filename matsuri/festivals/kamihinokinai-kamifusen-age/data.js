@@ -2,6 +2,7 @@ const FESTIVAL = {
   id: "kamihinokinai-kamifusen-age", name: "上桧木内の紙風船上げ", officialName: "上桧木内の紙風船上げ2026",
   prefecture: "秋田県", city: "仙北市", areaTag: "akita",
   constantInfo: {
+    commonsPhoto: {"file": "Kamihinokinai_no_Kamifūsen_age_20230210a.jpg", "page": "https://commons.wikimedia.org/wiki/File:Kamihinokinai_no_Kamif%C5%ABsen_age_20230210a.jpg", "artist": "掬茶", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Kamihinokinai_no_Kamif%C5%ABsen_age_20230210a.jpg/960px-Kamihinokinai_no_Kamif%C5%ABsen_age_20230210a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 6000, "height": 4000, "article": "上桧木内の紙風船上げ", "checked": "2026-12-15"},
     schedulePattern: "毎年2月10日",
     features: { hasDashi: "n/a", hasMikoshi: "n/a", hasDanceOnDashi: "n/a", hasParade: false, highlightTime: "night", hayashiNote: "無病息災・五穀豊穣・家内安全などの願いを描いた巨大な紙風船に灯火をともし、熱気で冬の夜空へ上げる小正月行事。" },
     access: { nearestStation: "秋田内陸線 上桧木内駅（紙風船広場まで徒歩約7分）" },

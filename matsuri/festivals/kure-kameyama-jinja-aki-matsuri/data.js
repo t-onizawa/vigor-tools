@@ -22,8 +22,6 @@ const FESTIVAL = {
       "label": "亀山神社",
       "pointType": "shrine",
       "query": "亀山神社 広島県呉市清水1丁目9番36号",
-      "lat": 34.2416878,
-      "lng": 132.5689067,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%BA%80%E5%B1%B1%E7%A5%9E%E7%A4%BE%20%E5%BA%83%E5%B3%B6%E7%9C%8C%E5%91%89%E5%B8%82%E6%B8%85%E6%B0%B41%E4%B8%81%E7%9B%AE9%E7%95%AA36%E5%8F%B7",
       "note": "祭りの位置を理解するための基準地点。巡行や観覧の範囲全体を示す座標ではない。"
     },

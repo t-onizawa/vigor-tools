@@ -22,8 +22,6 @@ const FESTIVAL = {
       "label": "鬼木グラウンド",
       "pointType": "main_venue",
       "query": "鬼木グラウンド 長崎県波佐見町鬼木郷",
-      "lat": 33.118431,
-      "lng": 129.921699,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%AC%BC%E6%9C%A8%E3%82%B0%E3%83%A9%E3%82%A6%E3%83%B3%E3%83%89%20%E9%95%B7%E5%B4%8E%E7%9C%8C%E6%B3%A2%E4%BD%90%E8%A6%8B%E7%94%BA%E9%AC%BC%E6%9C%A8%E9%83%B7",
       "note": "公式案内の会場を観覧の基準とする。"
     },

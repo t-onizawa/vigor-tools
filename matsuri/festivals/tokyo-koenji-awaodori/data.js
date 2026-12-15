@@ -6,6 +6,7 @@ const FESTIVAL = {
   city: "杉並区",
   areaTag: "tokyo",
   constantInfo: {
+    commonsPhoto: {"file": "2018_Kōenji.jpg", "page": "https://commons.wikimedia.org/wiki/File:2018_K%C5%8Denji.jpg", "artist": "Kakidai", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/2018_K%C5%8Denji.jpg/960px-2018_K%C5%8Denji.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 1084, "height": 1500, "article": "東京高円寺阿波おどり", "checked": "2026-12-15"},
     schedulePattern: "例年8月下旬",
     features: {
       hasDashi: "n/a", hasMikoshi: "n/a", hasDanceOnDashi: false, hasParade: true, highlightTime: "evening",

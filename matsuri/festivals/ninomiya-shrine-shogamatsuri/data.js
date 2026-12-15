@@ -20,10 +20,11 @@ const FESTIVAL = {
     },
     mapReference: {
       label: "二宮神社",
+      lat: 35.726542,
+      lng: 139.313962,
+      geoSource: "osm",
       pointType: "shrine",
       query: "二宮神社 東京都あきる野市二宮2252",
-      lat: 35.727386,
-      lng: 139.313934,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=二宮神社+東京都あきる野市二宮2252",
       note: "二宮神社の例祭日は9月9日固定です。"
     },

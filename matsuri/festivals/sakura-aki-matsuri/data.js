@@ -20,10 +20,11 @@ const FESTIVAL = {
     },
     mapReference: {
       label: "麻賀多神社",
+      lat: 35.719271,
+      lng: 140.226822,
+      geoSource: "osm",
       pointType: "shrine",
       query: "麻賀多神社 千葉県佐倉市鏑木町933-1",
-      lat: 35.720005,
-      lng: 140.225998,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=麻賀多神社+千葉県佐倉市鏑木町933-1",
       note: "麻賀多神社は佐倉市の総鎮守で、佐倉の秋祭りの中心となる神社です。"
     },

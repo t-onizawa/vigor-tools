@@ -22,8 +22,6 @@ const FESTIVAL = {
       "label": "松浦市役所周辺",
       "pointType": "main_venue",
       "query": "松浦市役所 長崎県松浦市",
-      "lat": 33.341176053042,
-      "lng": 129.70914959908,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E6%B5%A6%E5%B8%82%E5%BD%B9%E6%89%80%20%E9%95%B7%E5%B4%8E%E7%9C%8C%E6%9D%BE%E6%B5%A6%E5%B8%82",
       "note": "公式案内の会場を観覧の基準とする。"
     },

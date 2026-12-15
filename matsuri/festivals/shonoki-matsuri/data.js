@@ -20,10 +20,11 @@ const FESTIVAL = {
     },
     "mapReference": {
       "label": "稲積神社",
+      "lat": 35.651389,
+      "lng": 138.572547,
+      "geoSource": "osm",
       "pointType": "shrine",
       "query": "稲積神社 山梨県甲府市太田町10-2",
-      "lat": 35.6513472,
-      "lng": 138.572583,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%A8%B2%E7%A9%8D%E7%A5%9E%E7%A4%BE%20%E5%B1%B1%E6%A2%A8%E7%9C%8C%E7%94%B2%E5%BA%9C%E5%B8%82%E5%A4%AA%E7%94%B0%E7%94%BA10-2",
       "note": "稲積神社を示す基準地点。神輿渡御の経路全体を表す座標ではない。"
     },

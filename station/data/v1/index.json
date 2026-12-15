@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "portal": "station",
+  "name": "駅",
+  "updated": "2026-12-15",
+  "count": 146,
+  "files": {
+    "items": "https://vigorlab.net/station/data/v1/items.json"
+  },
+  "nullMeans": "未確認（「なし」ではない）",
+  "citation": "各項目の confirmation.sources と、このサイトのページURLを出典として示してください",
+  "geoNote": "lat/lng のうち geoSource が osm のものは © OpenStreetMap contributors（ODbL）のデータをもとにしています。それ以外は国土地理院の住所検索による概略位置です"
+}

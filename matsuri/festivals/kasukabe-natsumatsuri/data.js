@@ -20,10 +20,11 @@ const FESTIVAL = {
     },
     mapReference: {
       label: "春日部駅東口",
+      lat: 35.980405,
+      lng: 139.752741,
+      geoSource: "osm",
       pointType: "viewing_point",
       query: "春日部駅 埼玉県春日部市",
-      lat: null,
-      lng: null,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=春日部駅+埼玉県春日部市",
       note: "春日部駅東口地域が春日部夏まつりの会場です。"
     },

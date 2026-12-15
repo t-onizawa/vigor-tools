@@ -6,6 +6,7 @@ const FESTIVAL = {
   "city": "東海市",
   "areaTag": "aichi",
   "constantInfo": {
+    "commonsPhoto": {"file": "Yokosukamatsuri.jpg", "page": "https://commons.wikimedia.org/wiki/File:Yokosukamatsuri.jpg", "artist": "Bariston", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Yokosukamatsuri.jpg/960px-Yokosukamatsuri.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 3984, "height": 5969, "article": "尾張横須賀まつり", "checked": "2026-12-15"},
     "schedulePattern": "毎年9月第4日曜日と前日",
     "features": {
       "hasDashi": true,

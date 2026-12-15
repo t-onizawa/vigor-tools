@@ -13,7 +13,12 @@ const FESTIVAL = {
     },
     access: { nearestStation: "JR宇都宮線・水戸線・両毛線 小山駅" },
     mapReference: {
-      label: "須賀神社", pointType: "shrine", query: "須賀神社 栃木県小山市", lat: null, lng: null,
+      label: "須賀神社",
+      lat: 36.312221,
+      lng: 139.798917,
+      geoSource: "osm",
+      pointType: "shrine",
+      query: "須賀神社 栃木県小山市",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=須賀神社+栃木県小山市",
       note: "須賀神社と小山駅西口周辺の市街地で行われます。"
     },

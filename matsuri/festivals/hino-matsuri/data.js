@@ -2,10 +2,11 @@ const FESTIVAL = {
   id: "hino-matsuri", name: "日野祭", officialName: "日野祭",
   prefecture: "滋賀県", city: "蒲生郡日野町", areaTag: "shiga",
   constantInfo: {
+    commonsPhoto: {"file": "日野祭02.jpg", "page": "https://commons.wikimedia.org/wiki/File:%E6%97%A5%E9%87%8E%E7%A5%AD02.jpg", "artist": "ぴいはせ", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/%E6%97%A5%E9%87%8E%E7%A5%AD02.jpg/960px-%E6%97%A5%E9%87%8E%E7%A5%AD02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 2049, "height": 1536, "article": "日野祭", "checked": "2026-12-15"},
     schedulePattern: "毎年5月2日（宵祭）・3日（本祭）",
     features: { hasDashi: true, hasMikoshi: true, hasDanceOnDashi: null, hasParade: true, highlightTime: "day", hayashiNote: "宵祭では提灯を灯した曳山と祭ばやし、本祭では神子・神輿を中心とする神幸行列と曳山巡行が行われる。" },
     access: { nearestStation: "JR近江八幡駅または近江鉄道日野駅から北畑口行バス「綿向神社前」下車、徒歩約3分" },
-    mapReference: { label: "馬見岡綿向神社", pointType: "shrine", query: "馬見岡綿向神社 滋賀県日野町村井705", lat: 35.014362, lng: 136.261841, mapUrl: "https://www.google.com/maps/search/?api=1&query=馬見岡綿向神社+滋賀県日野町村井705", note: "本祭の宮入と神幸行列の中心となる神社を基準地点とした。" },
+    mapReference: {label: "馬見岡綿向神社",lat:35.014956,lng:136.261837,geoSource:"osm",pointType: "shrine",query: "馬見岡綿向神社 滋賀県日野町村井705",mapUrl: "https://www.google.com/maps/search/?api=1&query=馬見岡綿向神社+滋賀県日野町村井705",note: "本祭の宮入と神幸行列の中心となる神社を基準地点とした。"},
     mikoshiHighlight: {
       summary: "本社とお旅所の間を、神子や神輿を中心とした行列が渡る「神幸の祭り」。",
       viewingSpot: null,

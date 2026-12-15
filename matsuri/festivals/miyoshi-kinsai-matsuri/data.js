@@ -22,8 +22,6 @@ const FESTIVAL = {
       "label": "三次商工会議所（パレード出発地点）",
       "pointType": "start_point",
       "query": "三次商工会議所 広島県三次市三次町1843-1",
-      "lat": 34.811884,
-      "lng": 132.846013,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E6%AC%A1%E5%95%86%E5%B7%A5%E4%BC%9A%E8%AD%B0%E6%89%80%20%E5%BA%83%E5%B3%B6%E7%9C%8C%E4%B8%89%E6%AC%A1%E5%B8%82%E4%B8%89%E6%AC%A1%E7%94%BA1843-1",
       "note": "祭りの位置を理解するための基準地点。巡行や観覧の範囲全体を示す座標ではない。"
     },

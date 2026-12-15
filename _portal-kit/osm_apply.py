@@ -24,40 +24,79 @@ for kind in ("michi-no-eki", "onsen", "shachuhaku"):
         rows = ",\n".join(dump(i) for i in data["items"])
         p.write_text(f'{{\n"meta": {dump(data["meta"])},\n"items": [\n{rows}\n]\n}}\n', encoding="utf-8")
 # --- 祭り ---
+# data.js の書式は、複数行と1行（圧縮）の両方がある。mapReference の中身を「キーと値」に分けて直す
+def split_top(body):
+    parts, depth, cur, q, esc = [], 0, "", None, False
+    for ch in body:
+        if q:
+            cur += ch
+            if esc: esc = False
+            elif ch == "\\": esc = True
+            elif ch == q: q = None
+            continue
+        if ch in "\"'`": q = ch; cur += ch; continue
+        if ch in "{[(": depth += 1
+        if ch in "}])": depth -= 1
+        if ch == "," and depth == 0: parts.append(cur); cur = ""; continue
+        cur += ch
+    if cur.strip(): parts.append(cur)
+    return parts
+def find_block(s):
+    m = re.search(r'"?mapReference"?\s*:\s*\{', s)
+    if not m: return None
+    i = m.end(); depth = 1; q = None; esc = False
+    while i < len(s) and depth:
+        ch = s[i]
+        if q:
+            if esc: esc = False
+            elif ch == "\\": esc = True
+            elif ch == q: q = None
+        elif ch in "\"'`": q = ch
+        elif ch == "{": depth += 1
+        elif ch == "}": depth -= 1
+        i += 1
+    return m.end(), i - 1
+def key_of(part): return re.match(r'\s*"?([A-Za-z_]+)"?\s*:', part).group(1) if re.match(r'\s*"?([A-Za-z_]+)"?\s*:', part) else None
+def rebuild(parts, multiline, ind, tail):
+    items = [x.strip() for x in parts if x.strip()]
+    return ("\n" + ind + (",\n" + ind).join(items) + tail) if multiline else ",".join(items)
 T = {t["id"]: t for t in targets if t["kind"] == "festival"}
 review = []
 for slug, t in T.items():
     f = ROOT / "matsuri/festivals" / slug / "data.js"; s = f.read_text(encoding="utf-8")
-    blk = re.search(r'("?mapReference"?\s*:\s*\{)(.*?)(\n\s*\})', s, re.S)
-    if not blk: continue
-    body = blk.group(2); m = matches.get(f"festival|{slug}"); org = t.get("origin"); new = body
-    q = '"' if '"lat"' in body or '"query"' in body or '"label"' in body else ""
-    ind = re.search(r'\n(\s*)\S', body).group(1)
-    def setcoords(b, lat, lng, src):
-        b = re.sub(r'\n\s*"?(?:lat|lng|geoSource)"?\s*:[^\n]*', "", b)
-        anchor = re.search(r'\n\s*"?query"?\s*:\s*"[^"]*",?', b) or re.search(r'\n\s*"?label"?\s*:\s*"[^"]*",?', b)
-        seg = anchor.group(0); seg2 = seg if seg.rstrip().endswith(",") else seg + ","
-        return b[:anchor.start()] + seg2 + f'\n{ind}{q}lat{q}: {lat},\n{ind}{q}lng{q}: {lng},\n{ind}{q}geoSource{q}: "osm",' + b[anchor.end():]
-    def dropcoords(b):
-        return re.sub(r'\n\s*"?(?:lat|lng|geoSource)"?\s*:[^\n]*', "", b)
+    bl = find_block(s)
+    if not bl: continue
+    body = s[bl[0]:bl[1]]; m = matches.get(f"festival|{slug}"); org = t.get("origin")
+    multiline = "\n" in body
+    ind = (re.search(r"\n([ \t]*)\S", body) or [None, "    "])[1] if multiline else ""
+    tail = re.search(r"\n[ \t]*$", body).group(0) if multiline and re.search(r"\n[ \t]*$", body) else ""
+    quoted = bool(re.search(r'"(?:label|query|mapUrl)"\s*:', body))
+    parts = split_top(body)
+    def drop(ps): return [x for x in ps if key_of(x) not in ("lat", "lng", "geoSource")]
+    def put(ps, lat, lng, src):
+        ps = drop(ps); k = (lambda n: f'"{n}"') if quoted else (lambda n: n)
+        at = next((i + 1 for i, x in enumerate(ps) if key_of(x) in ("query", "label")), 0)
+        ps[at:at] = [f"{k('lat')}:{' ' if multiline else ''}{lat}", f"{k('lng')}:{' ' if multiline else ''}{lng}", f'{k("geoSource")}:{" " if multiline else ""}"{src}"']
+        return ps
+    new = None
     if org is None:
-        if m: new = setcoords(body, m["lat"], m["lng"], "osm"); bump("祭り:osm追加")
+        if m: new = put(parts, m["lat"], m["lng"], "osm"); bump("祭り:osm追加")
     elif org in ("google_place_url", "google_official_link"):
-        if m: new = setcoords(body, m["lat"], m["lng"], "osm"); bump("祭り:Google由来→OSMに置換")
-        else: new = dropcoords(body); bump("祭り:Google由来→座標を外す")
+        if m: new = put(parts, m["lat"], m["lng"], "osm"); bump("祭り:Google由来→OSMに置換")
+        else: new = drop(parts); bump("祭り:Google由来→座標を外す")
     elif org == "unrecorded":
         if m:
             d = hav((t["lat"], t["lng"]), (m["lat"], m["lng"]))
-            if d <= 0.5: new = setcoords(body, m["lat"], m["lng"], "osm"); bump("祭り:出所不明→OSMで確認(500m以内)し置換")
+            if d <= 0.5: new = put(parts, m["lat"], m["lng"], "osm"); bump("祭り:出所不明→OSMで確認(500m以内)し置換")
             else: bump("祭り:出所不明→OSMと500m超ずれ(据え置き)"); review.append((slug, t["name"], round(d, 2)))
         else: bump("祭り:出所不明→OSM該当なし(据え置き)")
     elif org == "gsi":
-        new = re.sub(r'(\n\s*"?lng"?\s*:[^\n]*)', lambda x: x.group(1) + (x.group(1).rstrip().endswith(",") and "" or ""), body, 1)
-        if "geoSource" not in body:
-            lg = re.search(r'\n(\s*)("?)lng\2\s*:[^\n]*?,?(?=\n)', body)
-            if lg: new = body[:lg.end()] + ("" if lg.group(0).rstrip().endswith(",") else ",") + f'\n{lg.group(1)}{lg.group(2)}geoSource{lg.group(2)}: "gsi",' + body[lg.end():]
+        if not any(key_of(x) == "geoSource" for x in parts):
+            k = (lambda n: f'"{n}"') if quoted else (lambda n: n)
+            at = next(i + 1 for i, x in enumerate(parts) if key_of(x) == "lng")
+            new = parts[:at] + [f'{k("geoSource")}:{" " if multiline else ""}"gsi"'] + parts[at:]
         bump("祭り:gsi既存")
-    if apply and new != body:
-        f.write_text(s[:blk.start(2)] + new + s[blk.end(2):], encoding="utf-8")
+    if apply and new is not None:
+        f.write_text(s[:bl[0]] + rebuild(new, multiline, ind, tail) + s[bl[1]:], encoding="utf-8")
 print(json.dumps(stat, ensure_ascii=False, indent=1))
 print("要確認（出所不明で500m超ずれ）", review[:15])

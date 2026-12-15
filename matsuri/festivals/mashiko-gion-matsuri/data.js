@@ -13,7 +13,12 @@ const FESTIVAL = {
     },
     access: { nearestStation: "真岡鐵道 益子駅（徒歩約10分）" },
     mapReference: {
-      label: "鹿島神社", pointType: "shrine", query: "鹿島神社 栃木県益子町", lat: null, lng: null,
+      label: "鹿島神社",
+      lat: 36.463572,
+      lng: 140.094894,
+      geoSource: "osm",
+      pointType: "shrine",
+      query: "鹿島神社 栃木県益子町",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=鹿島神社+栃木県益子町",
       note: "鹿島神社と益子町中心部で行われます。"
     },

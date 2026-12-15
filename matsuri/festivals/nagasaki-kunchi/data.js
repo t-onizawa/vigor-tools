@@ -6,6 +6,7 @@ const FESTIVAL = {
   "city": "長崎市",
   "areaTag": "nagasaki",
   "constantInfo": {
+    "commonsPhoto": {"file": "Jaodori_of_Nagasaki_Kunchi.jpg", "page": "https://commons.wikimedia.org/wiki/File:Jaodori_of_Nagasaki_Kunchi.jpg", "artist": "Marine-Blue", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Jaodori_of_Nagasaki_Kunchi.jpg/960px-Jaodori_of_Nagasaki_Kunchi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 4608, "height": 3456, "article": "長崎くんち", "checked": "2026-12-15"},
     "schedulePattern": "毎年10月7日〜9日",
     "features": {
       "hasDashi": true,
@@ -20,10 +21,11 @@ const FESTIVAL = {
     },
     "mapReference": {
       "label": "諏訪神社",
+      "lat": 32.752536,
+      "lng": 129.884354,
+      "geoSource": "osm",
       "pointType": "shrine",
       "query": "長崎県長崎市上西山町18-15 諏訪神社",
-      "lat": 32.753712,
-      "lng": 129.882538,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=長崎市+諏訪神社",
       "note": "秋季大祭の奉納踊が行われる中心会場。"
     },

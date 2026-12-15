@@ -20,10 +20,11 @@ const FESTIVAL = {
     },
     "mapReference": {
       "label": "八代神社",
+      "lat": 32.499993,
+      "lng": 130.641075,
+      "geoSource": "osm",
       "pointType": "shrine",
       "query": "熊本県八代市妙見町 八代神社",
-      "lat": 32.4997706,
-      "lng": 130.641001,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=八代市+八代神社",
       "note": "妙見祭の祭礼の中心となる神社。"
     },

@@ -20,10 +20,11 @@ const FESTIVAL = {
     },
     "mapReference": {
       "label": "四郷八柱神社",
+      "lat": 35.122551,
+      "lng": 137.169861,
+      "geoSource": "osm",
       "pointType": "shrine",
       "query": "四郷八柱神社 愛知県豊田市四郷町東畑3",
-      "lat": null,
-      "lng": null,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%9B%9B%E9%83%B7%E5%85%AB%E6%9F%B1%E7%A5%9E%E7%A4%BE%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E8%B1%8A%E7%94%B0%E5%B8%82%E5%9B%9B%E9%83%B7%E7%94%BA%E6%9D%B1%E7%95%913",
       "note": "祭りの中心会場を基準とする。"
     },

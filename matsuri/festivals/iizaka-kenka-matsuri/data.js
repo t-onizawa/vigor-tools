@@ -20,10 +20,11 @@ const FESTIVAL = {
     },
     "mapReference": {
       "label": "飯坂八幡神社",
+      "lat": 37.833252,
+      "lng": 140.450282,
+      "geoSource": "osm",
       "pointType": "shrine",
       "query": "飯坂八幡神社 福島県福島市飯坂町八幡1",
-      "lat": 37.8332602,
-      "lng": 140.4502974,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%A3%AF%E5%9D%82%E5%85%AB%E5%B9%A1%E7%A5%9E%E7%A4%BE%20%E7%A6%8F%E5%B3%B6%E7%9C%8C%E7%A6%8F%E5%B3%B6%E5%B8%82%E9%A3%AF%E5%9D%82%E7%94%BA%E5%85%AB%E5%B9%A11",
       "note": "公式案内に対応する基準地点。巡行全域を表す座標ではなく、当日の運行・観覧場所は公式案内を確認。"
     },

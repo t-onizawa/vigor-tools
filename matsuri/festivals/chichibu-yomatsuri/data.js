@@ -6,6 +6,7 @@ const FESTIVAL = {
   city: "秩父市",
   areaTag: "saitama",
   constantInfo: {
+    commonsPhoto: {"file": "ChichibuFes1.jpg", "page": "https://commons.wikimedia.org/wiki/File:ChichibuFes1.jpg", "artist": "ちちびあん", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/ChichibuFes1.jpg/960px-ChichibuFes1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 4608, "height": 3456, "article": "秩父夜祭", "checked": "2026-12-15"},
     schedulePattern: "毎年12月2日（宵宮）・3日（大祭）固定",
     features: {
       hasDashi: true,
@@ -20,10 +21,11 @@ const FESTIVAL = {
     },
     mapReference: {
       label: "秩父神社",
+      lat: 35.99769,
+      lng: 139.084144,
+      geoSource: "osm",
       pointType: "shrine",
       query: "秩父神社 埼玉県秩父市番場町1-3",
-      lat: 35.9976189,
-      lng: 139.0841388,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=秩父神社+埼玉県秩父市番場町1-3",
       note: "秩父神社は例大祭の中心となる神社です。屋台の曳行・団子坂の曳き上げは秩父市街地一帯で行われます。"
     },

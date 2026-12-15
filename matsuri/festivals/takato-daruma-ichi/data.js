@@ -20,10 +20,11 @@ const FESTIVAL = {
     },
     "mapReference": {
       "label": "鉾持神社",
+      "lat": 35.840303,
+      "lng": 138.055637,
+      "geoSource": "osm",
       "pointType": "shrine",
       "query": "鉾持神社 長野県伊那市高遠町西高遠",
-      "lat": 35.840296,
-      "lng": 138.0556335,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%89%BE%E6%8C%81%E7%A5%9E%E7%A4%BE%20%E9%95%B7%E9%87%8E%E7%9C%8C%E4%BC%8A%E9%82%A3%E5%B8%82%E9%AB%98%E9%81%A0%E7%94%BA%E8%A5%BF%E9%AB%98%E9%81%A0",
       "note": "祭礼に対応する神社の基準地点。巡行・観覧範囲全体を表す座標ではない。"
     },

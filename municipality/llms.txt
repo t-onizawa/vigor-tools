@@ -21,4 +21,5 @@
 - [VIGOR ONSEN｜温泉](https://vigorlab.net/onsen/)
 - [VIGOR MICHINOEKI｜道の駅](https://vigorlab.net/michi-no-eki/)
 - [VIGOR RV｜車中泊](https://vigorlab.net/shachuhaku/)
+- [VIGOR STATION｜駅](https://vigorlab.net/station/)
 - [VIGOR MATSURI｜祭り](https://vigorlab.net/matsuri/)

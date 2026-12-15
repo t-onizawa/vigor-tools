@@ -6,6 +6,7 @@ const FESTIVAL = {
   city: "青梅市",
   areaTag: "tokyo",
   constantInfo: {
+    commonsPhoto: {"file": "Ome-Taisai.jpg", "page": "https://commons.wikimedia.org/wiki/File:Ome-Taisai.jpg", "artist": "Hanasakijijii", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Ome-Taisai.jpg/960px-Ome-Taisai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 1280, "height": 960, "article": "青梅大祭", "checked": "2026-12-15"},
     schedulePattern: "毎年5月2日・3日",
     features: {
       hasDashi: true,
@@ -20,10 +21,11 @@ const FESTIVAL = {
     },
     mapReference: {
       label: "住吉神社",
+      lat: 35.789627,
+      lng: 139.261387,
+      geoSource: "osm",
       pointType: "shrine",
       query: "住吉神社 東京都青梅市住江町12",
-      lat: 35.789597,
-      lng: 139.261322,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=住吉神社+東京都青梅市住江町12",
       note: "住吉神社は青梅大祭の中心となる神社です。山車と居囃子は青梅街道周辺に展開します。"
     },

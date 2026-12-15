@@ -22,8 +22,6 @@ const FESTIVAL = {
       "label": "東美濃ふれあいセンター",
       "pointType": "main_venue",
       "query": "東美濃ふれあいセンター 岐阜県中津川市茄子川1683-797",
-      "lat": 35.4583203,
-      "lng": 137.467988,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E7%BE%8E%E6%BF%83%E3%81%B5%E3%82%8C%E3%81%82%E3%81%84%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%20%E5%B2%90%E9%98%9C%E7%9C%8C%E4%B8%AD%E6%B4%A5%E5%B7%9D%E5%B8%82%E8%8C%84%E5%AD%90%E5%B7%9D1683-797",
       "note": "公式会場に対応する基準地点。複数会場・巡行範囲全体の座標ではない。"
     },

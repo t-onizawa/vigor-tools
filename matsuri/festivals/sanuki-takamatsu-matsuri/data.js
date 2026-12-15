@@ -6,6 +6,7 @@ const FESTIVAL = {
   "city": "高松市",
   "areaTag": "kagawa",
   "constantInfo": {
+    "commonsPhoto": {"file": "Japan_-_Takamatsu_Awa_Odori_Bon_Festival_03.jpg", "page": "https://commons.wikimedia.org/wiki/File:Japan_-_Takamatsu_Awa_Odori_Bon_Festival_03.jpg", "artist": "Vanvelthem Cédric", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Japan_-_Takamatsu_Awa_Odori_Bon_Festival_03.jpg/960px-Japan_-_Takamatsu_Awa_Odori_Bon_Festival_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 1280, "height": 853, "article": "さぬき高松まつり", "checked": "2026-12-15"},
     "schedulePattern": "毎年8月12日〜14日",
     "features": {
       "hasDashi": false,

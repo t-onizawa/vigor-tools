@@ -6,6 +6,7 @@ const FESTIVAL = {
   city: "千代田区",
   areaTag: "tokyo",
   constantInfo: {
+    commonsPhoto: {"file": "Kanda_Matsuri1.jpg", "page": "https://commons.wikimedia.org/wiki/File:Kanda_Matsuri1.jpg", "artist": "江戸村のとくぞう (Edomura no Tokuzo)", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Kanda_Matsuri1.jpg/960px-Kanda_Matsuri1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 2048, "height": 1536, "article": "神田祭", "checked": "2026-12-15"},
     schedulePattern: "本祭は隔年（奇数年）、例大祭は毎年5月15日",
     features: {
       hasDashi: null,
@@ -18,10 +19,11 @@ const FESTIVAL = {
     access: { nearestStation: "JR・東京メトロ 御茶ノ水駅、東京メトロ 新御茶ノ水駅・末広町駅" },
     mapReference: {
       label: "神田明神",
+      lat: 35.702041,
+      lng: 139.767815,
+      geoSource: "osm",
       pointType: "shrine",
       query: "神田明神 東京都千代田区",
-      lat: null,
-      lng: null,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=神田明神+東京都千代田区",
       note: "本祭年の神幸祭は神田・日本橋・大手町・秋葉原一帯を巡ります。"
     },

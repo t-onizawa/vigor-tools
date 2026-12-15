@@ -6,6 +6,7 @@ const FESTIVAL = {
   "city": "高知市",
   "areaTag": "kochi",
   "constantInfo": {
+    "commonsPhoto": {"file": "Yosakoi_Performers_at_Kochi_Yosakoi_Matsuri_2005_65.jpg", "page": "https://commons.wikimedia.org/wiki/File:Yosakoi_Performers_at_Kochi_Yosakoi_Matsuri_2005_65.jpg", "artist": "工房 やまもも", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Yosakoi_Performers_at_Kochi_Yosakoi_Matsuri_2005_65.jpg/960px-Yosakoi_Performers_at_Kochi_Yosakoi_Matsuri_2005_65.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 1280, "height": 853, "article": "よさこい祭り", "checked": "2026-12-15"},
     "schedulePattern": "毎年8月9日〜12日",
     "features": {
       "hasDashi": false,

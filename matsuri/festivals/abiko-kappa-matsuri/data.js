@@ -13,7 +13,12 @@ const FESTIVAL = {
     },
     access: { nearestStation: "JR常磐線・成田線 我孫子駅南口から徒歩約10分" },
     mapReference: {
-      label: "手賀沼公園", pointType: "main_venue", query: "手賀沼公園 千葉県我孫子市", lat: 35.8654984, lng: 140.0142915,
+      label: "手賀沼公園",
+      lat: 35.866907,
+      lng: 140.013794,
+      geoSource: "osm",
+      pointType: "main_venue",
+      query: "手賀沼公園 千葉県我孫子市",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=手賀沼公園+千葉県我孫子市",
       note: "公式がアビスタとともに開催場所として案内する手賀沼公園を基準地点とした。"
     },

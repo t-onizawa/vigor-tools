@@ -20,10 +20,11 @@ const FESTIVAL = {
     },
     "mapReference": {
       "label": "白石城",
+      "lat": 38.002122,
+      "lng": 140.617443,
+      "geoSource": "osm",
       "pointType": "main_venue",
       "query": "白石城 宮城県白石市益岡町1-16",
-      "lat": 38.0025762,
-      "lng": 140.6170999,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E7%9F%B3%E5%9F%8E%20%E5%AE%AE%E5%9F%8E%E7%9C%8C%E7%99%BD%E7%9F%B3%E5%B8%82%E7%9B%8A%E5%B2%A1%E7%94%BA1-16",
       "note": "公式案内に対応する会場の基準地点。巡行全域・複数会場全体の座標ではない。"
     },

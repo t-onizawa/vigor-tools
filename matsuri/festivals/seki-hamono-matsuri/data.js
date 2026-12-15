@@ -22,8 +22,6 @@ const FESTIVAL = {
       "label": "関鍛冶伝承館（鍛錬公開の会場）",
       "pointType": "main_venue",
       "query": "関鍛冶伝承館 岐阜県関市南春日町9-1",
-      "lat": 35.4818101,
-      "lng": 136.9164444,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%96%A2%E9%8D%9B%E5%86%B6%E4%BC%9D%E6%89%BF%E9%A4%A8%20%E5%B2%90%E9%98%9C%E7%9C%8C%E9%96%A2%E5%B8%82%E5%8D%97%E6%98%A5%E6%97%A5%E7%94%BA9-1",
       "note": "公式会場に対応する基準地点。複数会場・巡行範囲全体の座標ではない。"
     },

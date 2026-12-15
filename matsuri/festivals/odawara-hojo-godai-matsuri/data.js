@@ -6,6 +6,7 @@ const FESTIVAL = {
   city: "小田原市",
   areaTag: "kanagawa",
   constantInfo: {
+    commonsPhoto: {"file": "HJ5SH1.JPG", "page": "https://commons.wikimedia.org/wiki/File:HJ5SH1.JPG", "artist": "myself", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/9e/HJ5SH1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled", "width": 800, "height": 600, "article": "小田原北條五代祭り", "checked": "2026-12-15"},
     schedulePattern: "毎年5月3日",
     features: {
       hasDashi: "n/a", hasMikoshi: "n/a", hasDanceOnDashi: "n/a", hasParade: true, highlightTime: "daytime",
@@ -13,7 +14,12 @@ const FESTIVAL = {
     },
     access: { nearestStation: "JR・小田急・箱根登山鉄道・伊豆箱根鉄道 小田原駅" },
     mapReference: {
-      label: "小田原城址公園", pointType: "viewing_point", query: "小田原城址公園", lat: null, lng: null,
+      label: "小田原城址公園",
+      lat: 35.250768,
+      lng: 139.154789,
+      geoSource: "osm",
+      pointType: "viewing_point",
+      query: "小田原城址公園",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=小田原城址公園",
       note: "出陣式と武者行列の起点となる小田原城址公園を基準地点とした。"
     },

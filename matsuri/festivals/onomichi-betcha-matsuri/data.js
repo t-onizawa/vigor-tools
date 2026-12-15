@@ -22,8 +22,6 @@ const FESTIVAL = {
       "label": "吉備津彦神社（一宮神社）",
       "pointType": "shrine",
       "query": "吉備津彦神社 広島県尾道市東土堂町9-16",
-      "lat": 34.4077458,
-      "lng": 133.1986917,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%90%89%E5%82%99%E6%B4%A5%E5%BD%A6%E7%A5%9E%E7%A4%BE%20%E5%BA%83%E5%B3%B6%E7%9C%8C%E5%B0%BE%E9%81%93%E5%B8%82%E6%9D%B1%E5%9C%9F%E5%A0%82%E7%94%BA9-16",
       "note": "祭りの位置を理解するための基準地点。巡行や観覧の範囲全体を示す座標ではない。"
     },

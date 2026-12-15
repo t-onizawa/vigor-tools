@@ -1,0 +1,25 @@
+# VIGOR STATION｜駅（VIGOR LAB）
+
+> 駅を起点に、近くの祭り・温泉・道の駅・車中泊スポットを距離つきでまとめています。位置が確定しているものだけを載せています（距離は直線距離）。
+
+- [トップ](https://vigorlab.net/station/)
+- [データ（JSON）](https://vigorlab.net/station/data/v1/index.json): 146件、更新日 2026-12-15
+
+## 都道府県から探す
+
+[茨城県](https://vigorlab.net/station/prefectures/ibaraki/)／[栃木県](https://vigorlab.net/station/prefectures/tochigi/)／[群馬県](https://vigorlab.net/station/prefectures/gunma/)／[埼玉県](https://vigorlab.net/station/prefectures/saitama/)／[千葉県](https://vigorlab.net/station/prefectures/chiba/)／[東京都](https://vigorlab.net/station/prefectures/tokyo/)／[神奈川県](https://vigorlab.net/station/prefectures/kanagawa/)
+
+## データの読み方
+
+- 値が null、画面で「未確認」の項目は、確認できていないという意味です。「なし」ではありません
+- 営業時間・料金は確認日時点の情報です。確認日より後の変更は反映されていない場合があります
+- 出典は各ページの「出典と確認日」と、JSONの confirmation.sources にあります
+- 市区町村は総務省の団体コード（municipalityCode）で、ほかのポータルとつながります
+
+## 関連
+
+- [VIGOR ONSEN｜温泉](https://vigorlab.net/onsen/)
+- [VIGOR MICHINOEKI｜道の駅](https://vigorlab.net/michi-no-eki/)
+- [VIGOR RV｜車中泊](https://vigorlab.net/shachuhaku/)
+- [VIGOR TOWN｜市町村](https://vigorlab.net/municipality/)
+- [VIGOR MATSURI｜祭り](https://vigorlab.net/matsuri/)

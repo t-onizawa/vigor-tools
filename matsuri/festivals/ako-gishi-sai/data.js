@@ -6,6 +6,7 @@ const FESTIVAL = {
   "city": "赤穂市",
   "areaTag": "hyogo",
   "constantInfo": {
+    "commonsPhoto": {"file": "Ako_Gishisai_De09_13.jpg", "page": "https://commons.wikimedia.org/wiki/File:Ako_Gishisai_De09_13.jpg", "artist": "Corpse Reviver", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Ako_Gishisai_De09_13.jpg/960px-Ako_Gishisai_De09_13.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 2496, "height": 1664, "article": "赤穂義士祭", "checked": "2026-12-15"},
     "schedulePattern": "毎年12月14日",
     "features": {
       "hasDashi": true,

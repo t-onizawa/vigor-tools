@@ -6,6 +6,7 @@ const FESTIVAL = {
   city: "台東区",
   areaTag: "tokyo",
   constantInfo: {
+    commonsPhoto: {"file": "三之宮神輿宮出し.JPG", "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%89%E4%B9%8B%E5%AE%AE%E7%A5%9E%E8%BC%BF%E5%AE%AE%E5%87%BA%E3%81%97.JPG", "artist": "江戸村のとくぞう (Edomura no Tokuzo)", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/%E4%B8%89%E4%B9%8B%E5%AE%AE%E7%A5%9E%E8%BC%BF%E5%AE%AE%E5%87%BA%E3%81%97.JPG/960px-%E4%B8%89%E4%B9%8B%E5%AE%AE%E7%A5%9E%E8%BC%BF%E5%AE%AE%E5%87%BA%E3%81%97.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 2144, "height": 1424, "article": "三社祭", "checked": "2026-12-15"},
     schedulePattern: "毎年5月第3金曜日〜日曜日",
     features: {
       hasDashi: false,
@@ -18,10 +19,11 @@ const FESTIVAL = {
     access: { nearestStation: "東京メトロ銀座線・都営浅草線・東武線 浅草駅" },
     mapReference: {
       label: "浅草神社",
+      lat: 35.714907,
+      lng: 139.797461,
+      geoSource: "osm",
       pointType: "shrine",
       query: "浅草神社 東京都台東区",
-      lat: null,
-      lng: null,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=浅草神社+東京都台東区",
       note: "本社神輿は浅草神社から氏子44町を渡御します。"
     },

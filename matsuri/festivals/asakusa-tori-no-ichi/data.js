@@ -18,10 +18,11 @@ const FESTIVAL = {
     access: { nearestStation: "東京メトロ日比谷線 入谷駅・つくばエクスプレス 浅草駅から徒歩圏" },
     mapReference: {
       label: "鷲神社",
+      lat: 35.722515,
+      lng: 139.791981,
+      geoSource: "osm",
       pointType: "shrine",
       query: "鷲神社 東京都台東区千束3丁目",
-      lat: 35.7225235,
-      lng: 139.7919508,
       mapUrl: "https://www.google.com/maps/search/?api=1&query=鷲神社+東京都台東区千束3丁目",
       note: "鷲神社（台東区千束3丁目鎮座）と隣接する長國寺の周辺で行われる。座標は鷲神社の基準地点を示し、酉の市の範囲全体を表すものではない。"
     },

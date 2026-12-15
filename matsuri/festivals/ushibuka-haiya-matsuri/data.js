@@ -22,8 +22,6 @@ const FESTIVAL = {
       "label": "牛深ハイヤ大橋",
       "pointType": "viewing_point",
       "query": "牛深ハイヤ大橋 熊本県天草市牛深町",
-      "lat": 32.1918774,
-      "lng": 130.0270355,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%89%9B%E6%B7%B1%E3%83%8F%E3%82%A4%E3%83%A4%E5%A4%A7%E6%A9%8B%20%E7%86%8A%E6%9C%AC%E7%9C%8C%E5%A4%A9%E8%8D%89%E5%B8%82%E7%89%9B%E6%B7%B1%E7%94%BA",
       "note": "公式案内で確認できる観覧・開催の基準地点。巡行全域の座標ではない。"
     },

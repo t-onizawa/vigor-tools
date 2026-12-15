@@ -13,7 +13,12 @@ const FESTIVAL = {
     },
     access: { nearestStation: "秩父鉄道 長瀞駅から徒歩約5分" },
     mapReference: {
-      label: "長瀞岩畳", pointType: "main_venue", query: "長瀞岩畳 埼玉県長瀞町", lat: null, lng: null,
+      label: "長瀞岩畳",
+      lat: 36.094518,
+      lng: 139.115902,
+      geoSource: "osm",
+      pointType: "main_venue",
+      query: "長瀞岩畳 埼玉県長瀞町",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=長瀞岩畳+埼玉県長瀞町",
       note: "万灯船・灯籠流しを観覧する長瀞岩畳周辺を基準地点とした。"
     },

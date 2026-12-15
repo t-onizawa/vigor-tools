@@ -6,6 +6,7 @@ const FESTIVAL = {
   "city": "豊田市",
   "areaTag": "aichi",
   "constantInfo": {
+    "commonsPhoto": {"file": "Sanage-matsuri-2026-2.jpg", "page": "https://commons.wikimedia.org/wiki/File:Sanage-matsuri-2026-2.jpg", "artist": "Evelyn-rose", "license": "CC0", "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Sanage-matsuri-2026-2.jpg/960px-Sanage-matsuri-2026-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 2729, "height": 2047, "article": "猿投祭り", "checked": "2026-12-15"},
     "schedulePattern": "毎年10月第2日曜日と前日",
     "features": {
       "hasDashi": false,
@@ -18,10 +19,11 @@ const FESTIVAL = {
     "access": {"nearestStation": "おいでんバス 猿投神社前バス停（徒歩すぐ）"},
     "mapReference": {
       "label": "猿投神社",
+      "lat": 35.175023,
+      "lng": 137.177441,
+      "geoSource": "osm",
       "pointType": "shrine",
       "query": "猿投神社 愛知県豊田市猿投町大城5",
-      "lat": null,
-      "lng": null,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E7%8C%BF%E6%8A%95%E7%A5%9E%E7%A4%BE%20%E6%84%9B%E7%9F%A5%E7%9C%8C%E8%B1%8A%E7%94%B0%E5%B8%82%E7%8C%BF%E6%8A%95%E7%94%BA%E5%A4%A7%E5%9F%8E5",
       "note": "祭礼会場の猿投神社を基準とする。"
     },

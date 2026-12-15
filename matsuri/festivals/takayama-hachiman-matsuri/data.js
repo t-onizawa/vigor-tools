@@ -22,8 +22,6 @@ const FESTIVAL = {
       "label": "櫻山八幡宮（からくり奉納の会場）",
       "pointType": "shrine",
       "query": "櫻山八幡宮 岐阜県高山市桜町178",
-      "lat": 36.1481824,
-      "lng": 137.2602971,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E6%AB%BB%E5%B1%B1%E5%85%AB%E5%B9%A1%E5%AE%AE%20%E5%B2%90%E9%98%9C%E7%9C%8C%E9%AB%98%E5%B1%B1%E5%B8%82%E6%A1%9C%E7%94%BA178",
       "note": "公式会場に対応する基準地点。複数会場・巡行範囲全体の座標ではない。"
     },

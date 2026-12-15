@@ -6,6 +6,7 @@ const FESTIVAL = {
   city: "桐生市",
   areaTag: "gunma",
   constantInfo: {
+    commonsPhoto: {"file": "桐生八木節まつり,_Kiryu_Honcho_Street_in_the_Festival_-_panoramio.jpg", "page": "https://commons.wikimedia.org/wiki/File:%E6%A1%90%E7%94%9F%E5%85%AB%E6%9C%A8%E7%AF%80%E3%81%BE%E3%81%A4%E3%82%8A,_Kiryu_Honcho_Street_in_the_Festival_-_panoramio.jpg", "artist": "xe zna", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0", "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/%E6%A1%90%E7%94%9F%E5%85%AB%E6%9C%A8%E7%AF%80%E3%81%BE%E3%81%A4%E3%82%8A%2C_Kiryu_Honcho_Street_in_the_Festival_-_panoramio.jpg/960px-%E6%A1%90%E7%94%9F%E5%85%AB%E6%9C%A8%E7%AF%80%E3%81%BE%E3%81%A4%E3%82%8A%2C_Kiryu_Honcho_Street_in_the_Festival_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail", "width": 1920, "height": 1358, "article": "桐生八木節まつり", "checked": "2026-12-15"},
     schedulePattern: "毎年8月第一金曜日から3日間",
     features: {
       hasDashi: false,
