@@ -119,3 +119,12 @@ footer .wrap { padding-block:32px 48px; }
   .tags li { background:var(--surface); }
   h2 + .tags li { background:var(--surface); }
 }
+
+/* UI改善F：小さい文字を13px以上、リンク・ボタンは高さ44px以上 */
+.areas small, .crumb, footer, .count, .map-credit { font-size:13px; }
+.nav { min-height:var(--tap-min); }
+.brand { display:inline-flex; align-items:center; min-height:var(--tap-min); }
+.crumb a { display:inline-flex; align-items:center; min-height:var(--tap-min); padding-block:0; }
+.row .where a { padding-block:10px; }
+.sources a, .map-credit a { padding-block:10px; }
+.crumb { margin-bottom:8px; }
