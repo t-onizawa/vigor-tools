@@ -3686,5 +3686,21 @@ const SEARCH_INDEX = [
     "prefecture": "京都府",
     "city": "京都市上京区",
     "firstDate": "2026-12-25"
+  },
+  {
+    "slug": "warabi-jinja-okame-ichi",
+    "name": "和樂備神社おかめ市",
+    "officialName": "おかめ市",
+    "prefecture": "埼玉県",
+    "city": "蕨市",
+    "firstDate": "2026-12-17"
+  },
+  {
+    "slug": "hatogaya-hikawa-okame-ichi",
+    "name": "鳩ヶ谷氷川神社おかめ市",
+    "officialName": "恵比寿社祭・おかめ市",
+    "prefecture": "埼玉県",
+    "city": "川口市",
+    "firstDate": "2026-12-20"
   }
 ];

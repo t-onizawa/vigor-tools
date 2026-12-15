@@ -94,3 +94,4 @@ FESTIVAL_SLUGS.push("ogano-teppo-matsuri");
 FESTIVAL_SLUGS.push("akihasan-jinja-hi-matsuri", "akihasan-shuyoji-hi-matsuri");
 FESTIVAL_SLUGS.push("sensoji-hagoita-ichi", "kawaguchi-jinja-okame-ichi");
 FESTIVAL_SLUGS.push("toji-shimai-kobo", "kitano-tenmangu-shimai-tenjin");
+FESTIVAL_SLUGS.push("warabi-jinja-okame-ichi", "hatogaya-hikawa-okame-ichi");

@@ -7824,4 +7824,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/warabi-jinja-okame-ichi/</loc>
+    <lastmod>2026-12-16</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/hatogaya-hikawa-okame-ichi/</loc>
+    <lastmod>2026-12-16</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
 </urlset>
