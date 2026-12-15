@@ -8,11 +8,11 @@
 
 :root {
   --bg: #ffffff;
-  --surface: #f5f5f5;
-  --border: #e2e2e2;
-  --text: #1a1a1a;
-  --text-muted: #6b6b6b;
-  --text-light: #6b6b6b;
+  --surface: #f5f6f7;
+  --border: #e3e6ea;
+  --text: #1b2430;
+  --text-muted: #5a6572;
+  --text-light: #5a6572;
   --radius: 8px;
 }
 

@@ -4,17 +4,17 @@
 
 :root {
   --bg: #ffffff;
-  --surface: #f7f7f7;
-  --border: #e4e4e4;
-  --text: #171717;
-  --muted: #686868;
+  --surface: #f5f6f7;
+  --border: #e3e6ea;
+  --text: #1b2430;
+  --muted: #5a6572;
   --radius: 8px;
 }
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN',
-               'Hiragino Sans', 'Meiryo', sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", 'Hiragino Kaku Gothic ProN',
+               'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
   background: var(--bg);
   color: var(--text);
   line-height: 1.7;
@@ -82,7 +82,7 @@ h1 {
 }
 
 .product-card:hover {
-  border-color: #a8a8a8;
+  border-color: var(--muted);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
 }
 
@@ -136,5 +136,17 @@ h1 {
 
   .product-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ダークモード（OSの設定に従う）。MATSURI・ポータルと同じ値 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #12171d;
+    --surface: #1b232c;
+    --border: #2c3640;
+    --text: #e8ecf0;
+    --muted: #a8b3bf;
   }
 }
