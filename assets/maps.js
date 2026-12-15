@@ -118,7 +118,7 @@
       if (hasCenter) {
         pts.push(center);
         var c = L.circleMarker(center, { radius: 7, color: "#1b2430", weight: 2, fillColor: "#ffffff", fillOpacity: 1 }).addTo(map);
-        if (centerLabel) c.bindTooltip(centerLabel + "（概略の位置）");
+        if (centerLabel) c.bindTooltip(centerLabel + (root.getAttribute("data-center-exact") ? "" : "（概略の位置）"));
       }
       if (pts.length === 1) map.setView(pts[0], Number(root.getAttribute("data-zoom")) || 12);
       else map.fitBounds(L.latLngBounds(pts), { padding: [28, 28], maxZoom: 13 });

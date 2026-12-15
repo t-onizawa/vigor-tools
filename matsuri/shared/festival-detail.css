@@ -1621,3 +1621,35 @@ h2 {
   align-items: center;
   color: var(--accent-ink);
 }
+
+/* Wikimedia Commons の写真（祭り詳細） */
+.commons-photo {
+  margin-top: var(--space-5);
+}
+
+.commons-photo .photo {
+  margin: 0;
+}
+
+.commons-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.commons-photo figcaption {
+  margin-top: var(--space-2);
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.commons-photo figcaption a {
+  display: inline-block;
+  padding-block: 10px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

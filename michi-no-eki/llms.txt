@@ -1,4 +1,4 @@
-# VIGOR LAB 道の駅
+# VIGOR MICHINOEKI｜道の駅（VIGOR LAB）
 
 > 国土交通省の一覧にある全駅を都道府県ごとに掲載しています。住所、電話、駐車台数、設備は、公式ページで確認できた駅から順に追加しています。
 
@@ -18,7 +18,7 @@
 
 ## 関連
 
-- [日帰り温泉](https://vigorlab.net/onsen/)
-- [車中泊スポット](https://vigorlab.net/shachuhaku/)
-- [市町村](https://vigorlab.net/municipality/)
-- [祭りガイド（VIGOR MATSURI）](https://vigorlab.net/matsuri/)
+- [VIGOR ONSEN｜温泉](https://vigorlab.net/onsen/)
+- [VIGOR RV｜車中泊](https://vigorlab.net/shachuhaku/)
+- [VIGOR TOWN｜市町村](https://vigorlab.net/municipality/)
+- [VIGOR MATSURI｜祭り](https://vigorlab.net/matsuri/)

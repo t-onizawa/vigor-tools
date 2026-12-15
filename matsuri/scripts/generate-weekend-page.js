@@ -5,7 +5,7 @@ const path = require("path");
 const { MONTHS, REGIONS, MATSURI_ROOT, loadHubData, renderMonthPage } = require("./lib/hub-shared");
 const OUTPUT = path.join(MATSURI_ROOT, "this-weekend/index.html");
 const CANONICAL = "https://vigorlab.net/matsuri/this-weekend/";
-const TITLE = "今週末の祭り｜関東・関西・全国の開催確認済みを地域別に | MATSURI";
+const TITLE = "今週末の祭り｜関東・関西・全国の開催確認済みを地域別に | VIGOR MATSURI";
 const DESCRIPTION = "関東・関西（近畿）・東北・九州など、今週末に開催が確認できた祭りを地域別に一覧。日程・見どころ・駐車場情報つき。公式で日付を確認できた祭りだけを毎日更新しています。";
 const escape = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 

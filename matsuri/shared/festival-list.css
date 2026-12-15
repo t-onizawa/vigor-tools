@@ -1766,3 +1766,23 @@ h1 {
   padding: var(--space-4) var(--space-5) var(--space-5);
   background: transparent;
 }
+
+/* Wikimedia Commons の写真：撮影者・ライセンスの表記を写真の下端に重ねる */
+.item-media--commons {
+  position: relative;
+}
+
+.item-media-credit {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  overflow: hidden;
+  background: linear-gradient(transparent, rgb(0 0 0 / 70%));
+  padding: 18px 10px 6px;
+  color: #ffffff;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

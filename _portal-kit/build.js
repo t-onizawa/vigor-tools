@@ -24,6 +24,12 @@ const PORTALS = {
     lead: "宿泊利用を認めている有料の区画を、施設の公式ページで確認して掲載しています。",
     facts: [["fee", "料金"], ["checkIn", "受付"], ["checkOut", "出発"], ["capacity", "区画"]]
   },
+  station: {
+    name: "駅", type: "TrainStation", unit: "駅",
+    title: "駅周辺の祭り・道の駅・温泉・車中泊",
+    lead: "駅を起点に、近くの祭り・温泉・道の駅・車中泊スポットを距離つきでまとめています。位置が確定しているものだけを載せています（距離は直線距離）。",
+    facts: []
+  },
   municipality: {
     name: "市町村", type: "AdministrativeArea", unit: "市区町村",
     title: "市区町村から祭り・温泉・道の駅を探す",
@@ -31,6 +37,17 @@ const PORTALS = {
     facts: []
   }
 };
+// ポータル名（Founder決定 2026-12-15）。英語名＋日本語の軽い説明で統一。URLは変えない。
+// 未実装: VIGOR GOURMET（グルメ）。実装時にこの名前を使う（_portal-kit/naming.md）
+const BRANDS = {
+  matsuri: { en: "VIGOR MATSURI", ja: "祭り", short: "MATSURI" },
+  onsen: { en: "VIGOR ONSEN", ja: "温泉", short: "ONSEN" },
+  "michi-no-eki": { en: "VIGOR MICHINOEKI", ja: "道の駅", short: "MICHINOEKI" },
+  station: { en: "VIGOR STATION", ja: "駅", short: "STATION" },
+  shachuhaku: { en: "VIGOR RV", ja: "車中泊", short: "RV" },
+  municipality: { en: "VIGOR TOWN", ja: "市町村", short: "TOWN" }
+};
+const brandLabel = (k) => `${BRANDS[k].en}｜${BRANDS[k].ja}`;
 const DETAIL_LABELS = [["address", "住所"], ["tel", "電話"], ["hours", "営業時間"], ["closed", "定休日"], ["fee", "料金"], ["checkIn", "受付時間"], ["checkOut", "出発時間"], ["capacity", "区画・台数"], ["access", "アクセス"], ["parking", "駐車場"]];
 const REGIONS = [["北海道", ["北海道"]], ["東北", ["青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県"]], ["関東", ["茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県"]], ["中部", ["新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県", "岐阜県", "静岡県", "愛知県"]], ["近畿", ["三重県", "滋賀県", "京都府", "大阪府", "兵庫県", "奈良県", "和歌山県"]], ["中国", ["鳥取県", "島根県", "岡山県", "広島県", "山口県"]], ["四国", ["徳島県", "香川県", "愛媛県", "高知県"]], ["九州・沖縄", ["福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"]]];
 
@@ -41,6 +58,7 @@ const ATTRIBUTION = {
   onsen: `各施設の公式ページで確認した内容を掲載しています。市区町村は${SOUMU}を加工して作成しています。`,
   "michi-no-eki": `${gov("「道の駅」一覧（国土交通省）", "https://www.mlit.go.jp/road/Michi-no-Eki/list.html")}を加工して作成。住所などの詳細は、関東・甲信は${gov("関東「道の駅」公式ホームページ", "https://www.kanto-michinoeki.jp/")}、そのほかは各駅の公式ページで確認し、出典を各ページに掲載しています。市区町村は${SOUMU}を加工して作成しています。`,
   shachuhaku: `各施設の公式ページで確認した内容を掲載しています。市区町村は${SOUMU}を加工して作成しています。`,
+  station: `${gov("国土数値情報（駅別乗降客数データ）（国土交通省）", "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-S12-2024.html")}を加工して作成（CC BY 4.0）。市区町村は${SOUMU}を加工して作成しています。地図は © OpenStreetMap contributors。`,
   municipality: `${SOUMU}と${gov("住民基本台帳に基づく人口（総務省）", "https://www.soumu.go.jp/main_sosiki/jichi_gyousei/daityo/jinkou_jinkoudoutai-setaisuu.html")}を加工して作成しています。`
 };
 
@@ -67,7 +85,8 @@ for (const slug of fs.readdirSync(path.join(ROOT, "matsuri", "festivals"))) {
   const forms = [city, ...[...city.slice(0, 8)].map((c, i) => (c === "郡" ? city.slice(i + 1) : null)).filter(Boolean)];
   const hit = data.municipality.items.filter((m) => m.prefecture === F.prefecture && forms.some((x) => x.startsWith(m.name))).sort((a, b) => b.name.length - a.name.length)[0];
   const mr = (F.constantInfo && F.constantInfo.mapReference) || {};
-  if (hit) festivals.push({ id: slug, name: F.name, municipalityCode: hit.id, season: F.constantInfo.schedulePattern, lat: typeof mr.lat === "number" ? mr.lat : undefined, lng: typeof mr.lng === "number" ? mr.lng : undefined });
+  const photo = (F.constantInfo && F.constantInfo.commonsPhoto) || null;
+  if (hit) festivals.push({ id: slug, name: F.name, municipalityCode: hit.id, season: F.constantInfo.schedulePattern, lat: typeof mr.lat === "number" ? mr.lat : undefined, lng: typeof mr.lng === "number" ? mr.lng : undefined, photo });
 }
 
 const hasDetail = (portal, it) => portal !== "michi-no-eki" || Boolean(it.address);
@@ -94,7 +113,7 @@ function relatedFacility(portal, it) {
   const groups = self ? NEAR.nearby(entities, self, ["festival", "michi-no-eki", "onsen", "shachuhaku"].filter((t) => t !== portal)) : {};
   const m = muni.get(it.municipalityCode);
   const btn = m && hasMuniPage(m.id) ? `<p><a class="button ghost" href="${muniPath(m)}" data-nearby="municipality" data-portal="${portal}" data-item="${esc(it.id)}" data-target="${m.id}">${esc(m.name)}のページを見る</a></p>` : "";
-  return NEAR.nearbyHtml(portal, it.id, groups) + btn;
+  return NEAR.nearbyHtml(portal, it.id, groups) + (self && self.exact ? nearestStationsHtml(portal, it.id, self.pos) : "") + btn;
 }
 // 地域の地図（assets/maps.js が遅延読み込み）。ピンは緯度経度が分かっているものだけ
 const MUNI_GEO = fs.existsSync(path.join(__dirname, "muni-geo.json")) ? JSON.parse(fs.readFileSync(path.join(__dirname, "muni-geo.json"), "utf8")) : {};
@@ -116,6 +135,112 @@ function mapHtml(pref, portal, opt = {}) {
   return `<h2>地図で見る</h2><div class="geo-map" data-pins="/assets/pins/${slug}.json" data-portal="${portal}"${c}><p class="geo-map-note">地図は画面を下にスクロールすると読み込まれます。</p></div><script src="/assets/maps.js" defer></script>`;
 }
 
+// ---- 駅ページ（関東パイロット）----
+const ST = require("./stations");
+const stationData = data.station;
+const JST_TODAY = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+{
+  const sel = ST.selectStations(entities, stationData.items);
+  if (sel.added.length) {
+    for (const x of sel.added) {
+      stationData.items.push({ id: x.id, name: x.name, prefecture: x.pref, prefSlug: prefSlug.get(x.pref), city: x.city, municipalityCode: x.municipalityCode, lat: x.lat, lng: x.lng, lines: x.lines, maxPassengers: x.maxPassengers, geoSource: "mlit-ksj", confirmation: { confirmedDate: JST_TODAY, sources: [sel.meta.sourceUrl] } });
+    }
+    stationData.meta = { source: sel.meta.source, license: sel.meta.license, passengersYear: sel.meta.passengersYear, selection: `関東1都6県。乗降客数${ST.MIN_PASSENGERS}人/日以上、半径内の座標確定の施設・祭りが${ST.MIN_ITEMS}件以上。上限${ST.PILOT_LIMIT}駅（パイロット）` };
+    const dumpJ = (v) => JSON.stringify(v);
+    fs.writeFileSync(path.join(ROOT, "station/data/items.json"), `{\n"meta": ${dumpJ(stationData.meta)},\n"items": [\n${stationData.items.map(dumpJ).join(",\n")}\n]\n}\n`);
+    console.log(`station: 新規に公開する駅 ${sel.added.length}（条件を満たす候補 ${sel.eligible}）`);
+  }
+}
+const stations = stationData.items;
+const stationPath = (st) => `/station/spots/${st.id}/`;
+const kmLabel = (km) => `約${km < 10 ? km.toFixed(1) : Math.round(km)}km`;
+const stationLinks = (portal, itemId, list) => `<ul class="links nearby">${list.map(({ s: st, km }) => `<li><a href="${stationPath(st)}" data-nearby="station" data-portal="${portal}" data-item="${esc(itemId)}" data-target="${st.id}">${esc(st.name)}駅<span class="km">${kmLabel(km)}</span></a></li>`).join("")}</ul>`;
+// 施設・祭りから、最寄りの公開駅（座標が確定しているものだけ。直線距離）
+function nearestStationsHtml(portal, itemId, pos) {
+  const list = ST.nearestStations(stations, pos);
+  return list.length ? `<h2>最寄りの駅（直線距離）</h2>${stationLinks(portal, itemId, list)}` : "";
+}
+function stationRowHtml(st) {
+  const lines = st.lines.filter((l) => l.passengers).slice(0, 2).map((l) => `${l.operator} ${l.line}`).join("・");
+  return `<li class="row" data-text="${esc([st.name, st.prefecture, st.city, ...st.lines.map((l) => l.operator + l.line)].join(" "))}"><h3><a href="${stationPath(st)}">${esc(st.name)}駅</a></h3><div class="where">${esc(st.prefecture)} ${esc(st.city)}${lines ? `　｜　${esc(lines)}` : ""}</div></li>`;
+}
+function buildStations() {
+  const cfg = PORTALS.station;
+  const items = stations;
+  const top = [["VIGOR LAB", "/"], [cfg.name, "/station/"]];
+  const latest = items.map((i) => i.confirmation.confirmedDate).sort().pop() || JST_TODAY;
+  const meta = stationData.meta || {};
+  const counts = new Map(prefNames.map((p) => [p, items.filter((i) => i.prefecture === p).length]));
+  const summary = `${items.length}駅を掲載（確認日 ${latest}）。現在は関東1都6県の主要駅から始めています。`;
+  out("station/index.html", page("station", {
+    url: "/station/", title: `${cfg.title}｜VIGOR LAB`, description: `${cfg.lead}${summary}`, h1: cfg.title, lead: cfg.lead, crumbs: top,
+    body: `<p class="count">${summary}</p><ul class="list">${items.map(stationRowHtml).join("")}</ul><h2>都道府県から探す</h2>${areas("station", counts, (p) => `/station/prefectures/${prefSlug.get(p)}/`)}${sourcesHtml({ confirmedDate: latest, sources: [meta.sourceUrl || "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-S12-2024.html"] })}`,
+    search: true, tool: searchBox(summary)
+  }));
+  for (const pref of prefNames) {
+    const list = items.filter((i) => i.prefecture === pref);
+    if (!list.length) continue;
+    const url = `/station/prefectures/${prefSlug.get(pref)}/`;
+    out(`${url.slice(1)}index.html`, page("station", {
+      url, title: `${pref}の駅周辺の祭り・道の駅・温泉｜VIGOR LAB`, description: `${pref}の${list.length}駅。駅から近い祭り・温泉・道の駅・車中泊スポットを距離つきで掲載。確認日${latest}。`,
+      h1: `${pref}の駅`, lead: `${list.length}駅を掲載しています。`, crumbs: [...top, [pref, url]],
+      body: `<ul class="list">${list.map(stationRowHtml).join("")}</ul>`, search: true, tool: searchBox(`${list.length}駅`)
+    }));
+  }
+  for (const st of items) {
+    const near = ST.nearbyOf(entities, st);
+    const counts4 = Object.fromEntries(near.map((g) => [g.block.type, g.total]));
+    const url = stationPath(st);
+    const m = muni.get(st.municipalityCode);
+    const mLink = m && hasMuniPage(m.id) ? `<a href="${muniPath(m)}" data-nearby="municipality" data-portal="station" data-item="${st.id}" data-target="${m.id}">${esc(m.name)}</a>` : esc(st.city);
+    const blocks = near.map((g) => `<h2>${esc(g.block.title)}<small class="blk">半径${g.block.radiusKm}km・${g.total}件</small></h2><ul class="links nearby">${g.items.map((e) => `<li><a href="${esc(e.url)}" data-nearby="${e.type}" data-portal="station" data-item="${st.id}" data-target="${esc(e.id)}">${esc(e.name)}<span class="km">${kmLabel(e.km)}</span></a></li>`).join("")}</ul>`).join("");
+    const around = stations.filter((o) => o.id !== st.id).map((o) => ({ s: o, km: ST.hav([st.lat, st.lng], [o.lat, o.lng]) })).filter((x) => x.km <= 6).sort((a, b) => a.km - b.km).slice(0, 5);
+    const lineRows = st.lines.filter((l) => l.passengers).map((l) => `<div><dt>${esc(l.operator)}</dt><dd>${esc(l.line)}：1日 ${l.passengers.toLocaleString("ja-JP")}人（${esc((stationData.meta || {}).passengersYear || "")}）</dd></div>`).join("");
+    const lineNames = [...new Set(st.lines.map((l) => `${l.operator} ${l.line}`))].slice(0, 4).join("・");
+    const pins = entities.filter((e) => e.exact && ["festival", "onsen", "michi-no-eki", "shachuhaku"].includes(e.type) && ST.hav([st.lat, st.lng], e.pos) <= 20).map((e) => ({ t: e.type, i: e.id, n: e.name, u: e.url, lat: e.pos[0], lng: e.pos[1] }));
+    out(`assets/pins/station-${st.id}.json`, JSON.stringify(pins));
+    const total = near.reduce((n, g) => n + g.total, 0);
+    const label = (t, u) => (counts4[t] ? `${u}${counts4[t]}` : "");
+    out(`${url.slice(1)}index.html`, page("station", {
+      url, title: `${st.name}駅（${st.city}）周辺の祭り・道の駅・温泉・車中泊｜VIGOR LAB`,
+      description: `${st.prefecture}${st.city}の${st.name}駅から近い、${[label("festival", "祭り"), label("onsen", "温泉"), label("michi-no-eki", "道の駅"), label("shachuhaku", "車中泊")].filter(Boolean).map((x) => x + "件").join("・")}（直線距離）。確認日${st.confirmation.confirmedDate}。`.slice(0, 200),
+      h1: `${st.name}駅`, lead: `${st.prefecture}${st.city}の駅（${lineNames}）。半径内の座標が確定している祭り・温泉・道の駅・車中泊スポットを、直線距離でまとめています。`,
+      crumbs: [...top, [st.prefecture, `/station/prefectures/${prefSlug.get(st.prefecture)}/`], [`${st.name}駅`, url]],
+      entity: { "@type": "TrainStation", name: `${st.name}駅`, geo: { "@type": "GeoCoordinates", latitude: st.lat, longitude: st.lng }, address: { "@type": "PostalAddress", addressCountry: "JP", addressRegion: st.prefecture, addressLocality: st.city }, url: ORIGIN + url },
+      confirmation: st.confirmation,
+      body: `<span hidden data-station-view data-id="${st.id}" data-name="${esc(st.name)}" data-pref="${esc(st.prefecture)}"></span>`
+        + `<dl class="sheet"><div><dt>所在地</dt><dd>${esc(st.prefecture)} ${mLink}</dd></div>${lineRows}</dl>`
+        + `<h2>地図</h2><div class="geo-map" data-pins="/assets/pins/station-${st.id}.json" data-portal="station" data-center="${st.lat},${st.lng}" data-radius-km="20" data-center-label="${esc(st.name)}駅" data-center-exact="1" data-zoom="11"><p class="geo-map-note">地図は画面を下にスクロールすると読み込まれます。</p></div><script src="/assets/maps.js" defer></script>`
+        + `${blocks}<p class="note">距離は駅からの直線距離で、徒歩・バス・車の所要時間ではありません。位置が確定していない施設・祭りは載せていません。</p>`
+        + (around.length ? `<h2>近くの駅</h2>${stationLinks("station", st.id, around)}` : "")
+        + `${sourcesHtml(st.confirmation)}<script src="/assets/consult.js" defer></script>`
+    }));
+  }
+  return { items, detailed: items };
+}
+
+// 祭り詳細ページ（静的HTML）に Wikimedia Commons の写真を書き込む。写真が無いページは何も書かない（マーカーで冪等）
+function injectFestivalPhotos() {
+  let n = 0;
+  for (const f of festivals) {
+    const file = path.join(ROOT, "matsuri", "festivals", f.id, "index.html");
+    if (!fs.existsSync(file)) continue;
+    const html = fs.readFileSync(file, "utf8");
+    const block = f.photo && f.photo.thumb ? `<!--photo:start--><section class="commons-photo" aria-label="写真">${photoFigure(f.photo, f.name, "photo")}</section><!--photo:end-->` : "<!--photo:start--><!--photo:end-->";
+    let next;
+    if (html.includes("<!--photo:start-->")) next = html.replace(/<!--photo:start-->[\s\S]*?<!--photo:end-->/, () => block);
+    else {
+      const at = html.indexOf('<section class="info-section" id="related-festivals-section"');
+      const near = html.indexOf("<!--nearby:start-->");
+      const pos = near >= 0 ? near : at;
+      if (pos < 0 || !(f.photo && f.photo.thumb)) continue;
+      next = html.slice(0, pos) + block + html.slice(pos);
+    }
+    if (next !== html) { fs.writeFileSync(file, next); n++; }
+  }
+  return n;
+}
+
 // 祭り詳細ページ（静的HTML）に「近くの道の駅・温泉・車中泊」を書き込む。マーカーで囲み、何度実行しても同じ結果になる
 function injectFestivalNearby() {
   let n = 0;
@@ -128,7 +253,9 @@ function injectFestivalNearby() {
     const m = muni.get(f.municipalityCode);
     const muniLink = m && hasMuniPage(m.id) ? `<p><a class="nearby-muni" href="${muniPath(m)}" data-nearby="municipality" data-portal="matsuri" data-item="${esc(f.id)}" data-target="${m.id}">${esc(m.name)}の祭り・温泉・道の駅をまとめて見る</a></p>` : "";
     const inner = NEAR.nearbyHtml("matsuri", f.id, groups, "nearby-list").replace(/<h2>/g, '<h3 class="nearby-subhead">').replace(/<\/h2>/g, "</h3>");
-    const block = inner || muniLink ? `<!--nearby:start--><section class="info-section nearby-section" id="nearby-section" aria-labelledby="nearby-heading"><h2 id="nearby-heading">この祭りの近くで</h2>${inner}${muniLink}<script src="/assets/consult.js" defer></script></section><!--nearby:end-->` : "<!--nearby:start--><!--nearby:end-->";
+    const stList = self && self.exact ? ST.nearestStations(stations, self.pos) : [];
+    const stBlock = stList.length ? `<h3 class="nearby-subhead">最寄りの駅（直線距離）</h3><ul class="nearby-list nearby">${stList.map(({ s: st, km }) => `<li><a href="${stationPath(st)}" data-nearby="station" data-portal="matsuri" data-item="${esc(f.id)}" data-target="${st.id}">${esc(st.name)}駅<span class="km">${kmLabel(km)}</span></a></li>`).join("")}</ul>` : "";
+    const block = inner || stBlock || muniLink ? `<!--nearby:start--><section class="info-section nearby-section" id="nearby-section" aria-labelledby="nearby-heading"><h2 id="nearby-heading">この祭りの近くで</h2>${inner}${stBlock}${muniLink}<script src="/assets/consult.js" defer></script></section><!--nearby:end-->` : "<!--nearby:start--><!--nearby:end-->";
     let next;
     if (html.includes("<!--nearby:start-->")) next = html.replace(/<!--nearby:start-->[\s\S]*?<!--nearby:end-->/, () => block);
     else {
@@ -162,7 +289,10 @@ function page(portal, { url, title, description, h1, lead, crumbs, body, entity,
     },
     { "@type": "BreadcrumbList", itemListElement: crumbs.map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: ORIGIN + u })) }
   ];
-  const nav = Object.entries(PORTALS).map(([k, p]) => `<a class="nav" href="/${k}/"${k === portal ? ' aria-current="page"' : ""}>${k === "shachuhaku" ? "車中泊" : p.name}</a>`).join("");
+  const navItem = (k) => `<a class="nav" href="/${k}/"${k === portal ? ' aria-current="page"' : ""} aria-label="${esc(brandLabel(k))}"><span class="nav-en">${BRANDS[k].short}</span><span class="nav-ja">${BRANDS[k].ja}</span></a>`;
+  const nav = Object.keys(PORTALS).filter((k) => k !== "station" || stationData.items.length > 0).map(navItem).join("") + navItem("matsuri").replace(/ aria-current="page"/, "");
+  // titleは日本語のキーワードを残し、末尾のサイト名だけ「VIGOR ◯◯」にする
+  title = title.replace(/[｜|]\s*VIGOR LAB$/, `｜${BRANDS[portal].en}`);
   return `<!doctype html>
 <html lang="ja">
 <head>
@@ -183,7 +313,7 @@ function page(portal, { url, title, description, h1, lead, crumbs, body, entity,
 ${ld({ "@context": "https://schema.org", "@graph": graph })}
 </head>
 <body data-portal="${portal}">
-<header class="bar"><div class="wrap"><a class="brand" href="/">VIGOR LAB</a><nav>${nav}<a class="nav" href="/matsuri/">祭り</a></nav></div></header>
+<header class="bar"><div class="wrap"><a class="brand" href="/${portal}/">${BRANDS[portal].en}<span class="brand-ja">｜${BRANDS[portal].ja}</span></a><nav>${nav}</nav></div></header>
 <div class="hero"><div class="wrap"><p class="crumb">${crumbs.map(([n, u], i) => (i === crumbs.length - 1 ? esc(n) : `<a href="${u}">${esc(n)}</a>`)).join('<span aria-hidden="true">›</span>')}</p><h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p>${tool}</div></div>
 <main class="wrap">
 ${body}
@@ -195,6 +325,16 @@ ${search ? `<script src="/${portal}/assets/filter.js" defer></script>` : ""}
 `;
 }
 
+// Wikimedia Commons の写真（自由ライセンス）。表示サイズに合わせたサムネイルを遅延読み込みし、撮影者・ライセンス・出典リンクを表記する
+const photoThumb = (p, w) => (/\/\d+px-/.test(p.thumb) ? p.thumb.replace(/\/\d+px-/, `/${w}px-`) : p.thumb);
+const photoCredit = (p) => `写真：${p.page ? `<a href="${esc(p.page)}" rel="noopener">${esc(p.artist)}</a>` : esc(p.artist)}／${p.licenseUrl ? `<a href="${esc(p.licenseUrl)}" rel="noopener">${esc(p.license)}</a>` : esc(p.license)}（<a href="${esc(p.page || "https://commons.wikimedia.org/")}" rel="noopener">Wikimedia Commons</a>）`;
+function photoFigure(p, alt, cls = "photo") {
+  if (!p || !p.thumb) return "";
+  const w = 960, h = p.width && p.height ? Math.round((w * p.height) / p.width) : 640;
+  return `<figure class="${cls}"><img src="${esc(photoThumb(p, 960))}" srcset="${esc(photoThumb(p, 500))} 500w, ${esc(photoThumb(p, 960))} 960w" sizes="(min-width: 800px) 720px, 100vw" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async"><figcaption>${photoCredit(p)}</figcaption></figure>`;
+}
+const photoLd = (p) => (p && p.thumb ? { "@type": "ImageObject", contentUrl: photoThumb(p, 960), creator: { "@type": "Person", name: p.artist }, license: p.licenseUrl || undefined, acquireLicensePage: p.page || undefined, creditText: `${p.artist} / ${p.license} / Wikimedia Commons` } : undefined);
+
 function rowHtml(portal, it) {
   const cfg = PORTALS[portal];
   const href = hasDetail(portal, it) ? detailPath(portal, it) : it.officialUrl;
@@ -205,7 +345,9 @@ function rowHtml(portal, it) {
     : "";
   const tags = it.features && it.features.length ? `<ul class="tags">${it.features.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : "";
   const text = [it.name, it.prefecture, it.city, ...(it.features || [])].join(" ");
-  return `<li class="row" data-text="${esc(text)}"><h3><a href="${esc(href)}"${external ? ' rel="noopener"' : ""}>${esc(it.name)}</a></h3><div class="where">${esc(it.prefecture)} ${m && hasMuniPage(m.id) ? `<a href="${muniPath(m)}">${esc(it.city || m.name)}</a>` : esc(it.city || "")}${external ? "（公式ページへ）" : ""}</div>${facts}${tags}</li>`;
+  const thumb = it.photo && it.photo.thumb ? `<img class="row-photo" src="${esc(photoThumb(it.photo, 330))}" srcset="${esc(photoThumb(it.photo, 330))} 1x, ${esc(photoThumb(it.photo, 500))} 2x" width="112" height="${Math.round((112 * (it.photo.height || 3)) / (it.photo.width || 4))}" alt="" loading="lazy" decoding="async">` : "";
+  const credit = thumb ? `<p class="row-credit">${photoCredit(it.photo)}</p>` : "";
+  return `<li class="row${thumb ? " has-photo" : ""}" data-text="${esc(text)}">${thumb}<h3><a href="${esc(href)}"${external ? ' rel="noopener"' : ""}>${esc(it.name)}</a></h3><div class="where">${esc(it.prefecture)} ${m && hasMuniPage(m.id) ? `<a href="${muniPath(m)}">${esc(it.city || m.name)}</a>` : esc(it.city || "")}${external ? "（公式ページへ）" : ""}</div>${facts}${tags}${credit}</li>`;
 }
 
 const searchBox = (label) => `<div class="finder"><input id="q" class="search" type="search" aria-label="一覧を絞り込む" placeholder="名前・市町村・設備で絞り込む"><p class="count">${label}</p><p class="count" id="hit" aria-live="polite"></p></div>`;
@@ -303,6 +445,7 @@ function buildFacilityPortal(portal) {
       address: { "@type": "PostalAddress", addressCountry: "JP", addressRegion: it.prefecture, addressLocality: m ? m.name : it.city, ...(it.address ? { streetAddress: it.address } : {}), ...(it.postalCode ? { postalCode: it.postalCode } : {}) },
       ...(it.tel ? { telephone: it.tel } : {}),
       ...(it.officialUrl ? { sameAs: it.officialUrl } : {}),
+      ...(it.photo ? { image: photoLd(it.photo) } : {}),
       additionalProperty: DETAIL_LABELS.filter(([k]) => !["address", "tel"].includes(k) && it[k]).map(([k, l]) => ({ "@type": "PropertyValue", name: l, value: it[k] }))
     };
     const summaryText = [it.hours && `営業時間は${it.hours}`, it.fee && `料金は${it.fee}`, it.address && `住所は${it.address}`].filter(Boolean).join("。");
@@ -311,7 +454,7 @@ function buildFacilityPortal(portal) {
       description: `${it.prefecture}の${it.name}。${summaryText}。確認日${it.confirmation.confirmedDate}。`.slice(0, 200),
       h1: it.name, lead: `${it.prefecture}${it.city || ""}の${cfg.name}`, crumbs: [...top, [it.prefecture, `/${portal}/prefectures/${it.prefSlug}/`], [it.name, url]],
       entity, confirmation: it.confirmation,
-      body: `<dl class="sheet">${rows.map(([k, l]) => `<div><dt>${l}</dt><dd>${k === "tel" && it.tel ? `<a href="tel:${esc(it.tel.replace(/[^0-9+]/g, ""))}">${esc(it.tel)}</a>` : lines(it[k])}</dd></div>`).join("")}</dl>${it.officialUrl ? `<p><a class="button" href="${esc(it.officialUrl)}" rel="noopener">公式ページを開く</a></p>` : ""}${it.otherSites && it.otherSites.length ? `<h2>ほかのサイトの施設ページ</h2><ul class="links">${it.otherSites.map((o) => `<li><a href="${esc(o.url)}" rel="noopener">${esc(o.label)}</a></li>`).join("")}</ul>` : ""}${placeHtml(portal, it)}${it.feeNote ? `<p class="note">${esc(it.feeNote)}</p>` : ""}${it.features && it.features.length ? `<h2>設備</h2><ul class="tags">${it.features.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${sourcesHtml(it.confirmation)}${relatedFacility(portal, it)}`
+      body: `${photoFigure(it.photo, it.name)}<dl class="sheet">${rows.map(([k, l]) => `<div><dt>${l}</dt><dd>${k === "tel" && it.tel ? `<a href="tel:${esc(it.tel.replace(/[^0-9+]/g, ""))}">${esc(it.tel)}</a>` : lines(it[k])}</dd></div>`).join("")}</dl>${it.officialUrl ? `<p><a class="button" href="${esc(it.officialUrl)}" rel="noopener">公式ページを開く</a></p>` : ""}${it.otherSites && it.otherSites.length ? `<h2>ほかのサイトの施設ページ</h2><ul class="links">${it.otherSites.map((o) => `<li><a href="${esc(o.url)}" rel="noopener">${esc(o.label)}</a></li>`).join("")}</ul>` : ""}${placeHtml(portal, it)}${it.feeNote ? `<p class="note">${esc(it.feeNote)}</p>` : ""}${it.features && it.features.length ? `<h2>設備</h2><ul class="tags">${it.features.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${sourcesHtml(it.confirmation)}${relatedFacility(portal, it)}`
     }));
   }
   return { items, detailed };
@@ -353,7 +496,7 @@ function buildMunicipality() {
       h1: `${m.name}`, lead: `${m.prefecture}の${m.name}。${countText(m)}`, crumbs: [...top, [m.prefecture, `/municipality/${m.prefSlug}/`], [m.name, url]],
       entity: { "@type": "AdministrativeArea", name: m.name, identifier: m.id, containedInPlace: { "@type": "AdministrativeArea", name: m.prefecture } },
       confirmation: m.confirmation,
-      body: `${related(m.id, { portal, id: m.id })}${MUNI_GEO[m.id] ? mapHtml(m.prefecture, "municipality", { center: MUNI_GEO[m.id], radius: 30, label: m.name }) : ""}<h2>基本情報</h2><dl class="sheet"><div><dt>団体コード</dt><dd>${m.id}</dd></div><div><dt>よみ</dt><dd>${esc(m.kana)}</dd></div>${typeof m.population === "number" ? `<div><dt>人口</dt><dd>${m.population.toLocaleString("ja-JP")}人（${esc(meta.municipalityPopulationNote)}）</dd></div>` : ""}${typeof m.households === "number" ? `<div><dt>世帯数</dt><dd>${m.households.toLocaleString("ja-JP")}世帯</dd></div>` : ""}</dl>${sourcesHtml(typeof m.population === "number" ? { ...m.confirmation, sources: [...m.confirmation.sources, meta.municipalityPopulationSource] } : m.confirmation)}`
+      body: `${stations.filter((x) => x.municipalityCode === m.id).length ? `<h2>${esc(m.name)}の駅</h2><ul class="links nearby">${stations.filter((x) => x.municipalityCode === m.id).map((x) => `<li><a href="${stationPath(x)}" data-nearby="station" data-portal="municipality" data-item="${m.id}" data-target="${x.id}">${esc(x.name)}駅</a></li>`).join("")}</ul>` : ""}${related(m.id, { portal, id: m.id })}${MUNI_GEO[m.id] ? mapHtml(m.prefecture, "municipality", { center: MUNI_GEO[m.id], radius: 30, label: m.name }) : ""}<h2>基本情報</h2><dl class="sheet"><div><dt>団体コード</dt><dd>${m.id}</dd></div><div><dt>よみ</dt><dd>${esc(m.kana)}</dd></div>${typeof m.population === "number" ? `<div><dt>人口</dt><dd>${m.population.toLocaleString("ja-JP")}人（${esc(meta.municipalityPopulationNote)}）</dd></div>` : ""}${typeof m.households === "number" ? `<div><dt>世帯数</dt><dd>${m.households.toLocaleString("ja-JP")}世帯</dd></div>` : ""}</dl>${sourcesHtml(typeof m.population === "number" ? { ...m.confirmation, sources: [...m.confirmation.sources, meta.municipalityPopulationSource] } : m.confirmation)}`
     }));
   }
   return { items, detailed: paged };
@@ -366,15 +509,16 @@ q.addEventListener("input",()=>{const words=q.value.trim().split(/\\s+/).filter(
 const css = fs.readFileSync(path.join(__dirname, "portal.css"), "utf8");
 const report = [];
 for (const [portal, cfg] of Object.entries(PORTALS)) {
+  if (portal === "station" && !stationData.items.length) continue; // 駅は公開できる駅が決まるまで出さない
   out(`${portal}/assets/portal.css`, css + ".row[hidden]{display:none}\n");
   out(`${portal}/assets/filter.js`, FILTER_JS);
-  const { items, detailed } = portal === "municipality" ? buildMunicipality() : buildFacilityPortal(portal);
+  const { items, detailed } = portal === "municipality" ? buildMunicipality() : portal === "station" ? buildStations() : buildFacilityPortal(portal);
   const latest = items.map((i) => i.confirmation.confirmedDate).sort().pop();
   out(`${portal}/data/v1/items.json`, JSON.stringify({ schemaVersion: 1, portal, updated: latest, items }));
   out(`${portal}/data/v1/index.json`, JSON.stringify({ schemaVersion: 1, portal, name: cfg.name, updated: latest, count: items.length, files: { items: `${ORIGIN}/${portal}/data/v1/items.json` }, nullMeans: "未確認（「なし」ではない）", citation: "各項目の confirmation.sources と、このサイトのページURLを出典として示してください", geoNote: "lat/lng のうち geoSource が osm のものは © OpenStreetMap contributors（ODbL）のデータをもとにしています。それ以外は国土地理院の住所検索による概略位置です" }, null, 2) + "\n");
   const prefs = prefNames.filter((p) => items.some((i) => i.prefecture === p));
   const prefUrl = (p) => (portal === "municipality" ? `${ORIGIN}/municipality/${prefSlug.get(p)}/` : `${ORIGIN}/${portal}/prefectures/${prefSlug.get(p)}/`);
-  out(`${portal}/llms.txt`, `# VIGOR LAB ${cfg.name}
+  out(`${portal}/llms.txt`, `# ${brandLabel(portal)}（VIGOR LAB）
 
 > ${cfg.lead}
 
@@ -394,8 +538,8 @@ ${prefs.map((p) => `[${p}](${prefUrl(p)})`).join("／")}
 
 ## 関連
 
-${Object.entries(PORTALS).filter(([k]) => k !== portal).map(([k, p]) => `- [${p.name}](${ORIGIN}/${k}/)`).join("\n")}
-- [祭りガイド（VIGOR MATSURI）](${ORIGIN}/matsuri/)
+${Object.keys(PORTALS).filter((k) => k !== portal && (k !== "station" || stationData.items.length > 0)).map((k) => `- [${brandLabel(k)}](${ORIGIN}/${k}/)`).join("\n")}
+- [${brandLabel("matsuri")}](${ORIGIN}/matsuri/)
 `);
   report.push([portal, items.length, detailed.length]);
 }
@@ -404,3 +548,4 @@ console.log("portal / items / detail pages");
 report.forEach((r) => console.log(r.join(" / ")));
 console.log("festivals linked to municipalities:", festivals.length, "files:", written.size);
 console.log("festival pages with nearby block updated:", injectFestivalNearby());
+console.log("festival pages with photo block updated:", injectFestivalPhotos());

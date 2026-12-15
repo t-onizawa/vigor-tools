@@ -43,7 +43,7 @@ test("見出しは本体と日付span・囲み括弧なし", () => {
     assert(!/<h1>[^<]*（/.test(html));
     assert(html.includes(".weekend-title-dates{display:block;"));
     assert(html.includes('white-space:nowrap'));
-    assert(html.includes('<title>今週末の祭り｜関東・関西・全国の開催確認済みを地域別に | MATSURI</title>'));
+    assert(html.includes('<title>今週末の祭り｜関東・関西・全国の開催確認済みを地域別に | VIGOR MATSURI</title>'));
   }
 });
 test("日曜・月曜・JST境界", () => {

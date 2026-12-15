@@ -12,7 +12,7 @@ function test(name, fn) { fn(); passed++; console.log(`PASS ${name}`); }
 
 test("titleに件数・年号を含まない", () => {
   const title = html.match(/<title>([^<]*)<\/title>/)[1];
-  assert.strictEqual(title, "神輿が見られる祭りを探す｜全国の神輿渡御の見どころ・宮出し・宮入り【MATSURI】");
+  assert.strictEqual(title, "神輿が見られる祭りを探す｜全国の神輿渡御の見どころ・宮出し・宮入り【VIGOR MATSURI】");
   assert(!/\d/.test(title));
 });
 test("H1が「探す」意図", () => {

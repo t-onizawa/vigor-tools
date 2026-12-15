@@ -381,17 +381,17 @@ function renderMonthPage(month, items, experienceTags, cssVersion, filters) {
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>${month.label}の祭り一覧【2026年版】｜${count}件掲載 | MATSURI</title>
+    <title>${month.label}の祭り一覧【2026年版】｜${count}件掲載 | VIGOR MATSURI</title>
     <link rel="canonical" href="${canonical}">
     <meta name="description" content="${description}">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="MATSURI">
-    <meta property="og:title" content="${month.label}の祭り一覧【2026年版】｜${count}件掲載 | MATSURI">
+    <meta property="og:site_name" content="VIGOR MATSURI">
+    <meta property="og:title" content="${month.label}の祭り一覧【2026年版】｜${count}件掲載 | VIGOR MATSURI">
     <meta property="og:description" content="${description}">
     <meta property="og:url" content="${canonical}">
     <meta property="og:image" content="https://vigorlab.net/matsuri/shared/brand/og-image.png?v=1">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="${month.label}の祭り一覧【2026年版】｜${count}件掲載 | MATSURI">
+    <meta name="twitter:title" content="${month.label}の祭り一覧【2026年版】｜${count}件掲載 | VIGOR MATSURI">
     <meta name="twitter:description" content="${description}">
     <meta name="twitter:image" content="https://vigorlab.net/matsuri/shared/brand/og-image.png?v=1">
     <meta property="og:locale" content="ja_JP">
@@ -471,7 +471,7 @@ function renderHubPage(config, items, experienceTags, cssVersion) {
     <link rel="canonical" href="${config.canonical}">
     <meta name="description" content="${description}">
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="MATSURI">
+    <meta property="og:site_name" content="VIGOR MATSURI">
     <meta property="og:title" content="${config.title(count)}">
     <meta property="og:description" content="${description}">
     <meta property="og:url" content="${config.canonical}">

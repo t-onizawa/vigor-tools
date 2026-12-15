@@ -67,8 +67,8 @@ const FEATURE_EXPLAINERS = {
 };
 
 function titleFor(hub, count) {
-  if (["night", "day", "evening"].includes(hub.slug)) return `${hub.label}が見どころの祭り${count}件【2026年版】｜MATSURI`;
-  return `${hub.label}が見られる祭り${count}件【2026年版】｜MATSURI`;
+  if (["night", "day", "evening"].includes(hub.slug)) return `${hub.label}が見どころの祭り${count}件【2026年版】｜VIGOR MATSURI`;
+  return `${hub.label}が見られる祭り${count}件【2026年版】｜VIGOR MATSURI`;
 }
 
 // 神輿ハブは「見に行きたい人」の探す意図に寄せた文言にする（2026-11-09 Founder承認）。
@@ -88,7 +88,7 @@ function latestConfirmedDate(items) {
 function mikoshiCopy(updated) {
   const updatedText = updated ? `掲載内容の最終確認日は${updated.replace(/^(\d{4})-(\d{2})-(\d{2})$/, (m, y, mo, d) => `${y}年${Number(mo)}月${Number(d)}日`)}です。` : "";
   return {
-    title: () => "神輿が見られる祭りを探す｜全国の神輿渡御の見どころ・宮出し・宮入り【MATSURI】",
+    title: () => "神輿が見られる祭りを探す｜全国の神輿渡御の見どころ・宮出し・宮入り【VIGOR MATSURI】",
     h1: "神輿が見られる祭りを探す",
     breadcrumbLabel: "神輿が見られる祭り",
     description: () => "全国の神輿が見られる祭りを、地域・月で探せます。神輿渡御・宮出し・宮入りの見どころ、日程、アクセスを祭りごとにまとめています。",

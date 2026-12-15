@@ -1,4 +1,4 @@
-# VIGOR LAB 日帰り温泉
+# VIGOR ONSEN｜温泉（VIGOR LAB）
 
 > 営業時間、料金、定休日を公式ページで確認して並べています。確認できない項目は「未確認」のままにします。
 
@@ -18,7 +18,7 @@
 
 ## 関連
 
-- [道の駅](https://vigorlab.net/michi-no-eki/)
-- [車中泊スポット](https://vigorlab.net/shachuhaku/)
-- [市町村](https://vigorlab.net/municipality/)
-- [祭りガイド（VIGOR MATSURI）](https://vigorlab.net/matsuri/)
+- [VIGOR MICHINOEKI｜道の駅](https://vigorlab.net/michi-no-eki/)
+- [VIGOR RV｜車中泊](https://vigorlab.net/shachuhaku/)
+- [VIGOR TOWN｜市町村](https://vigorlab.net/municipality/)
+- [VIGOR MATSURI｜祭り](https://vigorlab.net/matsuri/)

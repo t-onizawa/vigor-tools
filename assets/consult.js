@@ -2,7 +2,7 @@
  * 詳細ページの「Googleマップで開く」「ChatGPT / Claude / Geminiに相談」ボタンの共通処理。
  * - AI相談ボタンは、押すと質問文をクリップボードにコピーしてから各サービスを開く
  *   （ChatGPT・Claudeは ?q= も付けるが、ログイン状態などで文面が入らない場合がある。Geminiは文面を渡せない）
- * - クリックはGA4に送る: map_open_click / ai_consult_click / nearby_link_click
+ * - クリックはGA4に送る: map_open_click / ai_consult_click / nearby_link_click（駅ページの閲覧は station_view）
  *   パラメータ: service（gmaps/chatgpt/claude/gemini）, source_portal, item_id, source_page, link_type
  * 質問文には、そのページに載っている確認済みの事実だけを入れる（生成はビルド時・描画時に各ページ側で行う）。
  */
@@ -12,6 +12,14 @@
   function send(name, params) {
     try { if (typeof window.gtag === "function") window.gtag("event", name, params); } catch (e) { /* 計測失敗はUIに影響させない */ }
   }
+  // 駅ページの閲覧: station_view（駅ID・駅名・都道府県）。ページビュー自体はGA4の標準計測
+  function stationView() {
+    var el = document.querySelector("[data-station-view]");
+    if (!el) return;
+    send("station_view", { station_id: el.getAttribute("data-id") || "", station_name: el.getAttribute("data-name") || "", station_pref: el.getAttribute("data-pref") || "", source_page: location.pathname, transport_type: "beacon" });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", stationView); else stationView();
+
   document.addEventListener("click", function (ev) {
     // 相互リンク（近くの祭り・施設、市区町村ページ）のクリック計測: nearby_link_click
     var n = ev.target && ev.target.closest ? ev.target.closest("[data-nearby]") : null;

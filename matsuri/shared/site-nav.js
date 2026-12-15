@@ -510,7 +510,7 @@
     const brandLink = document.createElement("a");
     brandLink.className = "site-footer-brand-link";
     brandLink.href = getHomeUrl();
-    brandLink.textContent = "MATSURI";
+    brandLink.textContent = isEn ? "VIGOR MATSURI" : "VIGOR MATSURI｜祭り";
     const taglineEl = document.createElement("p");
     taglineEl.className = "site-footer-tagline";
     taglineEl.textContent = text.tagline;
@@ -620,7 +620,7 @@
     const logo = document.createElement("a");
     logo.className = "site-nav-logo";
     logo.href = homeUrl;
-    logo.setAttribute("aria-label", "MATSURI");
+    logo.setAttribute("aria-label", document.documentElement.lang === "en" ? "VIGOR MATSURI" : "VIGOR MATSURI｜祭り");
     const wordmark = document.createElement("img");
     wordmark.className = "site-nav-logo-wordmark";
     wordmark.src = `${relativeFile([], "shared/brand/matsuri-logo.png")}?v=2`;

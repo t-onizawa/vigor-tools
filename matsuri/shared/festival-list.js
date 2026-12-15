@@ -453,12 +453,13 @@
 
     const cardImage = constantInfo.backgroundImage || atmosphereMedia[0];
     const hasPhoto = Boolean(cardImage && cardImage.type === "youtube" && cardImage.contentId);
+    const commonsPhoto = !hasPhoto && constantInfo.commonsPhoto && constantInfo.commonsPhoto.thumb ? constantInfo.commonsPhoto : null;
     const effectiveStatus = getEffectiveEventStatus(yearlyInfo);
     const experienceTag =
       typeof EXPERIENCE_TAGS !== "undefined" ? EXPERIENCE_TAGS[festival.id] : undefined;
 
     const card = document.createElement("a");
-    card.className = hasPhoto ? "festival-item" : "festival-item festival-item--text";
+    card.className = hasPhoto || commonsPhoto ? "festival-item" : "festival-item festival-item--text";
     card.href = `${getListBasePath()}festivals/${festival.id}/`;
     card.dataset.area = festival.areaTag || "";
     card.dataset.highlightTime = features.highlightTime || "";
@@ -467,6 +468,8 @@
 
     if (hasPhoto) {
       card.append(createItemMedia(cardImage));
+    } else if (commonsPhoto) {
+      card.append(createCommonsMedia(commonsPhoto, festival.name));
     } else {
       card.append(createDummyMedia(features));
     }
@@ -579,6 +582,7 @@
       : [];
     const cardImage = constantInfo.backgroundImage || atmosphereMedia[0];
     const hasPhoto = Boolean(cardImage && cardImage.type === "youtube" && cardImage.contentId);
+    const commonsPhoto = !hasPhoto && constantInfo.commonsPhoto && constantInfo.commonsPhoto.thumb ? constantInfo.commonsPhoto : null;
     const effectiveStatus = getEffectiveEventStatus(yearlyInfo);
 
     const card = document.createElement("a");
@@ -586,7 +590,13 @@
     card.href = `${getListBasePath()}festivals/${festival.id}/`;
     card.dataset.eventStatus = effectiveStatus || "";
 
-    card.append(hasPhoto ? createItemMedia(cardImage) : createDummyMedia(features));
+    card.append(
+      hasPhoto
+        ? createItemMedia(cardImage)
+        : commonsPhoto
+          ? createCommonsMedia(commonsPhoto, festival.name)
+          : createDummyMedia(features)
+    );
 
     const body = document.createElement("div");
     body.className = "pick-card-body";
@@ -631,6 +641,33 @@
     });
 
     return card;
+  }
+
+  // Wikimedia Commons の写真（自由ライセンス）。表示サイズに合わせたサムネイルを遅延読み込みし、撮影者とライセンスを写真の上に表記する
+  function commonsThumb(photo, width) {
+    return /\/\d+px-/.test(photo.thumb) ? photo.thumb.replace(/\/\d+px-/, `/${width}px-`) : photo.thumb;
+  }
+
+  function createCommonsMedia(photo, alt) {
+    const media = document.createElement("div");
+    media.className = "item-media item-media--commons";
+    const img = document.createElement("img");
+    img.className = "item-media-img";
+    img.src = commonsThumb(photo, 500);
+    img.srcset = `${commonsThumb(photo, 330)} 330w, ${commonsThumb(photo, 500)} 500w, ${commonsThumb(photo, 960)} 960w`;
+    img.sizes = "(min-width: 960px) 340px, 100vw";
+    img.alt = alt || "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    if (photo.width && photo.height) {
+      img.width = 500;
+      img.height = Math.round((500 * photo.height) / photo.width);
+    }
+    const credit = document.createElement("span");
+    credit.className = "item-media-credit";
+    credit.textContent = `写真：${photo.artist}／${photo.license}`;
+    media.append(img, credit);
+    return media;
   }
 
   function createVideoBadge() {

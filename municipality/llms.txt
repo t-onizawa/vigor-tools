@@ -1,4 +1,4 @@
-# VIGOR LAB 市町村
+# VIGOR TOWN｜市町村（VIGOR LAB）
 
 > 全国の市区町村を入口に、その地域の祭り、日帰り温泉、道の駅、車中泊スポットをまとめてたどれます。
 
@@ -18,7 +18,7 @@
 
 ## 関連
 
-- [日帰り温泉](https://vigorlab.net/onsen/)
-- [道の駅](https://vigorlab.net/michi-no-eki/)
-- [車中泊スポット](https://vigorlab.net/shachuhaku/)
-- [祭りガイド（VIGOR MATSURI）](https://vigorlab.net/matsuri/)
+- [VIGOR ONSEN｜温泉](https://vigorlab.net/onsen/)
+- [VIGOR MICHINOEKI｜道の駅](https://vigorlab.net/michi-no-eki/)
+- [VIGOR RV｜車中泊](https://vigorlab.net/shachuhaku/)
+- [VIGOR MATSURI｜祭り](https://vigorlab.net/matsuri/)
