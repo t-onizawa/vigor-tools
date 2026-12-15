@@ -353,7 +353,7 @@ function buildMunicipality() {
       h1: `${m.name}`, lead: `${m.prefecture}の${m.name}。${countText(m)}`, crumbs: [...top, [m.prefecture, `/municipality/${m.prefSlug}/`], [m.name, url]],
       entity: { "@type": "AdministrativeArea", name: m.name, identifier: m.id, containedInPlace: { "@type": "AdministrativeArea", name: m.prefecture } },
       confirmation: m.confirmation,
-      body: `${related(m.id, { portal, id: m.id })}${MUNI_GEO[m.id] ? mapHtml(m.prefecture, "municipality", { center: MUNI_GEO[m.id], radius: 30, label: m.name }) : ""}<h2>基本情報</h2><dl class="sheet"><div><dt>団体コード</dt><dd>${m.id}</dd></div><div><dt>よみ</dt><dd>${esc(m.kana)}</dd></div></dl>${sourcesHtml(m.confirmation)}`
+      body: `${related(m.id, { portal, id: m.id })}${MUNI_GEO[m.id] ? mapHtml(m.prefecture, "municipality", { center: MUNI_GEO[m.id], radius: 30, label: m.name }) : ""}<h2>基本情報</h2><dl class="sheet"><div><dt>団体コード</dt><dd>${m.id}</dd></div><div><dt>よみ</dt><dd>${esc(m.kana)}</dd></div>${typeof m.population === "number" ? `<div><dt>人口</dt><dd>${m.population.toLocaleString("ja-JP")}人（${esc(meta.municipalityPopulationNote)}）</dd></div>` : ""}${typeof m.households === "number" ? `<div><dt>世帯数</dt><dd>${m.households.toLocaleString("ja-JP")}世帯</dd></div>` : ""}</dl>${sourcesHtml(typeof m.population === "number" ? { ...m.confirmation, sources: [...m.confirmation.sources, meta.municipalityPopulationSource] } : m.confirmation)}`
     }));
   }
   return { items, detailed: paged };
