@@ -1356,3 +1356,18 @@ p {
   color: var(--subtle);
   font-size: 0.846rem;
 }
+
+/* タップ領域：リンク・ボタンは高さ44px以上（UIレビュー案3） */
+.back-link a,
+.detail-breadcrumb a,
+.related-festivals-see-all,
+.info-section p > a,
+.source-list a,
+.weekend-hub-link a,
+.feature-hub-link a,
+.prefecture-hub-link a,
+.back-to-list a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}

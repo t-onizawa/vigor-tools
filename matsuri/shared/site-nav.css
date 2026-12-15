@@ -318,8 +318,8 @@
   top: 10px;
   right: 10px;
   display: grid;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   place-items: center;
   border: 1px solid rgb(255 255 255 / 78%);
   border-radius: 50%;
@@ -626,4 +626,14 @@
 .shishi-strip:focus-visible .shishi-strip-go {
   background: var(--accent, #26415e);
   color: #ffffff;
+}
+
+/* タップ領域：リンク・ボタンは高さ44px以上（UIレビュー案3） */
+.site-footer-brand-link,
+.site-footer-about-link,
+.site-footer-link-list a,
+.site-footer-product a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
 }

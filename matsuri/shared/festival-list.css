@@ -883,8 +883,8 @@ h1 {
 
 .region-modal-close {
   display: grid;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   flex: 0 0 auto;
   place-items: center;
   border: 1px solid var(--line);
@@ -1536,4 +1536,31 @@ h1 {
   margin: 12px 0 0;
   font-size: 0.931rem;
   text-align: right;
+}
+
+/* タップ領域：リンク・ボタンは高さ44px以上（UIレビュー案3） */
+.month-grid-item,
+.region-links-single,
+.weekend-banner-region-entry,
+.area-filter,
+.region-expand > summary {
+  min-height: 44px;
+}
+
+.weekend-picks-more a,
+.back-to-list a,
+.breadcrumb a,
+.hub-link-list a,
+.weekend-hub-link a,
+.feature-hub-link a,
+.prefecture-hub-link a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.search-link-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
 }
