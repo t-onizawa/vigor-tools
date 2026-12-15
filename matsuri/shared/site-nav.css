@@ -111,7 +111,7 @@
 .site-nav-label {
   overflow: hidden;
   max-width: 100%;
-  font-size: 0.68rem;
+  font-size: 0.824rem;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -145,7 +145,7 @@
   display: block;
   padding: 12px 14px;
   color: #111;
-  font-size: 0.85rem;
+  font-size: 0.917rem;
   font-weight: 700;
   text-decoration: none;
 }
@@ -259,12 +259,12 @@
 }
 
 .search-result-item strong {
-  font-size: 0.9rem;
+  font-size: 0.945rem;
 }
 
 .search-result-item span {
   color: #5f6368;
-  font-size: 0.74rem;
+  font-size: 0.857rem;
 }
 
 .search-modal-empty {
@@ -273,7 +273,7 @@
   padding: 16px 12px;
   background: #f7f7f7;
   color: #5f6368;
-  font-size: 0.86rem;
+  font-size: 0.923rem;
   text-align: center;
 }
 
@@ -283,7 +283,7 @@
 
 .search-quicklink-group h3 {
   margin: 0 0 8px;
-  font-size: 0.86rem;
+  font-size: 0.923rem;
 }
 
 .search-quicklink-list {
@@ -297,7 +297,7 @@
   border-radius: 999px;
   padding: 6px 11px;
   color: #1a2e42;
-  font-size: 0.76rem;
+  font-size: 0.868rem;
   font-weight: 700;
   text-decoration: none;
 }
@@ -416,7 +416,7 @@
   margin: 8px 0 0;
   max-width: 32rem;
   color: var(--muted, #5f6368);
-  font-size: 0.84rem;
+  font-size: 0.912rem;
   line-height: 1.7;
 }
 
@@ -424,7 +424,7 @@
   display: inline-block;
   margin-top: 10px;
   color: var(--accent, #26415e);
-  font-size: 0.82rem;
+  font-size: 0.901rem;
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 0.18em;
@@ -433,7 +433,7 @@
 .site-footer-product {
   margin: 10px 0 0;
   color: var(--muted, #5f6368);
-  font-size: 0.78rem;
+  font-size: 0.879rem;
   line-height: 1.7;
 }
 
@@ -453,7 +453,7 @@
 .site-footer-group h2 {
   margin: 0 0 10px;
   color: var(--muted, #5f6368);
-  font-size: 0.76rem;
+  font-size: 0.868rem;
   font-weight: 700;
   letter-spacing: 0.04em;
 }
@@ -466,7 +466,7 @@
 
 .site-footer-link-list a {
   color: var(--text, #111111);
-  font-size: 0.84rem;
+  font-size: 0.912rem;
   font-weight: 700;
 }
 
@@ -479,7 +479,7 @@
   border-top: 1px solid var(--line, #d9d9d9);
   padding: 14px 20px;
   color: var(--muted, #5f6368);
-  font-size: 0.72rem;
+  font-size: 0.846rem;
   text-align: center;
 }
 
@@ -549,7 +549,7 @@
   }
 
   .site-nav-label {
-    font-size: 0.76rem;
+    font-size: 0.868rem;
     line-height: 1;
   }
 
@@ -593,14 +593,14 @@
 
 .shishi-strip-label {
   color: var(--muted, #5f6368);
-  font-size: 0.7rem;
+  font-size: 0.835rem;
   letter-spacing: 0.04em;
 }
 
 .shishi-strip-title {
   margin-top: 1px !important;
   color: var(--accent-strong, #1a2e42);
-  font-size: 0.92rem;
+  font-size: 0.956rem;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -608,7 +608,7 @@
 .shishi-strip-sub {
   margin-top: 1px !important;
   color: var(--muted, #5f6368);
-  font-size: 0.76rem;
+  font-size: 0.868rem;
 }
 
 .shishi-strip-go {
@@ -617,7 +617,7 @@
   border-radius: 999px;
   padding: 5px 10px;
   color: var(--accent, #26415e);
-  font-size: 0.8rem;
+  font-size: 0.89rem;
   font-weight: 700;
   white-space: nowrap;
 }

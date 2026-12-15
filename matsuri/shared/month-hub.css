@@ -1,7 +1,7 @@
 .breadcrumb {
   margin: 0 0 12px;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.901rem;
 }
 
 .breadcrumb a,
@@ -25,7 +25,7 @@
   border-radius: 999px;
   padding: 7px 13px;
   text-align: center;
-  font-size: 0.88rem;
+  font-size: 0.934rem;
   line-height: 1.35;
 }
 
@@ -84,7 +84,7 @@
 
 .hub-explainer-body h3 {
   margin: 18px 0 8px;
-  font-size: 0.96rem;
+  font-size: 0.978rem;
 }
 
 .hub-explainer-body h3:first-child {
@@ -94,7 +94,7 @@
 .hub-explainer-body p {
   margin: 0 0 10px;
   line-height: 1.7;
-  font-size: 0.92rem;
+  font-size: 0.956rem;
 }
 
 .hub-explainer-body a {
@@ -109,13 +109,13 @@
 
 .hub-glossary dt {
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.945rem;
 }
 
 .hub-glossary dd {
   margin: 2px 0 10px;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 0.934rem;
   line-height: 1.6;
 }
 
@@ -124,7 +124,7 @@
   padding-top: 10px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.879rem;
 }
 
 .list-header .back-to-list {

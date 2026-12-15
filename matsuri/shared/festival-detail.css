@@ -37,7 +37,7 @@ body {
   font-family:
     -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN",
     "Yu Gothic", Meiryo, sans-serif;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 a {
@@ -139,7 +139,7 @@ a {
   padding: 4px 12px;
   background: var(--badge);
   color: var(--text);
-  font-size: 0.8rem;
+  font-size: 0.89rem;
   font-weight: 700;
 }
 
@@ -177,7 +177,7 @@ a {
 .section-label {
   margin: 0 0 8px;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.879rem;
   font-weight: 700;
   letter-spacing: 0;
 }
@@ -189,7 +189,7 @@ a {
 .brand-mark a {
   display: inline-flex;
   align-items: center;
-  font-size: 0.7rem;
+  font-size: 0.835rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -223,7 +223,7 @@ a {
   padding: 0;
   list-style: none;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.879rem;
   font-weight: 700;
 }
 
@@ -299,7 +299,7 @@ h2 {
 
 .related-festivals-see-all {
   color: var(--accent);
-  font-size: 0.78rem;
+  font-size: 0.879rem;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -322,7 +322,7 @@ p {
   padding: 4px 11px;
   background: var(--accent);
   color: #ffffff;
-  font-size: 0.76rem;
+  font-size: 0.868rem;
   font-weight: 700;
   line-height: 1.3;
 }
@@ -368,7 +368,7 @@ p {
   gap: 5px;
   margin: 0 0 2px;
   color: #b7c2cc;
-  font-size: 0.82rem;
+  font-size: 0.901rem;
   font-weight: 700;
 }
 
@@ -403,7 +403,7 @@ p {
 .section-label-note {
   margin: -4px 0 8px;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.972rem;
 }
 
 .schedule-day + .schedule-day {
@@ -411,7 +411,7 @@ p {
 }
 
 .schedule-day h3 {
-  font-size: 0.9rem;
+  font-size: 0.945rem;
   font-weight: 700;
   margin: 0 0 8px;
 }
@@ -429,7 +429,7 @@ p {
   display: flex;
   gap: 12px;
   align-items: baseline;
-  font-size: 0.92rem;
+  font-size: 0.956rem;
 }
 
 .schedule-time {
@@ -451,14 +451,14 @@ p {
 
 .faq-item h3 {
   margin: 0 0 6px;
-  font-size: 0.95rem;
+  font-size: 0.972rem;
   line-height: 1.6;
 }
 
 .faq-item p {
   margin: 0;
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.956rem;
   line-height: 1.75;
 }
 
@@ -472,7 +472,7 @@ p {
 }
 
 #highlight-comment-heading {
-  font-size: 0.78rem;
+  font-size: 0.879rem;
   letter-spacing: 0.04em;
   color: var(--accent);
   text-transform: none;
@@ -497,7 +497,7 @@ p {
   background: #111111;
   color: #ffffff;
   padding: 5px 11px;
-  font-size: 0.8rem;
+  font-size: 0.89rem;
   font-weight: 700;
   line-height: 1.3;
 }
@@ -564,7 +564,7 @@ p {
 .feature-badge strong {
   display: block;
   color: var(--muted);
-  font-size: 0.76rem;
+  font-size: 0.868rem;
   line-height: 1.35;
 }
 
@@ -578,13 +578,13 @@ p {
 .detail-term {
   flex: 0 0 76px;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.89rem;
   line-height: 1.4;
 }
 
 .detail-value {
   flex: 1 1 auto;
-  font-size: 0.92rem;
+  font-size: 0.956rem;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -617,13 +617,13 @@ p {
 }
 
 .feature-badge-color-label {
-  font-size: 0.78rem;
+  font-size: 0.879rem;
   font-weight: 700;
 }
 
 .feature-badge-color-value {
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.846rem;
 }
 
 .highlight-time-row {
@@ -636,7 +636,7 @@ p {
 
 .highlight-time-row-label {
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.901rem;
   font-weight: 700;
 }
 
@@ -651,7 +651,7 @@ p {
   border-radius: 999px;
   padding: 4px 12px;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.89rem;
   font-weight: 700;
   background: var(--surface);
 }
@@ -726,7 +726,7 @@ p {
 
 .feature-badge-text .related-festival-date {
   margin-top: 2px;
-  font-size: 0.76rem;
+  font-size: 0.868rem;
   font-weight: 400;
   color: var(--muted);
 }
@@ -753,12 +753,12 @@ p {
   flex-basis: 100%;
   margin: 0 0 0 86px;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 0.917rem;
 }
 
 .media-notice {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.972rem;
 }
 
 .media-section {
@@ -861,7 +861,7 @@ p {
 .media-gallery-caption,
 .media-gallery-meta {
   margin-top: 6px;
-  font-size: 0.86rem;
+  font-size: 0.923rem;
   line-height: 1.45;
 }
 
@@ -877,7 +877,7 @@ p {
 .media-gallery-link {
   display: inline-block;
   margin-top: 6px;
-  font-size: 0.86rem;
+  font-size: 0.923rem;
 }
 
 .map-frame {
@@ -953,7 +953,7 @@ p {
   padding: 10px 18px;
   color: var(--accent);
   font-weight: 700;
-  font-size: 0.92rem;
+  font-size: 0.956rem;
   text-decoration: none;
   transition:
     background-color 140ms ease,
@@ -974,7 +974,7 @@ p {
 .ad-disclosure {
   margin-top: 8px;
   color: var(--muted, #6b6b6b);
-  font-size: 0.78rem;
+  font-size: 0.879rem;
 }
 
 .search-link-icon {
@@ -992,7 +992,7 @@ p {
 .search-link-disclaimer {
   margin-top: 10px;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.901rem;
 }
 
 .accordion-section {
@@ -1308,7 +1308,7 @@ p {
 
 .shishi-card-label {
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.846rem;
   letter-spacing: 0.04em;
 }
 
@@ -1321,14 +1321,14 @@ p {
 
 .shishi-card-desc {
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.901rem;
   line-height: 1.55;
 }
 
 .shishi-card-deadline {
   margin: 4px 0 8px !important;
   color: var(--text);
-  font-size: 0.8rem;
+  font-size: 0.89rem;
   font-weight: 700;
   line-height: 1.5;
 }
@@ -1341,7 +1341,7 @@ p {
   border-radius: 999px;
   padding: 6px 14px;
   color: var(--accent);
-  font-size: 0.85rem;
+  font-size: 0.917rem;
   font-weight: 700;
 }
 
@@ -1354,5 +1354,5 @@ p {
 .shishi-card-ext {
   margin-left: 8px;
   color: var(--subtle);
-  font-size: 0.72rem;
+  font-size: 0.846rem;
 }
