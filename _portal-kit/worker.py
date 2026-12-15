@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 道の駅・日帰り温泉の定期追加。使い方: worker.py michi|onsen [--dry-run]
+# 道の駅・日帰り温泉・車中泊の定期追加。使い方: worker.py michi|onsen|shachuhaku [--dry-run]
 # 調査役の claude はWeb検索と閲覧だけを持ち、ファイル変更もコマンド実行もできない。
 # 返ってきた値は、このスクリプトが公式ページの原文を取得して照合し、一致した項目だけを書き込む。
 import datetime, html, json, pathlib, re, subprocess, sys, unicodedata, urllib.parse, urllib.request, urllib.robotparser
@@ -11,7 +11,7 @@ from romaji import romaji
 HOME = pathlib.Path.home() / "Library/Application Support/vigor-portal-worker"
 UA = "VIGORLAB-portal-check/1.0"
 TODAY = datetime.date.today().isoformat()
-LIMIT = {"michi": 12, "onsen": 6}
+LIMIT = {"michi": 12, "onsen": 6, "shachuhaku": 5}
 REGION_ORDER = "北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 新潟県 富山県 石川県 福井県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 山梨県 長野県".split()
 FEATURES = {"レストラン": ["レストラン", "食堂"], "軽食・喫茶": ["軽食", "喫茶", "カフェ"], "ショップ": ["ショップ", "売店", "直売"],
             "温泉施設": ["温泉"], "公園": ["公園"], "身障者用トイレ": ["身障者", "障害者", "障がい者", "多目的トイレ", "バリアフリー"],
@@ -154,7 +154,7 @@ def unique(base, used):
 def ask(kind, prompt):
     str_or_null = {"type": ["string", "null"]}
     keys = ["id", "name", "kana", "kanaSourceUrl", "prefecture", "address", "postalCode", "tel", "hours", "closed", "fee",
-            "access", "parking", "websiteUrl", "sourceUrl"]
+            "access", "parking", "websiteUrl", "sourceUrl", "checkIn", "checkOut", "capacity"]
     props = {k: str_or_null for k in keys}
     props["features"] = {"type": ["array", "null"], "items": {"type": "string"}}
     schema = {"type": "object", "required": ["records"], "properties": {"records": {"type": "array", "items": {"type": "object", "properties": props}}}}
@@ -301,6 +301,188 @@ def run_onsen(state):
     return data, added
 
 
+RV_FACILITIES = {"電源": ["電源", "コンセント"], "水道": ["水道", "給水"], "トイレ": ["トイレ"], "24時間トイレ": ["24時間トイレ"], "ごみ処理": ["ごみ", "ゴミ"],
+                 "シャワー": ["シャワー"], "温泉併設": ["温泉", "入浴"]}
+KURUMATABI_LIST = "https://www.kurumatabi.com/rvpark/list.php"
+RVPARK_SEARCH = "https://web.rv-park.jp/search?page={}"
+
+
+def allowed(url):
+    """robots.txtで許可されているか（取得できない場合は許可としない）"""
+    p = urllib.parse.urlparse(url)
+    rp = urllib.robotparser.RobotFileParser()
+    try:
+        req = urllib.request.Request(f"{p.scheme}://{p.netloc}/robots.txt", headers={"User-Agent": UA})
+        rp.parse(urllib.request.urlopen(req, timeout=15).read().decode("utf-8", "replace").splitlines())
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403):
+            return False
+        rp.parse([])
+    except Exception:
+        return False
+    return rp.can_fetch(UA, url)
+
+
+def fetch_html(url):
+    return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=30).read().decode("utf-8", "replace")
+
+
+def site_directories():
+    """くるま旅クラブとRV-Park.jpの施設一覧（個別ページURL・名称・住所）。RV-Park.jpは週1回だけ取り直す"""
+    HOME.mkdir(parents=True, exist_ok=True)
+    kt = []
+    if allowed(KURUMATABI_LIST):
+        s = fetch_html(KURUMATABI_LIST)
+        for m in re.finditer(r'<dt><a href="/park/rvpark/(\d+)\.html">(.*?)</a></dt>\s*<dd>\s*<p>(.*?)</p>', s, re.S):
+            kt.append({"url": f"https://www.kurumatabi.com/park/rvpark/{m[1]}.html", "name": html.unescape(m[2]), "address": html.unescape(m[3])})
+    cache = HOME / "rvpark-web.json"
+    rv = []
+    if cache.exists() and (datetime.date.today() - datetime.date.fromtimestamp(cache.stat().st_mtime)).days < 7:
+        rv = json.loads(cache.read_text(encoding="utf-8"))
+    elif allowed(RVPARK_SEARCH.format(1)):
+        import time
+        seen = set()
+        for pg in range(1, 120):
+            s = fetch_html(RVPARK_SEARCH.format(pg))
+            ids = re.findall(r"<a href='/spaces/detail/(\d+)'>", s)
+            new = [i for i in ids if i not in seen]
+            if not new:
+                break
+            for m in re.finditer(r"<a href='/spaces/detail/(\d+)'>(.*?)(?=<a href='/spaces/detail/|<div class='pager)", s, re.S):
+                t, a = re.search(r"title-text'>\s*(.*?)\s*</span>", m[2], re.S), re.search(r"class='address'>\s*(.*?)\s*</div>", m[2], re.S)
+                if m[1] not in seen and t and a:
+                    seen.add(m[1])
+                    rv.append({"url": f"https://web.rv-park.jp/spaces/detail/{m[1]}", "name": html.unescape(t[1]), "address": html.unescape(re.sub(r"\s+", " ", a[1]))})
+            time.sleep(1)
+        if len(rv) > 300:
+            cache.write_text(json.dumps(rv, ensure_ascii=False), encoding="utf-8")
+        else:
+            rv = []
+    return kt, rv
+
+
+def addr_parts(address, pref, munis):
+    a = norm(address)
+    a = a[len(pref):] if a.startswith(pref) else a
+    a = re.sub(r"(丁目|番地|番|号|線)", "-", a)
+    a = re.sub(r"-+", "-", a).strip("-")
+    hits = [m["name"] for m in munis if m["prefecture"] == pref and (a.startswith(m["name"]) or ("郡" in a[:8] and a[a.index("郡") + 1:].startswith(m["name"])))]
+    city = max(hits, key=len, default=None)
+    tail = re.search(r"(\d+(?:-\d+)*)$", a)
+    return city, tail[1] if tail else None, a
+
+
+def find_links(it, munis, directories):
+    """住所（市区町村＋末尾の番地）が1件だけ一致した個別ページのリンクだけを返す。曖昧なら付けない"""
+    if not it.get("address"):
+        return []
+    city, tail, full = addr_parts(it["address"], it["prefecture"], munis)
+    if not city:
+        return []
+    links = []
+    for label, db in (("RVパーク公式の施設ページ", directories[1]), ("くるま旅クラブの施設ページ", directories[0])):
+        hit = []
+        for d in db:
+            if not norm(d["address"]).startswith(it["prefecture"]):
+                continue
+            c2, t2, f2 = addr_parts(d["address"], it["prefecture"], munis)
+            if c2 == city and ((tail and t2 == tail and (len(tail.replace("-", "")) >= 3 or "-" in tail)) or f2 == full):
+                hit.append(d)
+        if len(hit) == 1:
+            links.append({"label": label, "url": hit[0]["url"]})
+    return links
+
+
+def run_shachuhaku(state):
+    data = load("shachuhaku")
+    items = data["items"]
+    munis = load("municipality")["items"]
+    visited = state.setdefault("shachuhakuVisited", {})
+    prefs = sorted(REGION_ORDER, key=lambda p: (visited.get(p, ""), sum(i["prefecture"] == p for i in items), p))
+    pref = prefs[0]
+    known = "、".join(i["name"] for i in items if i["prefecture"] == pref) or "なし"
+    records = ask("shachuhaku", f"{pref}にある、日本RV協会認定の「RVパーク」を{LIMIT['shachuhaku']}件、施設または運営者の公式ページで利用料金とチェックイン時間の両方が確認できるものに限って返してください。掲載済み（除く）: {known}\n返す項目: name, kana, prefecture, address, postalCode, tel, fee, checkIn, checkOut, capacity, closed, features, sourceUrl\nfeatures は次の語だけを使う: {'、'.join(RV_FACILITIES)}\n{RULES}")
+    visited[pref] = TODAY
+    changed = []
+    used = {i["id"] for i in items}
+    names = {norm(i["name"]) for i in items}
+    addrs = {norm(i["address"]) for i in items if i.get("address")}
+    slug_of = {m["prefecture"]: m["prefSlug"] for m in munis}
+    for rec in records[:LIMIT["shachuhaku"]]:
+        name, address = clean(rec.get("name"), 60), clean(rec.get("address"))
+        fee, checkin, src = clean(rec.get("fee"), 200), clean(rec.get("checkIn"), 60), rec.get("sourceUrl")
+        if address and not address.startswith(pref):
+            address = pref + re.sub(r"^〒?\d{3}-?\d{4}\s*", "", norm(address))
+        if not (name and address and fee and checkin and url_ok(src)) or norm(name) in names or norm(address) in addrs or not address.startswith(pref):
+            continue
+        text = page(src)
+        rest = norm(address)[len(pref):]
+        forms = [rest] + [rest[i + 1:] for i, c in enumerate(rest[:8]) if c == "郡"]
+        hits = [m for m in munis if m["prefecture"] == pref and any(f.startswith(m["name"]) for f in forms)]
+        muni = max(hits, key=lambda m: len(m["name"]), default=None)
+        reason = None
+        if not text:
+            reason = "出典ページを取得できない"
+        elif not muni or not town(address, muni["name"]) or town(address, muni["name"]) not in text:
+            reason = "住所を原文で照合できない"
+        elif not numbers_ok(fee, text, "円"):
+            reason = "料金を原文で照合できない"
+        elif not times_ok(checkin, text):
+            reason = "チェックイン時間を原文で照合できない"
+        kana = None if reason else url_reading(rec, name)
+        if not reason and not (kana and romaji(kana)):
+            reason = "読みを確認できない"
+        if reason:
+            print("保留:", name, reason)
+            continue
+        item = {"id": unique("rvpark-" + romaji(kana), used), "name": name, "prefecture": pref, "city": muni["name"], "address": norm(address)}
+        pc, tel = clean(rec.get("postalCode"), 10), clean(rec.get("tel"), 20)
+        if pc and norm(pc) in text:
+            item["postalCode"] = norm(pc)
+        if tel and re.sub(r"\D", "", tel) in re.sub(r"[-()]", "", text):
+            item["tel"] = norm(tel)
+        item.update(fee=fee, checkIn=checkin)
+        out = clean(rec.get("checkOut"), 60)
+        if out and times_ok(out, text):
+            item["checkOut"] = out
+        cap = clean(rec.get("capacity"), 60)
+        if cap and numbers_ok(cap, text, "(?:台|区画|枠|サイト)"):
+            item["capacity"] = cap
+        closed = clean(rec.get("closed"))
+        if closed and norm(closed) in text:
+            item["closed"] = closed
+        feats = [f for f in (rec.get("features") or []) if f in RV_FACILITIES and any(k in text for k in RV_FACILITIES[f])]
+        if feats:
+            item["facilities"] = feats
+        item.update(officialUrl=src, prefSlug=slug_of[pref], municipalityCode=muni["id"], confirmation={"confirmedDate": TODAY, "sources": [src]})
+        items.append(item)
+        used.add(item["id"])
+        names.add(norm(name))
+        addrs.add(norm(address))
+        changed.append(name)
+    # 新規分と、30日以上確認していない既存分について、両サイトの個別ページを探す
+    checked = state.setdefault("linkChecked", {})
+    due = [i for i in items if i.get("address") and (i["id"] in [it["id"] for it in items[len(items) - len(changed):]] or not checked.get(i["id"]) or (datetime.date.today() - datetime.date.fromisoformat(checked[i["id"]])).days >= 30)]
+    if due:
+        try:
+            directories = site_directories()
+        except Exception as e:
+            print("  施設ページの一覧を取得できない:", type(e).__name__)
+            directories = ([], [])
+        if directories[0] and directories[1]:
+            for i in due:
+                links = find_links(i, munis, directories)
+                checked[i["id"]] = TODAY
+                merged = {l["label"]: l for l in i.get("otherSites", [])}
+                merged.update({l["label"]: l for l in links})  # 既存のリンクは消さず、見つかった分だけ足す
+                if list(merged.values()) != i.get("otherSites", []):
+                    i["otherSites"] = sorted(merged.values(), key=lambda l: "くるま" in l["label"])
+                    changed.append(f"{i['name']}（リンク）")
+        else:
+            print("  片方の一覧が空のため、リンクの確認は次回に回す")
+    return data, changed
+
+
 def sh(*args):
     return subprocess.run(args, cwd=ROOT, check=True, capture_output=True, text=True).stdout
 
@@ -308,12 +490,12 @@ def sh(*args):
 def main():
     kind = sys.argv[1]
     dry = "--dry-run" in sys.argv
-    portal = {"michi": "michi-no-eki", "onsen": "onsen"}[kind]
+    portal = {"michi": "michi-no-eki", "onsen": "onsen", "shachuhaku": "shachuhaku"}[kind]
     HOME.mkdir(parents=True, exist_ok=True)
     state_file = HOME / f"state-{kind}.json"
     state = json.loads(state_file.read_text()) if state_file.exists() else {}
     print(f"=== {datetime.datetime.now():%F %T} {kind}{' (dry-run)' if dry else ''}")
-    data, added = (run_michi if kind == "michi" else run_onsen)(state)
+    data, added = {"michi": run_michi, "onsen": run_onsen, "shachuhaku": run_shachuhaku}[kind](state)
     print(f"追加 {len(added)}件:", "、".join(added))
     if added:
         save(portal, data)
@@ -321,7 +503,7 @@ def main():
         sh("node", "_portal-kit/sitemap.js")
         if not dry:
             sh("git", "add", "onsen", "michi-no-eki", "shachuhaku", "municipality", "sitemap.xml")
-            sh("git", "commit", "-m", f"data: {'道の駅' if kind == 'michi' else '日帰り温泉'}を{len(added)}件追加（原文照合済み）")
+            sh("git", "commit", "-m", f"data: {dict(michi='道の駅', onsen='日帰り温泉', shachuhaku='車中泊')[kind]}を{len(added)}件追加・更新（原文照合済み）")
             sh("git", "pull", "--rebase", "origin", "main")
             sh("git", "push", "origin", "HEAD:main")
             print("公開:", sh("git", "rev-parse", "--short", "HEAD").strip())
