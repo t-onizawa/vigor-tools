@@ -96,6 +96,26 @@ function relatedFacility(portal, it) {
   const btn = m && hasMuniPage(m.id) ? `<p><a class="button ghost" href="${muniPath(m)}" data-nearby="municipality" data-portal="${portal}" data-item="${esc(it.id)}" data-target="${m.id}">${esc(m.name)}のページを見る</a></p>` : "";
   return NEAR.nearbyHtml(portal, it.id, groups) + btn;
 }
+// 地域の地図（assets/maps.js が遅延読み込み）。ピンは緯度経度が分かっているものだけ
+const MUNI_GEO = fs.existsSync(path.join(__dirname, "muni-geo.json")) ? JSON.parse(fs.readFileSync(path.join(__dirname, "muni-geo.json"), "utf8")) : {};
+const pinsByPref = new Map();
+for (const e of entities) {
+  if (!e.exact) continue;
+  const m = muni.get(e.code);
+  if (!m) continue;
+  if (!pinsByPref.has(m.prefecture)) pinsByPref.set(m.prefecture, []);
+  pinsByPref.get(m.prefecture).push({ t: e.type, i: e.id, n: e.name, u: e.url, lat: e.pos[0], lng: e.pos[1] });
+}
+const havKm = (a, b) => { const r = Math.PI / 180, dLat = (b[0] - a[0]) * r, dLng = (b[1] - a[1]) * r; const x = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin(dLng / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
+function mapHtml(pref, portal, opt = {}) {
+  const pins = pinsByPref.get(pref) || [];
+  const slug = prefSlug.get(pref);
+  if (!pins.length || !slug) return "";
+  if (opt.center && !pins.some((p) => havKm(opt.center, [p.lat, p.lng]) <= opt.radius)) return "";
+  const c = opt.center ? ` data-center="${opt.center[0]},${opt.center[1]}" data-radius-km="${opt.radius}" data-center-label="${esc(opt.label || "")}" data-zoom="12"` : "";
+  return `<h2>地図で見る</h2><div class="geo-map" data-pins="/assets/pins/${slug}.json" data-portal="${portal}"${c}><p class="geo-map-note">地図は画面を下にスクロールすると読み込まれます。</p></div><script src="/assets/maps.js" defer></script>`;
+}
+
 // 祭り詳細ページ（静的HTML）に「近くの道の駅・温泉・車中泊」を書き込む。マーカーで囲み、何度実行しても同じ結果になる
 function injectFestivalNearby() {
   let n = 0;
@@ -270,7 +290,7 @@ function buildFacilityPortal(portal) {
     out(`${url.slice(1)}index.html`, page(portal, {
       url, title: `${pref}の${cfg.name}一覧｜VIGOR LAB`, description: `${pref}の${cfg.name}${list.length}${cfg.unit}の一覧。確認日${latest}。`,
       h1: `${pref}の${cfg.name}`, lead: `${list.length}${cfg.unit}を掲載しています。`, crumbs: [...top, [pref, url]],
-      body: `${note}<ul class="list">${list.map((i) => rowHtml(portal, i)).join("")}</ul>`, search: true, tool: searchBox(`${list.length}${cfg.unit}`)
+      body: `${note}${mapHtml(pref, portal)}<ul class="list">${list.map((i) => rowHtml(portal, i)).join("")}</ul>`, search: true, tool: searchBox(`${list.length}${cfg.unit}`)
     }));
   }
 
@@ -322,7 +342,7 @@ function buildMunicipality() {
       url, title: `${pref}の市区町村一覧と祭り・道の駅・温泉｜VIGOR LAB`, description: `${pref}の${list.length}市区町村。人口${population.toLocaleString("ja-JP")}人（${meta.populationNote}）。`,
       h1: `${pref}の市区町村`, lead: `${list.length}市区町村。人口 ${population.toLocaleString("ja-JP")}人（${meta.populationNote}）`, crumbs: [...top, [pref, url]],
       confirmation: { confirmedDate: list[0].confirmation.confirmedDate, sources: [...list[0].confirmation.sources, meta.populationSource] },
-      body: `<ul class="list">${list.map((m) => `<li class="row" data-text="${esc(m.name + " " + m.kana)}"><h3>${hasMuniPage(m.id) ? `<a href="${muniPath(m)}">${esc(m.name)}</a>` : esc(m.name)}</h3><div class="where">${esc(m.kana)}${countText(m) ? `　｜　${countText(m)}` : ""}</div></li>`).join("")}</ul>${sourcesHtml({ confirmedDate: list[0].confirmation.confirmedDate, sources: [...list[0].confirmation.sources, meta.populationSource] })}`,
+      body: `${mapHtml(pref, "municipality")}<ul class="list">${list.map((m) => `<li class="row" data-text="${esc(m.name + " " + m.kana)}"><h3>${hasMuniPage(m.id) ? `<a href="${muniPath(m)}">${esc(m.name)}</a>` : esc(m.name)}</h3><div class="where">${esc(m.kana)}${countText(m) ? `　｜　${countText(m)}` : ""}</div></li>`).join("")}</ul>${sourcesHtml({ confirmedDate: list[0].confirmation.confirmedDate, sources: [...list[0].confirmation.sources, meta.populationSource] })}`,
       search: true, tool: searchBox(`${list.length}市区町村`)
     }));
   }
@@ -333,7 +353,7 @@ function buildMunicipality() {
       h1: `${m.name}`, lead: `${m.prefecture}の${m.name}。${countText(m)}`, crumbs: [...top, [m.prefecture, `/municipality/${m.prefSlug}/`], [m.name, url]],
       entity: { "@type": "AdministrativeArea", name: m.name, identifier: m.id, containedInPlace: { "@type": "AdministrativeArea", name: m.prefecture } },
       confirmation: m.confirmation,
-      body: `${related(m.id, { portal, id: m.id })}<h2>基本情報</h2><dl class="sheet"><div><dt>団体コード</dt><dd>${m.id}</dd></div><div><dt>よみ</dt><dd>${esc(m.kana)}</dd></div></dl>${sourcesHtml(m.confirmation)}`
+      body: `${related(m.id, { portal, id: m.id })}${MUNI_GEO[m.id] ? mapHtml(m.prefecture, "municipality", { center: MUNI_GEO[m.id], radius: 30, label: m.name }) : ""}<h2>基本情報</h2><dl class="sheet"><div><dt>団体コード</dt><dd>${m.id}</dd></div><div><dt>よみ</dt><dd>${esc(m.kana)}</dd></div></dl>${sourcesHtml(m.confirmation)}`
     }));
   }
   return { items, detailed: paged };
@@ -379,6 +399,7 @@ ${Object.entries(PORTALS).filter(([k]) => k !== portal).map(([k, p]) => `- [${p.
 `);
   report.push([portal, items.length, detailed.length]);
 }
+for (const [pref, pins] of pinsByPref) out(`assets/pins/${prefSlug.get(pref)}.json`, JSON.stringify(pins));
 console.log("portal / items / detail pages");
 report.forEach((r) => console.log(r.join(" / ")));
 console.log("festivals linked to municipalities:", festivals.length, "files:", written.size);
