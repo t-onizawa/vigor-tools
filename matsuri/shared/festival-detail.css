@@ -1608,3 +1608,16 @@ h2 {
   border: 0;
   border-radius: var(--radius-lg);
 }
+
+.map-credit {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.map-credit a {
+  display: inline-flex;
+  min-height: var(--tap-min);
+  align-items: center;
+  color: var(--accent-ink);
+}

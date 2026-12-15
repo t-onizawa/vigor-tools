@@ -671,6 +671,19 @@
         iframe.title = `${festivalName}の地図`;
         iframe.loading = "lazy";
         mapFrame.append(iframe);
+        // 地図データの出典表記（ODbL）。埋め込み内の表記に加えて、ページ上にも明示する
+        if (!document.getElementById("map-osm-credit")) {
+          const credit = document.createElement("p");
+          credit.id = "map-osm-credit";
+          credit.className = "map-credit";
+          const link = document.createElement("a");
+          link.href = "https://www.openstreetmap.org/copyright";
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "© OpenStreetMap contributors";
+          credit.append("地図データ：", link);
+          mapFrame.insertAdjacentElement("afterend", credit);
+        }
       }
       setText("map-note", mapReference.note);
       const mapLink = byId("map-external-link");
