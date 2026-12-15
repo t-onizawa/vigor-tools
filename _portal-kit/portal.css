@@ -1,14 +1,14 @@
 /* VIGOR 地域ポータル共通。白地・ゴシック・余白で区切る。ポータルごとに --accent だけ変える */
-:root { --ink:#1d2733; --muted:#5a6572; --line:#e8ebee; --surface:#f5f6f7; --paper:#fff; --accent:#26415e; }
-body[data-portal="onsen"] { --accent:#0b6e6e; }
-body[data-portal="michi-no-eki"] { --accent:#1d6b3a; }
-body[data-portal="shachuhaku"] { --accent:#3d3a8c; }
-body[data-portal="municipality"] { --accent:#7a4a12; }
+:root { --ink:#1b2430; --muted:#5a6572; --line:#e8ebee; --surface:#f5f6f7; --paper:#fff; --accent:#26415e; --accent-ink:#26415e; --radius-lg:20px; --radius-pill:999px; --tap-min:44px; }
+body[data-portal="onsen"] { --accent:#0b6e6e; --accent-ink:#0b6e6e; }
+body[data-portal="michi-no-eki"] { --accent:#1d6b3a; --accent-ink:#1d6b3a; }
+body[data-portal="shachuhaku"] { --accent:#3d3a8c; --accent-ink:#3d3a8c; }
+body[data-portal="municipality"] { --accent:#7a4a12; --accent-ink:#7a4a12; }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--paper); color:var(--ink); font-size:16px; line-height:1.9; letter-spacing:.03em;
   font-family:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;
   line-break:strict; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased; }
-a { color:var(--accent); text-decoration:none; }
+a { color:var(--accent-ink); text-decoration:none; }
 a:hover { text-decoration:underline; text-underline-offset:4px; }
 a:focus-visible, input:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
 .wrap { max-width:760px; margin:0 auto; padding:0 20px; }
@@ -33,7 +33,7 @@ h2 { margin:56px 0 16px; font-size:19px; font-weight:700; line-height:1.6; }
 .finder { margin-top:28px; }
 .search { display:block; width:100%; min-height:56px; padding:0 22px; border:2px solid transparent; border-radius:999px; background:var(--surface); color:var(--ink); font:inherit; }
 .search::placeholder { color:var(--muted); }
-.search:focus { border-color:var(--accent); background:var(--paper); }
+.search:focus { border-color:var(--accent-ink); background:var(--paper); }
 .count { margin:0 0 16px; font-size:13px; color:var(--muted); }
 .finder .count { margin:12px 0 0; padding-left:4px; }
 .finder .count:empty { display:none; }
@@ -55,7 +55,7 @@ h2 { margin:56px 0 16px; font-size:19px; font-weight:700; line-height:1.6; }
 .facts dt { color:var(--muted); font-size:13px; line-height:2.15; }
 .facts dd { margin:0; font-variant-numeric:tabular-nums; }
 .nb { display:inline-block; }
-.na { color:#6d7580; font-size:13px; }
+.na { color:var(--muted); font-size:13px; }
 
 /* 詳細 */
 .sheet { margin:0 0 32px; }
@@ -66,7 +66,7 @@ h2 { margin:56px 0 16px; font-size:19px; font-weight:700; line-height:1.6; }
 .sheet dd a { display:inline-block; padding-block:6px; font-weight:700; }
 .button { display:flex; align-items:center; justify-content:center; min-height:56px; padding:8px 28px; border:2px solid var(--accent); border-radius:999px; background:var(--accent); color:#fff; font-weight:700; text-align:center; }
 .button:hover { text-decoration:none; filter:brightness(1.12); }
-.button.ghost { background:transparent; color:var(--accent); }
+.button.ghost { background:transparent; color:var(--accent-ink); }
 .tags { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 0; padding:0; list-style:none; }
 .tags li { padding:4px 14px; border-radius:999px; background:var(--paper); font-size:12px; }
 h2 + .tags { margin-top:0; }
@@ -98,7 +98,7 @@ footer .wrap { padding-block:32px 48px; }
 .ai { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 12px; padding:0; list-style:none; }
 .ai a { display:inline-flex; align-items:center; min-height:48px; padding:0 20px; border-radius:999px; background:var(--surface); color:var(--ink); font-weight:700; }
 .ai a:hover { background:color-mix(in srgb, var(--accent) 12%, var(--paper)); text-decoration:none; }
-.consult-note { margin:0 0 8px; min-height:1.9em; font-size:14px; color:var(--accent); }
+.consult-note { margin:0 0 8px; min-height:1.9em; font-size:14px; color:var(--accent-ink); }
 .prompt { margin:0 0 8px; font-size:14px; color:var(--muted); }
 .prompt summary { display:flex; align-items:center; min-height:44px; cursor:pointer; }
 .prompt p { margin:0; padding:16px 20px; border-radius:16px; background:var(--surface); user-select:all; }
@@ -106,3 +106,16 @@ footer .wrap { padding-block:32px 48px; }
 /* 近くの祭り・施設（距離つき） */
 .links.nearby a { justify-content:space-between; gap:12px; }
 .km { flex:none; color:var(--muted); font-size:14px; font-weight:400; }
+
+/* ダークモード（OSの設定に従う）。MATSURIと同じ値の名前でそろえる */
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --ink:#e8ecf0; --muted:#a8b3bf; --line:#2c3640; --surface:#1b232c; --paper:#12171d; --accent-ink:#9db7d3; }
+  body[data-portal="onsen"] { --accent-ink:#6fd0d0; }
+  body[data-portal="michi-no-eki"] { --accent-ink:#86d69e; }
+  body[data-portal="shachuhaku"] { --accent-ink:#b0adff; }
+  body[data-portal="municipality"] { --accent-ink:#e6b883; }
+  .button.ghost { border-color:var(--accent-ink); }
+  .row h3 a::after { border-color:var(--accent-ink); }
+  .tags li { background:var(--surface); }
+  h2 + .tags li { background:var(--surface); }
+}
