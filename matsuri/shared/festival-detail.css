@@ -1511,3 +1511,61 @@ h2 {
   font-size: 0.9rem;
   font-weight: 400;
 }
+
+/* デザイン案C：祭り詳細。面で区切り、日付は夜色の面で最優先に、操作はピン形に */
+.primary-info {
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--night) 0%, var(--accent-strong) 100%);
+}
+
+.info-section,
+.accordion-section {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.accordion-section > .info-section,
+.accordion-section > .info-section[open] {
+  border-radius: 0;
+  background: transparent;
+}
+
+.accordion-section > summary {
+  min-height: var(--tap-min);
+}
+
+.related-festival-link {
+  border-radius: var(--radius-md);
+}
+
+.search-link-button {
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--paper);
+}
+
+.faq-item + .faq-item {
+  border-top-color: var(--line);
+}
+
+.nearby-list a,
+.nearby-muni,
+.consult-list a {
+  background: var(--paper);
+}
+
+.map-preview,
+.media-frame {
+  border-radius: var(--radius-md);
+}
+
+.detail-breadcrumb a,
+.back-link a {
+  color: var(--muted);
+}
+
+#map-section {
+  border: 0;
+  border-radius: var(--radius-lg);
+}
