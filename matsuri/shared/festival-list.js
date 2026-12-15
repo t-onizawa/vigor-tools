@@ -818,7 +818,15 @@
     }
 
     const cta = bannerSection.querySelector(".weekend-banner-cta");
-    if (cta) cta.textContent = weekendItems.length === 0 ? "次に行ける祭りを見る →" : "今週末の祭り ↓";
+    // 今週末の件数が少ないときは、開催中・もうすぐ開催の祭りへ視線を誘導する
+    if (cta) {
+      cta.textContent =
+        weekendItems.length === 0
+          ? "次に行ける祭りを見る →"
+          : regionalWeekendItems.length <= 2
+            ? "開催中・もうすぐの祭りも見る ↓"
+            : "今週末の祭り ↓";
+    }
 
     const range = getUpcomingWeekendRange();
     const dates = document.getElementById("weekend-banner-dates");
