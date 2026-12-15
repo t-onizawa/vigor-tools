@@ -1430,3 +1430,25 @@ p {
   font-size: 0.9rem;
   user-select: all;
 }
+
+/* 階層整理：見出しを本文より明確に大きく、カード間の余白を広げる（UIレビュー案7） */
+h2 {
+  margin-bottom: 14px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.primary-info,
+.info-section {
+  margin-top: 24px;
+  padding: 20px;
+}
+
+.accordion-section {
+  margin-top: 20px;
+}
+
+.accordion-section > summary {
+  font-size: 1.0625rem;
+}
