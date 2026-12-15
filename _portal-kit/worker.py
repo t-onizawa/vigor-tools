@@ -11,7 +11,7 @@ from romaji import romaji
 HOME = pathlib.Path.home() / "Library/Application Support/vigor-portal-worker"
 UA = "VIGORLAB-portal-check/1.0"
 TODAY = datetime.date.today().isoformat()
-LIMIT = {"michi": 12, "onsen": 6, "shachuhaku": 5}
+LIMIT = {"michi": 12, "onsen": 6, "shachuhaku": 8}
 REGION_ORDER = "北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 新潟県 富山県 石川県 福井県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 山梨県 長野県".split()
 FEATURES = {"レストラン": ["レストラン", "食堂"], "軽食・喫茶": ["軽食", "喫茶", "カフェ"], "ショップ": ["ショップ", "売店", "直売"],
             "温泉施設": ["温泉"], "公園": ["公園"], "身障者用トイレ": ["身障者", "障害者", "障がい者", "多目的トイレ", "バリアフリー"],
@@ -393,49 +393,112 @@ def find_links(it, munis, directories):
     return links
 
 
+PRIORITY = "東京都 神奈川県 埼玉県 千葉県 茨城県 栃木県 群馬県 山梨県 静岡県 長野県 新潟県 福島県".split()
+SITE_HOSTS = ("kurumatabi.com", "rv-park.jp", "jrva.com")  # 事実の出典にはしない（存在確認とURL取得だけに使う）
+
+
+def clusters(directories, munis, items):
+    """両サイトの掲載施設を住所で名寄せし、未掲載の候補だけを優先順に返す。名称・住所は照合の手がかりにだけ使う"""
+    recs = []
+    for src, db in (("kt", directories[0]), ("rv", directories[1])):
+        for d in db:
+            pref = next((q for q in REGION_ORDER if norm(d["address"]).startswith(q)), None)
+            if pref:
+                city, tail, full = addr_parts(d["address"], pref, munis)
+                recs.append({"src": src, "pref": pref, "city": city, "tail": tail, "full": full, **d})
+    parent = {}
+
+    def find(x):
+        while parent.setdefault(x, x) != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+    idx = {}
+    for n, r in enumerate(recs):
+        keys = [("f", r["pref"], r["full"])]
+        if r["city"] and r["tail"] and (len(r["tail"].replace("-", "")) >= 3 or "-" in r["tail"]):
+            keys.append(("t", r["pref"], r["city"], r["tail"]))
+        for k in keys:
+            if k in idx:
+                parent[find(n)] = find(idx[k])
+            else:
+                idx[k] = n
+    groups = {}
+    for n, r in enumerate(recs):
+        groups.setdefault(find(n), []).append(r)
+    have = {u["url"] for i in items for u in i.get("otherSites", [])}
+    have_addr = {norm(i["address"]) for i in items if i.get("address")}
+    out = []
+    for g in groups.values():
+        if any(r["url"] in have for r in g) or any(norm(r["address"]) in have_addr for r in g):
+            continue
+        first = g[0]
+        out.append({"key": f"{first['pref']}|{first['tail'] or first['full']}", "pref": first["pref"], "city": first["city"], "tail": first["tail"], "full": first["full"],
+                    "names": sorted({r["name"] for r in g}), "address": first["address"], "both": len({r["src"] for r in g}) == 2,
+                    "links": [{"label": "RVパーク公式の施設ページ" if r["src"] == "rv" else "くるま旅クラブの施設ページ", "url": r["url"]} for r in sorted(g, key=lambda r: r["src"] != "rv")][:2 if len(g) > 2 else 9]})
+    rank = lambda c: (PRIORITY.index(c["pref"]) if c["pref"] in PRIORITY else 99 + REGION_ORDER.index(c["pref"]), not c["both"], c["address"])
+    return sorted(out, key=rank)
+
+
 def run_shachuhaku(state):
     data = load("shachuhaku")
     items = data["items"]
     munis = load("municipality")["items"]
-    visited = state.setdefault("shachuhakuVisited", {})
-    prefs = sorted(REGION_ORDER, key=lambda p: (visited.get(p, ""), sum(i["prefecture"] == p for i in items), p))
-    pref = prefs[0]
-    known = "、".join(i["name"] for i in items if i["prefecture"] == pref) or "なし"
-    records = ask("shachuhaku", f"{pref}にある、日本RV協会認定の「RVパーク」を{LIMIT['shachuhaku']}件、施設または運営者の公式ページで利用料金とチェックイン時間の両方が確認できるものに限って返してください。掲載済み（除く）: {known}\n返す項目: name, kana, prefecture, address, postalCode, tel, fee, checkIn, checkOut, capacity, closed, features, sourceUrl\nfeatures は次の語だけを使う: {'、'.join(RV_FACILITIES)}\n{RULES}")
-    visited[pref] = TODAY
+    directories = site_directories()
+    held = state.setdefault("shachuhaku", {})
     changed = []
+    if not (directories[0] and directories[1]):
+        print("  施設一覧を取得できないため、追加は次回に回す")
+        return data, changed
+    todo = [c for c in clusters(directories, munis, items) if c["key"] not in held][:LIMIT["shachuhaku"]]
+    print(f"未掲載の候補: 残り{len(clusters(directories, munis, items)) - len([1 for c in clusters(directories, munis, items) if c['key'] in held])}件、今回{len(todo)}件")
+    slug_of = {m["prefecture"]: m["prefSlug"] for m in munis}
     used = {i["id"] for i in items}
     names = {norm(i["name"]) for i in items}
-    addrs = {norm(i["address"]) for i in items if i.get("address")}
-    slug_of = {m["prefecture"]: m["prefSlug"] for m in munis}
-    for rec in records[:LIMIT["shachuhaku"]]:
+    if todo:
+        listing = "\n".join(f"- id={n} 名称の手がかり: {'／'.join(c['names'])}　所在地の手がかり: {c['address']}" for n, c in enumerate(todo))
+        records = ask("shachuhaku", f"次の各RVパークについて、施設または運営者の「公式ページ」（RVパークの紹介サイトや予約サイト、くるま旅クラブ、RV-Park.jp、まとめサイトは不可）を探し、その本文で確認できる値を返してください。id はそのまま返す。\n返す項目: id, name（公式ページの表記）, kana, prefecture, address（公式ページの表記）, postalCode, tel, fee（利用料金）, checkIn（受付・チェックイン時間）, checkOut, capacity, closed, features, sourceUrl（公式ページのURL）\nfeatures は次の語だけを使う: {'、'.join(RV_FACILITIES)}\n公式ページが見つからない、または料金とチェックイン時間が書かれていなければ、その id は返さない。紹介文や写真の文面は写さない。\n{RULES}\n{listing}")
+    else:
+        records = []
+    by_id = dict(enumerate(todo))
+    for rec in records:
+        c = by_id.pop(rec.get("id") if isinstance(rec.get("id"), int) else int(rec["id"]) if str(rec.get("id", "")).isdigit() else -1, None)
+        if not c:
+            continue
         name, address = clean(rec.get("name"), 60), clean(rec.get("address"))
         fee, checkin, src = clean(rec.get("fee"), 200), clean(rec.get("checkIn"), 60), rec.get("sourceUrl")
-        if address and not address.startswith(pref):
-            address = pref + re.sub(r"^〒?\d{3}-?\d{4}\s*", "", norm(address))
-        if not (name and address and fee and checkin and url_ok(src)) or norm(name) in names or norm(address) in addrs or not address.startswith(pref):
-            continue
-        text = page(src)
-        rest = norm(address)[len(pref):]
-        forms = [rest] + [rest[i + 1:] for i, c in enumerate(rest[:8]) if c == "郡"]
-        hits = [m for m in munis if m["prefecture"] == pref and any(f.startswith(m["name"]) for f in forms)]
-        muni = max(hits, key=lambda m: len(m["name"]), default=None)
         reason = None
-        if not text:
-            reason = "出典ページを取得できない"
-        elif not muni or not town(address, muni["name"]) or town(address, muni["name"]) not in text:
-            reason = "住所を原文で照合できない"
-        elif not numbers_ok(fee, text, "円"):
-            reason = "料金を原文で照合できない"
-        elif not times_ok(checkin, text):
-            reason = "チェックイン時間を原文で照合できない"
-        kana = None if reason else url_reading(rec, name)
-        if not reason and not (kana and romaji(kana)):
-            reason = "読みを確認できない"
+        if address and not address.startswith(c["pref"]):
+            address = c["pref"] + re.sub(r"^〒?\d{3}-?\d{4}\s*", "", norm(address))
+        if not (name and address and fee and checkin and url_ok(src)):
+            reason = "必要な項目がそろわない"
+        elif any(h in urllib.parse.urlparse(src).netloc for h in SITE_HOSTS):
+            reason = "公式ページではない出典"
+        elif norm(name) in names:
+            reason = "掲載済みの名称"
+        if not reason:
+            city, tail, full = addr_parts(address, c["pref"], munis)
+            if city != c["city"] or (c["tail"] and tail != c["tail"]) or (not c["tail"] and full != c["full"]):
+                reason = "一覧の所在地と一致しない"
+        text = "" if reason else page(src)
+        muni = next((m for m in munis if m["prefecture"] == c["pref"] and m["name"] == c["city"]), None)
+        if not reason:
+            if not text:
+                reason = "出典ページを取得できない"
+            elif not muni or not town(address, muni["name"]) or town(address, muni["name"]) not in text:
+                reason = "住所を原文で照合できない"
+            elif not numbers_ok(fee, text, "円"):
+                reason = "料金を原文で照合できない"
+            elif not times_ok(checkin, text):
+                reason = "チェックイン時間を原文で照合できない"
         if reason:
-            print("保留:", name, reason)
+            print("保留:", name or c["names"][0], reason)
+            held[c["key"]] = f"{TODAY} {reason}"
             continue
-        item = {"id": unique("rvpark-" + romaji(kana), used), "name": name, "prefecture": pref, "city": muni["name"], "address": norm(address)}
+        kana = url_reading(rec, name)
+        slug = romaji(kana) if kana and romaji(kana) else None
+        ident = unique("rvpark-" + slug, used) if slug else unique(f"rvpark-{slug_of[c['pref']]}-" + re.search(r"(\d+)\.html$|detail/(\d+)$", c["links"][-1]["url"]).group(1).strip(), used)
+        item = {"id": ident, "name": name, "prefecture": c["pref"], "city": muni["name"], "address": norm(address)}
         pc, tel = clean(rec.get("postalCode"), 10), clean(rec.get("tel"), 20)
         if pc and norm(pc) in text:
             item["postalCode"] = norm(pc)
@@ -454,32 +517,25 @@ def run_shachuhaku(state):
         feats = [f for f in (rec.get("features") or []) if f in RV_FACILITIES and any(k in text for k in RV_FACILITIES[f])]
         if feats:
             item["facilities"] = feats
-        item.update(officialUrl=src, prefSlug=slug_of[pref], municipalityCode=muni["id"], confirmation={"confirmedDate": TODAY, "sources": [src]})
+        item.update(officialUrl=src, prefSlug=slug_of[c["pref"]], municipalityCode=muni["id"], confirmation={"confirmedDate": TODAY, "sources": [src]}, otherSites=c["links"])
         items.append(item)
-        used.add(item["id"])
+        used.add(ident)
         names.add(norm(name))
-        addrs.add(norm(address))
         changed.append(name)
-    # 新規分と、30日以上確認していない既存分について、両サイトの個別ページを探す
+    for c in by_id.values():
+        held[c["key"]] = f"{TODAY} 公式ページで確認できず"
+        print("保留:", c["names"][0], "公式ページで確認できず")
+    # 既存の施設は30日ごとに、両サイトの個別ページが増えていないか確認する（リンクは足すだけで消さない）
     checked = state.setdefault("linkChecked", {})
-    due = [i for i in items if i.get("address") and (i["id"] in [it["id"] for it in items[len(items) - len(changed):]] or not checked.get(i["id"]) or (datetime.date.today() - datetime.date.fromisoformat(checked[i["id"]])).days >= 30)]
-    if due:
-        try:
-            directories = site_directories()
-        except Exception as e:
-            print("  施設ページの一覧を取得できない:", type(e).__name__)
-            directories = ([], [])
-        if directories[0] and directories[1]:
-            for i in due:
-                links = find_links(i, munis, directories)
-                checked[i["id"]] = TODAY
-                merged = {l["label"]: l for l in i.get("otherSites", [])}
-                merged.update({l["label"]: l for l in links})  # 既存のリンクは消さず、見つかった分だけ足す
-                if list(merged.values()) != i.get("otherSites", []):
-                    i["otherSites"] = sorted(merged.values(), key=lambda l: "くるま" in l["label"])
-                    changed.append(f"{i['name']}（リンク）")
-        else:
-            print("  片方の一覧が空のため、リンクの確認は次回に回す")
+    for i in items:
+        if not i.get("address") or i.get("otherSites") and len(i["otherSites"]) >= 2 or (datetime.date.today() - datetime.date.fromisoformat(checked.get(i["id"], "2000-01-01"))).days < 30:
+            continue
+        checked[i["id"]] = TODAY
+        merged = {l["label"]: l for l in i.get("otherSites", [])}
+        merged.update({l["label"]: l for l in find_links(i, munis, directories)})
+        if list(merged.values()) != i.get("otherSites", []):
+            i["otherSites"] = sorted(merged.values(), key=lambda l: "くるま" in l["label"])
+            changed.append(f"{i['name']}（リンク）")
     return data, changed
 
 
