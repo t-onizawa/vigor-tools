@@ -637,3 +637,10 @@
   min-height: 44px;
   align-items: center;
 }
+
+/* デスクトップ：ナビの文字を読みやすい大きさに（UIレビュー案8） */
+@media (min-width: 960px) {
+  .site-nav-item {
+    font-size: 0.9375rem;
+  }
+}
