@@ -22,6 +22,8 @@ const FESTIVAL = {
       "label": "飯田八幡神社",
       "pointType": "venue",
       "query": "飯田八幡神社 埼玉県秩父郡小鹿野町飯田2756",
+      "lat": 36.030399,
+      "lng": 138.965027,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E9%A3%AF%E7%94%B0%E5%85%AB%E5%B9%A1%E7%A5%9E%E7%A4%BE%20%E5%9F%BC%E7%8E%89%E7%9C%8C%E7%A7%A9%E7%88%B6%E9%83%A1%E5%B0%8F%E9%B9%BF%E9%87%8E%E7%94%BA%E9%A3%AF%E7%94%B02756",
       "note": "会場は飯田八幡神社（埼玉県秩父郡小鹿野町飯田2756）。"
     },

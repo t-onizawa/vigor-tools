@@ -160,6 +160,35 @@ function areas(portal, counts, hrefOf) {
   }).join("");
 }
 
+// 場所の地図・Googleマップ・AI相談。質問文はこのページに載っている確認済みの事実だけで作る
+const AI_SERVICES = [["chatgpt", "ChatGPTに相談", (q) => `https://chatgpt.com/?q=${encodeURIComponent(q)}`], ["claude", "Claudeに相談", (q) => `https://claude.ai/new?q=${encodeURIComponent(q)}`], ["gemini", "Geminiに相談", () => "https://gemini.google.com/app"]];
+function consultPrompt(portal, it) {
+  const where = it.address || `${it.prefecture}${it.city || ""}`;
+  const facts = [it.hours && `営業時間は${it.hours}`, it.fee && `料金は${it.fee}`, it.checkIn && `受付は${it.checkIn}`, it.closed && `定休日・休業は${it.closed}`, it.parking && `駐車場は${it.parking}`].filter(Boolean);
+  const known = facts.length ? `掲載されている情報（${it.confirmation.confirmedDate}確認）：${facts.join("、")}。` : "";
+  const name = portal === "michi-no-eki" && !it.name.startsWith("道の駅") ? `道の駅${it.name}` : it.name;
+  const ask = {
+    "onsen": "この温泉の日帰り入浴に行く予定です。近くで一緒に立ち寄れる道の駅・車中泊スポット・お祭りを、移動の目安とあわせて教えてください。",
+    "michi-no-eki": "この道の駅に立ち寄る予定です。近くの温泉・車中泊スポット・お祭りと、見どころを教えてください。",
+    "shachuhaku": "ここでの車中泊を考えています。近くの温泉・買い出し先・翌日に寄れる観光やお祭りを教えてください。"
+  }[portal];
+  return `「${name}」（${where}）について。${known}${ask}最新の情報は公式サイトで確認したいので、根拠にした情報源も示してください。`;
+}
+function mapUrl(it) {
+  if (typeof it.lat === "number" && typeof it.lng === "number") return `https://www.google.com/maps/search/?api=1&query=${it.lat},${it.lng}`;
+  if (it.address) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(it.address)}`;
+  return null;
+}
+function placeHtml(portal, it) {
+  const hasXY = typeof it.lat === "number" && typeof it.lng === "number";
+  const g = mapUrl(it);
+  const prompt = consultPrompt(portal, it);
+  const d = 0.006;
+  const embed = hasXY ? `<iframe class="map-frame" title="${esc(it.name)}の地図" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=${(it.lng - d).toFixed(5)}%2C${(it.lat - d).toFixed(5)}%2C${(it.lng + d).toFixed(5)}%2C${(it.lat + d).toFixed(5)}&amp;layer=mapnik&amp;marker=${it.lat}%2C${it.lng}"></iframe><p class="map-credit">地図：<a href="https://www.openstreetmap.org/?mlat=${it.lat}&amp;mlon=${it.lng}#map=17/${it.lat}/${it.lng}" rel="noopener">© OpenStreetMap contributors</a>。ピンの位置は住所から<a href="https://msearch.gsi.go.jp/address-search/AddressSearch" rel="noopener">国土地理院の住所検索</a>で求めた概略です。</p>` : "";
+  const attrs = (k) => `data-consult="${k}" data-portal="${portal}" data-item="${esc(it.id)}"`;
+  return `<h2>場所を調べる・AIに相談する</h2><div class="place" data-consult-scope>${embed}${g ? `<p><a class="button ghost" href="${esc(g)}" target="_blank" rel="noopener" ${attrs("gmaps")}>Googleマップで開く</a></p>` : ""}<ul class="ai">${AI_SERVICES.map(([k, label, url]) => `<li><a href="${esc(url(prompt))}" target="_blank" rel="noopener" ${attrs(k)} data-prompt="${esc(prompt)}">${label}</a></li>`).join("")}</ul><p class="consult-note" role="status" aria-live="polite" data-consult-note></p><details class="prompt"><summary>送る質問文を見る</summary><p>${esc(prompt)}</p></details><script src="/assets/consult.js" defer></script></div>`;
+}
+
 function sourcesHtml(confirmation) {
   return `<h2>出典と確認日</h2><p class="sources">確認日：${confirmation.confirmedDate}</p><ul class="sources">${confirmation.sources.map((s) => `<li><a href="${esc(s)}" rel="noopener">${esc(host(s))} の掲載ページ</a></li>`).join("")}</ul>`;
 }
@@ -225,7 +254,7 @@ function buildFacilityPortal(portal) {
       description: `${it.prefecture}の${it.name}。${summaryText}。確認日${it.confirmation.confirmedDate}。`.slice(0, 200),
       h1: it.name, lead: `${it.prefecture}${it.city || ""}の${cfg.name}`, crumbs: [...top, [it.prefecture, `/${portal}/prefectures/${it.prefSlug}/`], [it.name, url]],
       entity, confirmation: it.confirmation,
-      body: `<dl class="sheet">${rows.map(([k, l]) => `<div><dt>${l}</dt><dd>${k === "tel" && it.tel ? `<a href="tel:${esc(it.tel.replace(/[^0-9+]/g, ""))}">${esc(it.tel)}</a>` : lines(it[k])}</dd></div>`).join("")}</dl>${it.officialUrl ? `<p><a class="button" href="${esc(it.officialUrl)}" rel="noopener">公式ページを開く</a></p>` : ""}${it.otherSites && it.otherSites.length ? `<h2>ほかのサイトの施設ページ</h2><ul class="links">${it.otherSites.map((o) => `<li><a href="${esc(o.url)}" rel="noopener">${esc(o.label)}</a></li>`).join("")}</ul>` : ""}${it.feeNote ? `<p class="note">${esc(it.feeNote)}</p>` : ""}${it.features && it.features.length ? `<h2>設備</h2><ul class="tags">${it.features.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${sourcesHtml(it.confirmation)}${related(it.municipalityCode, { portal, id: it.id })}`
+      body: `<dl class="sheet">${rows.map(([k, l]) => `<div><dt>${l}</dt><dd>${k === "tel" && it.tel ? `<a href="tel:${esc(it.tel.replace(/[^0-9+]/g, ""))}">${esc(it.tel)}</a>` : lines(it[k])}</dd></div>`).join("")}</dl>${it.officialUrl ? `<p><a class="button" href="${esc(it.officialUrl)}" rel="noopener">公式ページを開く</a></p>` : ""}${it.otherSites && it.otherSites.length ? `<h2>ほかのサイトの施設ページ</h2><ul class="links">${it.otherSites.map((o) => `<li><a href="${esc(o.url)}" rel="noopener">${esc(o.label)}</a></li>`).join("")}</ul>` : ""}${placeHtml(portal, it)}${it.feeNote ? `<p class="note">${esc(it.feeNote)}</p>` : ""}${it.features && it.features.length ? `<h2>設備</h2><ul class="tags">${it.features.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}${sourcesHtml(it.confirmation)}${related(it.municipalityCode, { portal, id: it.id })}`
     }));
   }
   return { items, detailed };

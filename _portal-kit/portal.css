@@ -89,3 +89,16 @@ footer { margin-top:96px; border-top:1px solid var(--line); color:var(--muted); 
 footer .wrap { padding-block:32px 48px; }
 @media (max-width:600px) { .row { padding:22px 20px; } .row h3 a::after { right:20px; top:33px; } .nav { padding:0 10px; font-size:13px; } .bar nav { margin-left:-10px; gap:2px; } }
 @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+
+/* 場所・AI相談 */
+.place { margin:0 0 32px; }
+.map-frame { display:block; width:100%; aspect-ratio:4/3; max-height:420px; border:0; border-radius:20px; background:var(--surface); }
+.map-credit { margin:10px 0 20px; font-size:13px; color:var(--muted); }
+.map-credit a { display:inline-block; padding-block:6px; }
+.ai { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 12px; padding:0; list-style:none; }
+.ai a { display:inline-flex; align-items:center; min-height:48px; padding:0 20px; border-radius:999px; background:var(--surface); color:var(--ink); font-weight:700; }
+.ai a:hover { background:color-mix(in srgb, var(--accent) 12%, var(--paper)); text-decoration:none; }
+.consult-note { margin:0 0 8px; min-height:1.9em; font-size:14px; color:var(--accent); }
+.prompt { margin:0 0 8px; font-size:14px; color:var(--muted); }
+.prompt summary { display:flex; align-items:center; min-height:44px; cursor:pointer; }
+.prompt p { margin:0; padding:16px 20px; border-radius:16px; background:var(--surface); user-select:all; }
