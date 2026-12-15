@@ -39,7 +39,7 @@ body {
 
 .brand-label {
   display: block;
-  font-size: 0.7rem;
+  font-size: 0.835rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--text-muted);
@@ -56,7 +56,7 @@ body {
 }
 
 .hero-desc {
-  font-size: 0.9rem;
+  font-size: 0.945rem;
   color: var(--text-muted);
   line-height: 1.8;
 }
@@ -83,7 +83,7 @@ body {
 }
 
 .section-heading {
-  font-size: 0.68rem;
+  font-size: 0.824rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -115,7 +115,7 @@ body {
   border: 1px solid var(--border);
   border-radius: 20px;
   background: transparent;
-  font-size: 0.78rem;
+  font-size: 0.879rem;
   cursor: pointer;
   color: var(--text-muted);
   transition: all 0.15s;
@@ -177,7 +177,7 @@ body {
 
 .badge {
   display: inline-block;
-  font-size: 0.68rem;
+  font-size: 0.824rem;
   letter-spacing: 0.04em;
   color: var(--text-muted);
   background: var(--surface);
@@ -186,14 +186,14 @@ body {
 }
 
 .card-title {
-  font-size: 0.95rem;
+  font-size: 0.972rem;
   font-weight: 700;
   line-height: 1.4;
   margin-bottom: 0.45rem;
 }
 
 .card-desc {
-  font-size: 0.8rem;
+  font-size: 0.89rem;
   color: var(--text-muted);
   line-height: 1.55;
   flex: 1;
@@ -201,7 +201,7 @@ body {
 
 .card-meta {
   margin-top: 0.85rem;
-  font-size: 0.72rem;
+  font-size: 0.846rem;
   color: var(--text-light);
 }
 .card-status-badge {
@@ -209,7 +209,7 @@ body {
   vertical-align: middle;
   margin-left: 0.5em;
   padding: 0.2rem 0.55rem;
-  font-size: 0.68rem;
+  font-size: 0.824rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   border-radius: 999px;
@@ -228,7 +228,7 @@ body {
 
 .card-arrow {
   margin-top: 1rem;
-  font-size: 0.85rem;
+  font-size: 0.917rem;
   color: var(--text-light);
   transition: color 0.15s;
 }
@@ -252,13 +252,13 @@ body {
 }
 
 .cat-name {
-  font-size: 0.82rem;
+  font-size: 0.901rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
 }
 
 .cat-desc {
-  font-size: 0.8rem;
+  font-size: 0.89rem;
   color: var(--text-muted);
   line-height: 1.65;
 }
@@ -283,12 +283,12 @@ body {
 }
 
 .upcoming-name {
-  font-size: 0.85rem;
+  font-size: 0.917rem;
   color: var(--text-muted);
 }
 
 .upcoming-badge {
-  font-size: 0.68rem;
+  font-size: 0.824rem;
   letter-spacing: 0.04em;
   color: var(--text-light);
   background: #ebebeb;
@@ -303,7 +303,7 @@ footer {
   margin-top: 3.5rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--border);
-  font-size: 0.75rem;
+  font-size: 0.863rem;
   color: var(--text-muted);
   text-align: center;
 }
@@ -347,7 +347,7 @@ footer {
    Section subtext
    ======================== */
 .section-subtext {
-  font-size: 0.8rem;
+  font-size: 0.89rem;
   color: var(--text-muted);
   line-height: 1.6;
   margin-top: -0.75rem;
@@ -387,14 +387,14 @@ footer {
 }
 
 .worry-q {
-  font-size: 0.88rem;
+  font-size: 0.934rem;
   font-weight: 700;
   line-height: 1.45;
   margin-bottom: 0.35rem;
 }
 
 .worry-copy {
-  font-size: 0.78rem;
+  font-size: 0.879rem;
   color: var(--text-muted);
   line-height: 1.55;
   margin-bottom: 0.85rem;
@@ -408,7 +408,7 @@ footer {
 }
 
 .worry-link {
-  font-size: 0.78rem;
+  font-size: 0.879rem;
   color: var(--text-muted);
   text-decoration: none;
   display: flex;
@@ -458,7 +458,7 @@ footer {
 }
 
 .cat-nav-desc {
-  font-size: 0.75rem;
+  font-size: 0.863rem;
   color: var(--text-muted);
   line-height: 1.4;
   flex: 1;
@@ -466,6 +466,6 @@ footer {
 
 .cat-nav-count {
   margin-top: 0.75rem;
-  font-size: 0.7rem;
+  font-size: 0.835rem;
   color: var(--text-light);
 }

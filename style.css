@@ -37,7 +37,7 @@ body {
   display: block;
   margin: 0 0 1rem;
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.846rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -60,7 +60,7 @@ h1 {
   max-width: 660px;
   margin-top: 1.25rem;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.972rem;
 }
 
 .product-grid {
@@ -95,13 +95,13 @@ h1 {
 
 .product-card p {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.945rem;
 }
 
 .lab-mission {
   margin-top: 1.5rem;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.901rem;
 }
 
 .privacy-content {
@@ -109,14 +109,14 @@ h1 {
   gap: 1rem;
   padding-top: 2rem;
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.972rem;
 }
 
 .site-footer {
   width: min(100%, 880px);
   margin: -2rem auto 0;
   padding: 0 1.25rem 3rem;
-  font-size: 0.78rem;
+  font-size: 0.879rem;
 }
 
 .site-footer a {

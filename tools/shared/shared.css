@@ -38,7 +38,7 @@ body {
   align-items: center;
   gap: 0.4rem;
   flex-wrap: wrap;
-  font-size: 0.75rem;
+  font-size: 0.863rem;
   color: var(--text-muted);
   margin-bottom: 1.75rem;
 }
@@ -62,13 +62,13 @@ body {
   line-height: 1.4;
 }
 .page-header p {
-  font-size: 0.85rem;
+  font-size: 0.917rem;
   color: var(--text-muted);
 }
 
 /* Progress bar */
 .progress-bar { margin-bottom: 2rem; }
-.progress-text { font-size: 0.8rem; color: #555; margin-bottom: 6px; }
+.progress-text { font-size: 0.89rem; color: #555; margin-bottom: 6px; }
 .bar-bg {
   background: var(--border);
   border-radius: 4px;
@@ -86,7 +86,7 @@ body {
 /* Section */
 .section { margin-bottom: 2rem; }
 .section-title {
-  font-size: 0.88rem;
+  font-size: 0.934rem;
   font-weight: 700;
   border-left: 3px solid var(--text);
   padding-left: 0.6rem;
@@ -101,7 +101,7 @@ body {
   align-items: flex-start;
   gap: 10px;
   cursor: pointer;
-  font-size: 0.88rem;
+  font-size: 0.934rem;
   line-height: 1.5;
 }
 .checklist input[type="checkbox"] {
@@ -124,7 +124,7 @@ body {
   padding: 1.1rem 1.25rem;
   border-radius: var(--radius);
   text-align: center;
-  font-size: 0.9rem;
+  font-size: 0.945rem;
   font-weight: 600;
 }
 .result.complete { background: var(--text); color: #fff; }
@@ -133,7 +133,7 @@ body {
 
 .result-note {
   margin: -0.25rem 0 1.5rem;
-  font-size: 0.82rem;
+  font-size: 0.901rem;
   line-height: 1.7;
   color: var(--text-muted);
 }
@@ -145,7 +145,7 @@ body {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg);
-  font-size: 0.8rem;
+  font-size: 0.89rem;
   color: var(--text-muted);
 }
 
@@ -170,7 +170,7 @@ body {
   background: transparent;
   border: 1px solid var(--border);
   border-radius: 6px;
-  font-size: 0.8rem;
+  font-size: 0.89rem;
   cursor: pointer;
   color: var(--text-muted);
   font-family: inherit;
@@ -181,7 +181,7 @@ body {
 /* Badge */
 .badge {
   display: inline-block;
-  font-size: 0.68rem;
+  font-size: 0.824rem;
   letter-spacing: 0.04em;
   color: var(--text-muted);
   background: var(--surface);
@@ -217,20 +217,20 @@ body {
 }
 .card-top { margin-bottom: 0.65rem; }
 .card-title {
-  font-size: 0.95rem;
+  font-size: 0.972rem;
   font-weight: 700;
   line-height: 1.4;
   margin-bottom: 0.45rem;
 }
 .card-desc {
-  font-size: 0.8rem;
+  font-size: 0.89rem;
   color: var(--text-muted);
   line-height: 1.55;
   flex: 1;
 }
 .card-meta {
   margin-top: 0.85rem;
-  font-size: 0.72rem;
+  font-size: 0.846rem;
   color: var(--text-light);
 }
 .card-status-badge {
@@ -238,7 +238,7 @@ body {
   vertical-align: middle;
   margin-left: 0.5em;
   padding: 0.2rem 0.55rem;
-  font-size: 0.68rem;
+  font-size: 0.824rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   border-radius: 999px;
@@ -268,7 +268,7 @@ body {
 }
 
 .related-heading {
-  font-size: 0.68rem;
+  font-size: 0.824rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -277,7 +277,7 @@ body {
 }
 
 .related-sub {
-  font-size: 0.78rem;
+  font-size: 0.879rem;
   color: var(--text-muted);
   line-height: 1.55;
   margin-bottom: 1rem;
@@ -312,7 +312,7 @@ a.related-item:hover {
 }
 
 .related-badge {
-  font-size: 0.68rem;
+  font-size: 0.824rem;
   color: var(--text-muted);
   background: var(--surface);
   padding: 0.15rem 0.45rem;
@@ -321,13 +321,13 @@ a.related-item:hover {
 }
 
 .related-name {
-  font-size: 0.85rem;
+  font-size: 0.917rem;
   font-weight: 600;
   flex: 1;
 }
 
 .related-status {
-  font-size: 0.7rem;
+  font-size: 0.835rem;
   color: var(--text-light);
   flex-shrink: 0;
 }
@@ -336,7 +336,11 @@ a.related-item:hover {
 .bookmark-tip {
   margin-top: 1.75rem;
   text-align: center;
-  font-size: 0.78rem;
+  font-size: 0.879rem;
   color: var(--text-light);
   line-height: 1.6;
 }
+
+/* タップ領域：入力欄とパンくずは高さ44px以上（UI改善F） */
+input, select, textarea { min-height: 44px; }
+.breadcrumb a { display: inline-flex; min-height: 44px; align-items: center; }
