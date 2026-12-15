@@ -2,26 +2,26 @@
    完全に同一の内容を維持すること。どちらか一方だけを変更しない。 */
 :root {
   color-scheme: light;
-  --bg: #f7f7f7;
-  --surface: #ffffff;
-  --text: #111111;
-  --muted: #5f6368;
-  --subtle: #6b7076;
-  --line: #d9d9d9;
-  --soft-line: #ececec;
-  --badge: #f1f1f1;
+  --bg: #ffffff;
+  --surface: #f5f6f7;
+  --text: #1b2430;
+  --muted: #5a6572;
+  --subtle: #66707b;
+  --line: #e3e6ea;
+  --soft-line: #eceff2;
+  --badge: #e9edf1;
   --ok-bg: #f4f7f4;
   --ok-border: #2f5d3a;
   --ok-text: #17351f;
   --none-bg: #f2f2f2;
-  --none-text: #5f6368;
+  --none-text: #5a6572;
   --unknown-bg: #ffffff;
   --unknown-text: #4d5358;
   --accent: #26415e;
   --accent-strong: #1a2e42;
   --accent-muted: #b7c2cc;
   --indigo-tint: #eef1f4;
-  --brand-red: #a12c36;
+  --brand-red: #b3261e;
   --gold: #c9a85c;
   --gold-tint: #f2d58e;
 

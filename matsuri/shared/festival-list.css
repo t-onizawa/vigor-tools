@@ -1,25 +1,25 @@
 :root {
   color-scheme: light;
-  --bg: #f7f7f7;
-  --surface: #ffffff;
-  --text: #111111;
-  --muted: #5f6368;
-  --subtle: #6b7076;
-  --line: #d9d9d9;
-  --soft-line: #ececec;
-  --badge: #f1f1f1;
+  --bg: #ffffff;
+  --surface: #f5f6f7;
+  --text: #1b2430;
+  --muted: #5a6572;
+  --subtle: #66707b;
+  --line: #e3e6ea;
+  --soft-line: #eceff2;
+  --badge: #e9edf1;
   --ok-bg: #f4f7f4;
   --ok-border: #2f5d3a;
   --ok-text: #17351f;
   --none-bg: #f2f2f2;
-  --none-text: #5f6368;
+  --none-text: #5a6572;
   --unknown-bg: #ffffff;
   --unknown-text: #4d5358;
   --accent: #26415e;
   --accent-strong: #1a2e42;
   --accent-muted: #b7c2cc;
   --indigo-tint: #eef1f4;
-  --brand-red: #a12c36;
+  --brand-red: #b3261e;
   --gold: #c9a85c;
   --gold-tint: #f2d58e;
 
@@ -1606,4 +1606,124 @@ h1 {
 
 .area-entry-button:disabled {
   opacity: 0.85;
+}
+
+/* デザイン案B：トップ・一覧。白地、面（--surface）で区切り、リンクはピル形にする */
+.list-header {
+  border-bottom: 0;
+  padding-bottom: var(--space-2);
+}
+
+.breadcrumb a {
+  color: var(--muted);
+}
+
+.header-description {
+  max-width: 40rem;
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.back-to-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.back-to-list br {
+  display: none;
+}
+
+.back-to-list a,
+.hub-link-list a,
+.weekend-hub-link a,
+.feature-hub-link a,
+.prefecture-hub-link a,
+.weekend-picks-more a {
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  padding: 0 var(--space-4);
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back-to-list a:hover,
+.hub-link-list a:hover,
+.weekend-hub-link a:hover,
+.feature-hub-link a:hover,
+.prefecture-hub-link a:hover,
+.weekend-picks-more a:hover {
+  background: var(--indigo-tint);
+}
+
+.filter-section {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.festival-list {
+  gap: var(--space-3);
+}
+
+.festival-item,
+.festival-item--text {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+}
+
+.festival-item:hover,
+.festival-item:focus-visible {
+  background: var(--indigo-tint);
+}
+
+.pick-card,
+.area-entry-button,
+.region-links-single,
+.region-expand,
+.feature-grid-item {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+
+.month-grid-item {
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+}
+
+.month-grid-item.is-current {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.region-modal,
+.region-modal-close,
+.region-modal-national-option {
+  background: var(--paper);
+}
+
+/* 一覧カード：画像は面いっぱい、本文は内側に余白 */
+.festival-item,
+.festival-item--text {
+  padding: 0;
+  overflow: hidden;
+}
+
+.festival-item .item-media {
+  width: 100%;
+  margin: 0;
+}
+
+.festival-item .item-body {
+  width: 100%;
+  margin: 0;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  background: transparent;
 }

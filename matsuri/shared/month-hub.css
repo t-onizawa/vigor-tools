@@ -134,3 +134,17 @@
 .list-header .back-to-list {
   margin-top: 16px;
 }
+
+/* デザイン案B：ハブページのリンクもピル形に（festival-list.css の定義を、読み込み順が後のこのファイルでそろえる） */
+.back-to-list a {
+  text-decoration: none;
+}
+
+.back-to-list a:hover {
+  text-decoration: none;
+}
+
+.breadcrumb a {
+  color: var(--muted);
+  text-decoration: none;
+}
