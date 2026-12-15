@@ -17,6 +17,8 @@
   --unknown-text: #4d5358;
   --accent: #26415e;
   --accent-strong: #1a2e42;
+  --accent-ink: #26415e;
+  --ink-strong: #1a2e42;
   --accent-muted: #b7c2cc;
   --indigo-tint: #eef1f4;
   --brand-red: #b3261e;
@@ -43,6 +45,43 @@
   --space-7: 48px;
   --space-8: 64px;
   --tap-min: 44px;
+}
+
+/* デザイン案D：ダークモード（OSの設定に従う）。色はすべてトークンで切り替える */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #12171d;
+    --surface: #1b232c;
+    --paper: #1a222b;
+    --panel: #1b232c;
+    --text: #e8ecf0;
+    --muted: #a8b3bf;
+    --subtle: #9aa5b0;
+    --line: #2c3640;
+    --soft-line: #252e37;
+    --badge: #27313b;
+    --ok-bg: #16241b;
+    --ok-border: #4d8a5e;
+    --ok-text: #bfe3c9;
+    --none-bg: #222a32;
+    --none-text: #a8b3bf;
+    --unknown-bg: #1b232c;
+    --unknown-text: #b4bec8;
+    --accent: #3d618a;
+    --accent-ink: #9db7d3;
+    --ink-strong: #dce7f2;
+    --accent-strong: #0f1a27;
+    --accent-muted: #3a4958;
+    --indigo-tint: #202b37;
+    --brand-red: #e0645c;
+    --vermilion: #e0645c;
+    --gold-ink: #e0b84e;
+  }
+
+  .site-nav-logo-wordmark {
+    filter: invert(1) hue-rotate(180deg);
+  }
 }
 
 * {
@@ -84,7 +123,7 @@ a {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .brand-row a:hover,
@@ -194,12 +233,12 @@ h1 {
   width: 16px;
   height: 16px;
   margin: 0;
-  accent-color: var(--accent);
+  accent-color: var(--accent-ink);
   flex: 0 0 auto;
 }
 
 .filter-toggle:has(input:checked) {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -246,7 +285,7 @@ h1 {
 }
 
 .area-filter.is-filtering {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .area-filter:focus-visible {
@@ -590,7 +629,7 @@ h1 {
 }
 
 .meta-item--highlight-time {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
   background: var(--accent);
   color: #ffffff;
 }
@@ -947,13 +986,13 @@ h1 {
 
 .region-modal-option:has(input:checked),
 .region-modal-national-option:has(input:checked) {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
   background: var(--indigo-tint);
 }
 
 .region-modal-option input,
 .region-modal-national-option input {
-  accent-color: var(--accent);
+  accent-color: var(--accent-ink);
 }
 
 .region-modal-national-option {
@@ -1030,7 +1069,7 @@ h1 {
 .month-grid-item:focus-visible,
 .area-entry-button:hover,
 .area-entry-button:focus-visible {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
 }
 
 .feature-grid-icon {
@@ -1093,9 +1132,9 @@ h1 {
 }
 
 .month-grid-item.is-current {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
   background: var(--indigo-tint);
-  color: var(--accent-strong);
+  color: var(--ink-strong);
 }
 
 .area-entry-buttons {
@@ -1123,7 +1162,7 @@ h1 {
   flex-shrink: 0;
   border-radius: 50%;
   background: var(--indigo-tint);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .area-entry-icon::before {
@@ -1187,8 +1226,8 @@ h1 {
 
 .region-links-single:hover,
 .region-links-single:focus-visible {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
 }
 
 .region-expand {
@@ -1232,7 +1271,7 @@ h1 {
 
 .region-expand:hover > summary,
 .region-expand > summary:focus-visible {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .region-expand-body {
@@ -1254,13 +1293,13 @@ h1 {
 
 .region-expand-body a:hover,
 .region-expand-body a:focus-visible {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
 }
 
 .region-expand-all {
   border-color: var(--accent) !important;
-  color: var(--accent) !important;
+  color: var(--accent-ink) !important;
 }
 
 .weekend-picks-list,
@@ -1292,7 +1331,7 @@ h1 {
 
 .pick-card:hover,
 .pick-card:focus-visible {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
   outline: 0;
 }
 
@@ -1644,7 +1683,7 @@ h1 {
   border-radius: var(--radius-pill);
   background: var(--surface);
   padding: 0 var(--space-4);
-  color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 700;
   text-decoration: none;
 }

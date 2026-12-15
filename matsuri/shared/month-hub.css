@@ -6,7 +6,7 @@
 
 .breadcrumb a,
 .back-to-list a {
-  color: var(--accent);
+  color: var(--accent-ink);
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
@@ -34,9 +34,9 @@
 }
 
 .month-switch strong {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
   background: var(--accent);
-  color: var(--surface);
+  color: #ffffff;
 }
 
 .back-to-list {
@@ -102,7 +102,7 @@
 }
 
 .hub-explainer-body a {
-  color: var(--accent);
+  color: var(--accent-ink);
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }

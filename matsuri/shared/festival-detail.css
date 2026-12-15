@@ -19,6 +19,8 @@
   --unknown-text: #4d5358;
   --accent: #26415e;
   --accent-strong: #1a2e42;
+  --accent-ink: #26415e;
+  --ink-strong: #1a2e42;
   --accent-muted: #b7c2cc;
   --indigo-tint: #eef1f4;
   --brand-red: #b3261e;
@@ -45,6 +47,43 @@
   --space-7: 48px;
   --space-8: 64px;
   --tap-min: 44px;
+}
+
+/* デザイン案D：ダークモード（OSの設定に従う）。色はすべてトークンで切り替える */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #12171d;
+    --surface: #1b232c;
+    --paper: #1a222b;
+    --panel: #1b232c;
+    --text: #e8ecf0;
+    --muted: #a8b3bf;
+    --subtle: #9aa5b0;
+    --line: #2c3640;
+    --soft-line: #252e37;
+    --badge: #27313b;
+    --ok-bg: #16241b;
+    --ok-border: #4d8a5e;
+    --ok-text: #bfe3c9;
+    --none-bg: #222a32;
+    --none-text: #a8b3bf;
+    --unknown-bg: #1b232c;
+    --unknown-text: #b4bec8;
+    --accent: #3d618a;
+    --accent-ink: #9db7d3;
+    --ink-strong: #dce7f2;
+    --accent-strong: #0f1a27;
+    --accent-muted: #3a4958;
+    --indigo-tint: #202b37;
+    --brand-red: #e0645c;
+    --vermilion: #e0645c;
+    --gold-ink: #e0b84e;
+  }
+
+  .site-nav-logo-wordmark {
+    filter: invert(1) hue-rotate(180deg);
+  }
 }
 
 * {
@@ -87,7 +126,7 @@ a {
   border-bottom: none;
   border-radius: 0;
   padding: 32px max(12px, calc((100vw - 880px) / 2 + 12px)) 176px;
-  background-color: var(--accent-strong);
+  background-color: var(--ink-strong);
   color: #ffffff;
 }
 
@@ -212,7 +251,7 @@ a {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .brand-mark a:hover,
@@ -317,7 +356,7 @@ h2 {
 }
 
 .related-festivals-see-all {
-  color: var(--accent);
+  color: var(--accent-ink);
   font-size: 0.879rem;
   font-weight: 700;
   white-space: nowrap;
@@ -373,7 +412,7 @@ p {
 
 .primary-info .status-confirmed {
   background: var(--gold);
-  color: var(--accent-strong);
+  color: var(--ink-strong);
   border-color: var(--gold);
 }
 
@@ -493,7 +532,7 @@ p {
 #highlight-comment-heading {
   font-size: 0.879rem;
   letter-spacing: 0.04em;
-  color: var(--accent);
+  color: var(--accent-ink);
   text-transform: none;
 }
 
@@ -675,7 +714,7 @@ p {
 
 .highlight-time-pill.is-active {
   background: var(--accent-strong);
-  border-color: var(--accent-strong);
+  border-color: var(--ink-strong);
   color: #ffffff;
 }
 
@@ -737,7 +776,7 @@ p {
 
 .related-festival-link:hover,
 .related-festival-link:focus-visible {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
   background: var(--surface);
 }
 
@@ -750,7 +789,7 @@ p {
 
 #atmosphere-media-link,
 #map-external-link {
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .detail-list {
@@ -968,7 +1007,7 @@ p {
   border: 1px solid var(--accent);
   border-radius: 999px;
   padding: 10px 18px;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 700;
   font-size: 0.956rem;
   text-decoration: none;
@@ -1331,7 +1370,7 @@ p {
 
 .shishi-card-title {
   margin: 2px 0 4px !important;
-  color: var(--accent-strong);
+  color: var(--ink-strong);
   font-size: 1rem;
   font-weight: 700;
 }
@@ -1357,7 +1396,7 @@ p {
   border: 1px solid var(--accent);
   border-radius: 999px;
   padding: 6px 14px;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-size: 0.917rem;
   font-weight: 700;
 }
@@ -1398,7 +1437,7 @@ p {
   border: 2px solid var(--accent, #26415e);
   border-radius: 999px;
   padding: 0 24px;
-  color: var(--accent, #26415e);
+  color: var(--accent-ink, #26415e);
   font-weight: 700;
   text-decoration: none;
 }
@@ -1427,7 +1466,7 @@ p {
 .consult-note {
   min-height: 1.8em;
   margin: 0 0 8px;
-  color: var(--accent, #26415e);
+  color: var(--accent-ink, #26415e);
   font-size: 0.9rem;
 }
 
@@ -1502,7 +1541,7 @@ h2 {
 
 .nearby-muni {
   margin-top: 14px;
-  color: var(--accent, #26415e);
+  color: var(--accent-ink, #26415e);
 }
 
 .nearby-list .km {

@@ -14,7 +14,7 @@
   align-items: center;
   padding: 0 16px;
   border-bottom: 1px solid var(--line, #d9d9d9);
-  background: rgb(255 255 255 / 96%);
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
   backdrop-filter: blur(12px);
 }
 
@@ -29,7 +29,7 @@
   bottom: 0;
   left: 0;
   border-top: 1px solid var(--line);
-  background: rgb(255 255 255 / 96%);
+  background: color-mix(in srgb, var(--paper) 96%, transparent);
   color: var(--text);
   font-family: var(--font-sans);
   box-shadow: 0 -4px 18px rgb(17 17 17 / 8%);
@@ -45,7 +45,7 @@
   display: none;
   align-self: center;
   align-items: center;
-  color: var(--accent-strong);
+  color: var(--ink-strong);
   text-decoration: none;
 }
 
@@ -81,7 +81,7 @@
 .site-nav-item:hover,
 .site-nav-item:focus-visible,
 .site-nav-item.is-active {
-  color: var(--accent-strong);
+  color: var(--ink-strong);
 }
 
 .site-nav-item.is-active::after {
@@ -133,7 +133,7 @@
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 12px;
-  background: #fff;
+  background: var(--paper);
   box-shadow: 0 12px 30px rgb(17 17 17 / 18%);
 }
 
@@ -180,7 +180,7 @@
   overflow-y: auto;
   border-radius: 16px;
   padding: 20px;
-  background: #fff;
+  background: var(--paper);
   color: var(--text);
   box-shadow: 0 20px 60px rgb(0 0 0 / 24%);
 }
@@ -205,7 +205,7 @@
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 50%;
-  background: #fff;
+  background: var(--paper);
   color: var(--text);
   font: inherit;
   font-size: 1.35rem;
@@ -219,14 +219,14 @@
   border: 1px solid #8b8f94;
   border-radius: 10px;
   padding: 12px 13px;
-  background: #fff;
+  background: var(--paper);
   color: var(--text);
   font: inherit;
   font-size: 1rem;
 }
 
 .search-modal-input:focus {
-  border-color: var(--accent-strong);
+  border-color: var(--ink-strong);
   outline: 2px solid rgb(38 65 94 / 18%);
   outline-offset: 1px;
 }
@@ -254,7 +254,7 @@
 
 .search-result-item:hover,
 .search-result-item:focus-visible {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
   background: var(--indigo-tint);
 }
 
@@ -296,7 +296,7 @@
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 6px 11px;
-  color: var(--accent-strong);
+  color: var(--ink-strong);
   font-size: 0.868rem;
   font-weight: 700;
   text-decoration: none;
@@ -304,7 +304,7 @@
 
 .search-quicklink-list a:hover,
 .search-quicklink-list a:focus-visible {
-  border-color: var(--accent);
+  border-color: var(--accent-ink);
   background: var(--indigo-tint);
 }
 
@@ -324,7 +324,7 @@
   border: 1px solid rgb(255 255 255 / 78%);
   border-radius: 50%;
   background: rgb(255 255 255 / 92%);
-  color: var(--accent-strong);
+  color: var(--ink-strong);
   font: inherit;
   font-size: 1.45rem;
   line-height: 1;
@@ -334,7 +334,7 @@
 
 .favorite-heart:hover,
 .favorite-heart:focus-visible {
-  background: #fff;
+  background: var(--paper);
   outline: 2px solid rgb(38 65 94 / 28%);
   outline-offset: 2px;
 }
@@ -351,15 +351,15 @@
   width: 44px;
   height: 44px;
   border: 1px solid rgb(26 46 66 / 45%);
-  background: #ffffff;
+  background: var(--paper);
   box-shadow: 0 2px 8px rgb(17 17 17 / 18%);
-  color: var(--accent-strong);
+  color: var(--ink-strong);
   font-size: 1.6rem;
 }
 
 .festival-header > .favorite-heart:hover,
 .festival-header > .favorite-heart:focus-visible {
-  background: #fff;
+  background: var(--paper);
   outline: 2px solid rgb(38 65 94 / 40%);
   outline-offset: 2px;
 }
@@ -378,13 +378,13 @@
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 20px;
-  background: #fff;
+  background: var(--paper);
   color: var(--muted);
   text-align: center;
 }
 
 .favorites-empty a {
-  color: var(--accent-strong);
+  color: var(--ink-strong);
   font-weight: 700;
 }
 
@@ -423,7 +423,7 @@
 .site-footer-about-link {
   display: inline-block;
   margin-top: 10px;
-  color: var(--accent, #26415e);
+  color: var(--accent-ink, #26415e);
   font-size: 0.901rem;
   font-weight: 700;
   text-decoration: underline;
@@ -438,7 +438,7 @@
 }
 
 .site-footer-product a {
-  color: var(--accent, #26415e);
+  color: var(--accent-ink, #26415e);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 0.18em;
@@ -599,7 +599,7 @@
 
 .shishi-strip-title {
   margin-top: 1px !important;
-  color: var(--accent-strong, #1a2e42);
+  color: var(--ink-strong, #1a2e42);
   font-size: 0.956rem;
   font-weight: 700;
   line-height: 1.4;
@@ -616,7 +616,7 @@
   border: 1px solid var(--accent, #26415e);
   border-radius: 999px;
   padding: 5px 10px;
-  color: var(--accent, #26415e);
+  color: var(--accent-ink, #26415e);
   font-size: 0.89rem;
   font-weight: 700;
   white-space: nowrap;
