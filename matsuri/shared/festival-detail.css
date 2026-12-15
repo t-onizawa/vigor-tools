@@ -1371,3 +1371,62 @@ p {
   min-height: 44px;
   align-items: center;
 }
+
+/* 地図のGoogleマップボタン・AI相談（全ポータル共通のボタン仕様に合わせる） */
+.map-open-button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--accent, #26415e);
+  border-radius: 999px;
+  padding: 0 24px;
+  color: var(--accent, #26415e);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.consult-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.consult-list a {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--badge, #f1f1f1);
+  padding: 0 20px;
+  color: var(--text, #111111);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.consult-note {
+  min-height: 1.8em;
+  margin: 0 0 8px;
+  color: var(--accent, #26415e);
+  font-size: 0.9rem;
+}
+
+.consult-prompt summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--muted, #5f6368);
+  cursor: pointer;
+}
+
+.consult-prompt p {
+  margin: 0;
+  border-radius: 12px;
+  background: var(--badge, #f1f1f1);
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  user-select: all;
+}

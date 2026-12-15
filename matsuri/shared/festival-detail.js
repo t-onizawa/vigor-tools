@@ -673,12 +673,96 @@
         mapFrame.append(iframe);
       }
       setText("map-note", mapReference.note);
-      byId("map-external-link").href = mapReference.mapUrl;
+      const mapLink = byId("map-external-link");
+      // 座標があればピン位置そのものを開く。無ければ従来の検索URL（名称＋住所）
+      mapLink.href = hasCoordinates
+        ? `https://www.google.com/maps/search/?api=1&query=${mapReference.lat},${mapReference.lng}`
+        : mapReference.mapUrl;
+      if (LOCALE !== "en") mapLink.textContent = "Googleマップで開く";
+      mapLink.classList.add("map-open-button");
+      mapLink.dataset.consult = "gmaps";
+      mapLink.dataset.portal = "matsuri";
+      mapLink.dataset.item = festival.id;
+      loadConsultScript();
       section.hidden = false;
     } catch (err) {
       console.warn("[festival-detail] mapReferenceの描画に失敗", err);
       section.remove();
     }
+  }
+
+  // クリック計測とクリップボードコピーは /assets/consult.js（全ポータル共通）が担当する
+  function loadConsultScript() {
+    if (document.querySelector('script[src="/assets/consult.js"]')) return;
+    const script = document.createElement("script");
+    script.src = "/assets/consult.js";
+    script.defer = true;
+    document.head.append(script);
+  }
+
+  // 「AIに相談」。質問文には、このページに載っている確認済みの事実だけを入れる
+  function renderConsult(currentFestival, currentYearlyInfo, mapReference) {
+    if (LOCALE === "en" || byId("consult-section")) return;
+    const where = mapReference && mapReference.query ? mapReference.query : `${currentFestival.prefecture}${currentFestival.city || ""}`;
+    const facts = [];
+    const dates = currentYearlyInfo && Array.isArray(currentYearlyInfo.dates) ? currentYearlyInfo.dates : [];
+    if (dates.length) {
+      const ended = currentYearlyInfo.eventStatus === "ended";
+      facts.push(`${currentYearlyInfo.year}年の${ended ? "開催実績" : "開催日"}は${formatDateList(dates)}`);
+    }
+    const station = currentFestival.constantInfo.access && currentFestival.constantInfo.access.nearestStation;
+    if (station && !/未確認/.test(station)) facts.push(`最寄りの交通は${station}`);
+    const parking = currentYearlyInfo && currentYearlyInfo.access;
+    if (parking && parking.hasParking === true && parking.parkingNote) facts.push(`駐車場は${parking.parkingNote.replace(/。$/, "")}`);
+    const known = facts.length ? `掲載されている情報：${facts.join("。")}。` : "";
+    const prompt = `「${currentFestival.name}」（${where}）に行く予定です。${known}祭りの前後に立ち寄れる温泉・道の駅・車中泊スポットを、移動の目安とあわせて教えてください。最新の情報は公式サイトで確認したいので、根拠にした情報源も示してください。`;
+    const services = [
+      ["chatgpt", "ChatGPTに相談", `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`],
+      ["claude", "Claudeに相談", `https://claude.ai/new?q=${encodeURIComponent(prompt)}`],
+      ["gemini", "Geminiに相談", "https://gemini.google.com/app"]
+    ];
+    const section = document.createElement("section");
+    section.className = "info-section consult-section";
+    section.id = "consult-section";
+    section.setAttribute("data-consult-scope", "");
+    const h2 = document.createElement("h2");
+    h2.textContent = "AIに相談する";
+    const lead = document.createElement("p");
+    lead.className = "source-meta";
+    lead.textContent = "このページの確認済みの情報をもとにした質問文を、コピーしてから各サービスを開きます。";
+    const list = document.createElement("ul");
+    list.className = "consult-list";
+    services.forEach(([key, label, href]) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = label;
+      a.dataset.consult = key;
+      a.dataset.portal = "matsuri";
+      a.dataset.item = currentFestival.id;
+      a.dataset.prompt = prompt;
+      li.append(a);
+      list.append(li);
+    });
+    const note = document.createElement("p");
+    note.className = "consult-note";
+    note.setAttribute("role", "status");
+    note.setAttribute("aria-live", "polite");
+    note.setAttribute("data-consult-note", "");
+    const details = document.createElement("details");
+    details.className = "consult-prompt";
+    const summary = document.createElement("summary");
+    summary.textContent = "送る質問文を見る";
+    const text = document.createElement("p");
+    text.textContent = prompt;
+    details.append(summary, text);
+    section.append(h2, lead, list, note, details);
+    const anchor = byId("map-section") && byId("map-section").isConnected ? byId("map-section") : byId("related-festivals-section");
+    if (!anchor) return;
+    anchor.insertAdjacentElement(anchor.id === "map-section" ? "afterend" : "beforebegin", section);
+    loadConsultScript();
   }
 
   function renderHighlightComment(comment) {
@@ -1483,6 +1567,7 @@
   applyHeroHeader(festival.constantInfo.backgroundImage);
   renderHeroFeatureTags(FEATURE_DEFS, features.highlightTime);
   renderMapReference(festivalMapReference, festivalName);
+  renderConsult(festival, currentYear, festivalMapReference);
   renderRelatedFestivals(festival, currentYear);
   renderFaq(festival, currentYear);
   renderMikoshiHighlight(festival, currentYear);
