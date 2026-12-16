@@ -3,7 +3,7 @@
 > 駅を起点に、近くの祭り・温泉・道の駅・車中泊スポットを距離つきでまとめています。位置が確定しているものだけを載せています（距離は直線距離）。
 
 - [トップ](https://vigorlab.net/station/)
-- [データ（JSON）](https://vigorlab.net/station/data/v1/index.json): 146件、更新日 2026-12-15
+- [データ（JSON）](https://vigorlab.net/station/data/v1/index.json): 150件、更新日 2026-12-16
 
 ## 都道府県から探す
 

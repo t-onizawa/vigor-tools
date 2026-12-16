@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "portal": "station",
   "name": "駅",
-  "updated": "2026-12-15",
-  "count": 146,
+  "updated": "2026-12-16",
+  "count": 150,
   "files": {
     "items": "https://vigorlab.net/station/data/v1/items.json"
   },
