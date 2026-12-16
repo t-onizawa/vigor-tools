@@ -3,7 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const ROOT = path.join(__dirname, "..");
-const PORTALS = ["onsen", "michi-no-eki", "shachuhaku", "municipality"];
+const PORTALS = ["onsen", "michi-no-eki", "shachuhaku", "station", "municipality"];
 const file = path.join(ROOT, "sitemap.xml");
 const xml = fs.readFileSync(file, "utf8");
 const own = new RegExp(`\\s*<url>\\s*<loc>https://vigorlab\\.net/(?:${PORTALS.join("|")})/[^<]*</loc>[\\s\\S]*?</url>`, "g");

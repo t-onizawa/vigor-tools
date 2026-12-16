@@ -23,7 +23,7 @@ const FESTIVAL = {
       pointType: "shrine",
       query: "八坂神社 埼玉県熊谷市鎌倉町44",
       lat: 36.143215,
-      lng: 139.381271,
+      lng: 139.381271,geoSource:"gsi",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=八坂神社+埼玉県熊谷市鎌倉町44",
       note: "八坂神社は愛宕神社と合祀されており、熊谷うちわ祭の中心となる神社です。"
     },

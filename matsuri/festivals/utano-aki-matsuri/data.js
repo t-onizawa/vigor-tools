@@ -22,8 +22,8 @@ const FESTIVAL = {
       "label": "宇太水分神社",
       "pointType": "shrine",
       "query": "宇太水分神社 奈良県宇陀市菟田野古市場245",
-      "lat": 34.4746316,
-      "lng": 135.970669,
+      "lat": 34.474911,
+      "lng": 135.972153,"geoSource": "gsi",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=%E5%AE%87%E5%A4%AA%E6%B0%B4%E5%88%86%E7%A5%9E%E7%A4%BE%20%E5%A5%88%E8%89%AF%E7%9C%8C%E5%AE%87%E9%99%80%E5%B8%82%E8%8F%9F%E7%94%B0%E9%87%8E%E5%8F%A4%E5%B8%82%E5%A0%B4245",
       "note": "公式案内に対応する会場の基準地点。巡行全域を示すものではない。"
     },
