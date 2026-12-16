@@ -25,7 +25,7 @@ def key(a):
     a = re.sub(r"\s+|〒\d{3}-?\d{4}", "", a)
     a = re.sub(r"[〇一二三四五六七八九]?十?[〇一二三四五六七八九]?(?=丁目|条|線|番地|番|号)|[〇一二三四五六七八九]+(?=丁目|条|線|番地|番|号)", lambda m: kanji_num(m) if m.group(0) else "", a)
     a = re.sub(r"(?<=[県府都道])[^県府都道市区町村]{1,4}郡", "", a)
-    a = a.replace("字", "")
+    a = a.replace("大字", "").replace("字", "")
     a = re.sub(r"(丁目|番地|番|号|線)", "-", a)
     a = re.sub(r"[‐‑‒–—―−ー－]", "-", a)
     return re.sub(r"-+", "-", a).strip("-")

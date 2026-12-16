@@ -13,7 +13,7 @@ const FESTIVAL = {
     },
     access: { nearestStation: "わたらせ渓谷鐵道 大間々駅から徒歩約8分／東武・上毛電気鉄道 赤城駅から徒歩約15分" },
     mapReference: {
-      label: "みどり市役所大間々庁舎周辺", pointType: "viewing_point", query: "みどり市役所大間々庁舎 群馬県みどり市大間々町大間々1511", lat: null, lng: null,
+      label: "みどり市役所大間々庁舎周辺", pointType: "viewing_point", query: "みどり市役所大間々庁舎 群馬県みどり市大間々町大間々1511", lat: 36.43256, lng: 139.273254, geoSource: "gsi",
       mapUrl: "https://www.google.com/maps/search/?api=1&query=みどり市役所大間々庁舎+群馬県みどり市大間々町大間々1511",
       note: "公式が会場とする大間々町1丁目から7丁目の本町通りに面する大間々庁舎周辺を観覧の基準地点とした。"
     },
