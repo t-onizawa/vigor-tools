@@ -72,13 +72,21 @@
     var ctr = el("div", "finder-controls");
     function field(label, ctl) { var w = el("label", "finder-field"); var s = el("span", "finder-label", label); w.append(s, ctl); return w; }
     function attr(n) { try { return JSON.parse(root.getAttribute(n) || "[]"); } catch (e) { return []; } }
-    var selPref = el("select", "finder-select"); selPref.append(new Option("すべての都道府県", ""));
-    attr("data-prefs").forEach(function (p) { selPref.append(new Option(p[0] + "（" + p[1] + "）", p[0])); });
-    ctr.append(field("都道府県", selPref));
+    var scoped = root.hasAttribute("data-scoped"); // 都道府県ページ: 都道府県の代わりに市区町村で絞る
+    var sorts = scoped ? cfg.sorts.filter(function (s) { return s[0] !== "pref"; }) : cfg.sorts;
+    var selPref = el("select", "finder-select");
+    if (scoped) {
+      var cities = attr("data-cities");
+      if (cities.length > 1) { selPref.append(new Option("すべての市区町村", "")); cities.forEach(function (c) { selPref.append(new Option(c[0] + "（" + c[1] + "）", c[0])); }); ctr.append(field("市区町村", selPref)); }
+    } else {
+      selPref.append(new Option("すべての都道府県", ""));
+      attr("data-prefs").forEach(function (p) { selPref.append(new Option(p[0] + "（" + p[1] + "）", p[0])); });
+      ctr.append(field("都道府県", selPref));
+    }
     var selFacet = null;
     if (cfg.facet) { selFacet = el("select", "finder-select"); selFacet.append(new Option(cfg.facet.all, "")); attr("data-facet").forEach(function (f) { selFacet.append(new Option(f[0] + "（" + f[1] + "）", f[0])); }); ctr.append(field(cfg.facet.label, selFacet)); }
     var selSort = el("select", "finder-select");
-    cfg.sorts.forEach(function (s) { selSort.append(new Option(s[1], s[0])); });
+    sorts.forEach(function (s) { selSort.append(new Option(s[1], s[0])); });
     ctr.append(field("並び順", selSort));
     var tgl = null;
     if (cfg.toggle) { var tl = el("label", "finder-toggle"); tgl = el("input"); tgl.type = "checkbox"; tl.append(tgl, el("span", null, cfg.toggle.label)); ctr.append(tl); }
@@ -122,7 +130,7 @@
       var out = [];
       for (var i = 0; i < data.items.length; i++) {
         var it = data.items[i], h = hayCache[i];
-        if (pref && it.p !== pref) continue;
+        if (pref && (scoped ? it.c !== pref : it.p !== pref)) continue;
         if (fac && (it.l || []).indexOf(fac) < 0) continue;
         if (tg && !it[cfg.toggle.key]) continue;
         var ok = true; for (var j = 0; j < ws.length; j++) { if (!matchWord(ws[j], h)) { ok = false; break; } }
@@ -151,7 +159,7 @@
     }
 
     function render() {
-      var isActive = !!(words().length || selPref.value || (selFacet && selFacet.value) || (tgl && tgl.checked) || selSort.value !== cfg.sorts[0][0]);
+      var isActive = !!(words().length || selPref.value || (selFacet && selFacet.value) || (tgl && tgl.checked) || selSort.value !== sorts[0][0]);
       active = isActive;
       clear.hidden = !isActive;
       hideTargets.forEach(function (t) { t.hidden = isActive; });
@@ -186,7 +194,7 @@
         setTimeout(function () { send("finder_filter", { portal: portal, filter_type: type, filter_value: String(v).slice(0, 40), results: current.length, source_page: location.pathname, transport_type: "beacon" }); }, 0);
       });
     }
-    filt("prefecture", selPref); filt("sort", selSort);
+    filt(scoped ? "city" : "prefecture", selPref); filt("sort", selSort);
     if (selFacet) filt("line", selFacet);
     if (tgl) filt("toggle", tgl);
     // 操作前に選択肢だけ先に読めるよう、セレクトを触ったときも読み込む
@@ -196,7 +204,7 @@
       send("finder_show_more", { portal: portal, shown: Math.min(shown, current.length), results: current.length, source_page: location.pathname, transport_type: "beacon" });
     });
     clear.addEventListener("click", function () {
-      input.value = ""; selPref.value = ""; if (selFacet) selFacet.value = ""; if (tgl) tgl.checked = false; selSort.value = cfg.sorts[0][0];
+      input.value = ""; selPref.value = ""; if (selFacet) selFacet.value = ""; if (tgl) tgl.checked = false; selSort.value = sorts[0][0];
       update(true); input.focus();
     });
   }

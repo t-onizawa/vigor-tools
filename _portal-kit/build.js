@@ -160,6 +160,7 @@ function nearestStationsHtml(portal, itemId, pos) {
   const list = ST.nearestStations(stations, pos);
   return list.length ? `<h2>最寄りの駅（直線距離）</h2>${stationLinks(portal, itemId, list)}` : "";
 }
+const stationFinderRow = (st) => ({ n: st.name, k: stationReadings[st.id] || undefined, p: st.prefecture, c: st.city, u: stationPath(st), l: [...new Set(st.lines.map((l) => `${l.operator} ${l.line}`))], a: st.maxPassengers, pi: prefNames.indexOf(st.prefecture), s: [...new Set(st.lines.filter((l) => l.passengers).map((l) => `${l.operator} ${l.line}`))].slice(0, 2).join("・") });
 function stationRowHtml(st) {
   const lines = st.lines.filter((l) => l.passengers).slice(0, 2).map((l) => `${l.operator} ${l.line}`).join("・");
   return `<li class="row" data-text="${esc([st.name, st.prefecture, st.city, ...st.lines.map((l) => l.operator + l.line)].join(" "))}"><h3><a href="${stationPath(st)}">${esc(st.name)}駅</a></h3><div class="where">${esc(st.prefecture)} ${esc(st.city)}${lines ? `　｜　${esc(lines)}` : ""}</div></li>`;
@@ -175,7 +176,7 @@ function buildStations() {
   out("station/index.html", page("station", {
     url: "/station/", title: `${cfg.title}｜VIGOR LAB`, description: `${cfg.lead}${summary}`, h1: cfg.title, lead: cfg.lead, crumbs: top,
     body: `${finderSlot}<p class="count" data-finder-hide>${summary}</p><ul class="list" data-finder-hide>${items.map(stationRowHtml).join("")}</ul><h2>都道府県から探す</h2>${areas("station", counts, (p) => `/station/prefectures/${prefSlug.get(p)}/`)}${sourcesHtml({ confirmedDate: latest, sources: [meta.sourceUrl || "https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-S12-2024.html"] })}`,
-    finder: true, tool: finderBox("station", items.map((st) => ({ n: st.name, k: stationReadings[st.id] || undefined, p: st.prefecture, c: st.city, u: stationPath(st), l: [...new Set(st.lines.map((l) => `${l.operator} ${l.line}`))], a: st.maxPassengers, pi: prefNames.indexOf(st.prefecture), s: [...new Set(st.lines.filter((l) => l.passengers).map((l) => `${l.operator} ${l.line}`))].slice(0, 2).join("・") })), { facetKey: "l" })
+    finder: true, tool: finderBox("station", items.map(stationFinderRow), { facetKey: "l" })
   }));
   for (const pref of prefNames) {
     const list = items.filter((i) => i.prefecture === pref);
@@ -184,7 +185,7 @@ function buildStations() {
     out(`${url.slice(1)}index.html`, page("station", {
       url, title: `${pref}の駅周辺の祭り・道の駅・温泉｜VIGOR LAB`, description: `${pref}の${list.length}駅。駅から近い祭り・温泉・道の駅・車中泊スポットを距離つきで掲載。確認日${latest}。`,
       h1: `${pref}の駅`, lead: `${list.length}駅を掲載しています。`, crumbs: [...top, [pref, url]],
-      body: `<ul class="list">${list.map(stationRowHtml).join("")}</ul>`, search: true, tool: searchBox(`${list.length}駅`)
+      body: `${finderSlot}<ul class="list" data-finder-hide>${list.map(stationRowHtml).join("")}</ul>`, finder: true, tool: finderBox("station", list.map(stationFinderRow), { facetKey: "l", scope: { slug: prefSlug.get(pref) } })
     }));
   }
   for (const st of items) {
@@ -335,6 +336,10 @@ function photoFigure(p, alt, cls = "photo") {
 }
 const photoLd = (p) => (p && p.thumb ? { "@type": "ImageObject", contentUrl: photoThumb(p, 960), creator: { "@type": "Person", name: p.artist }, license: p.licenseUrl || undefined, acquireLicensePage: p.page || undefined, creditText: `${p.artist} / ${p.license} / Wikimedia Commons` } : undefined);
 
+const facilityFinderRow = (portal, i) => {
+      const href = hasDetail(portal, i) ? detailPath(portal, i) : i.officialUrl;
+      return { n: i.name, k: i.kana || undefined, p: i.prefecture, c: i.city || "", u: href || `/${portal}/prefectures/${prefSlug.get(i.prefecture)}/`, e: href && href.startsWith("http") ? 1 : undefined, d: hasDetail(portal, i) ? 1 : 0, x: [...(i.features || []), ...(i.facilities || [])].join(" ") || undefined, pi: prefNames.indexOf(i.prefecture) };
+};
 function rowHtml(portal, it) {
   const cfg = PORTALS[portal];
   const href = hasDetail(portal, it) ? detailPath(portal, it) : it.officialUrl;
@@ -354,13 +359,17 @@ function rowHtml(portal, it) {
 const stationReadings = fs.existsSync(path.join(__dirname, "station-readings.json")) ? JSON.parse(fs.readFileSync(path.join(__dirname, "station-readings.json"), "utf8")) : {};
 const FINDER_JS = fs.readFileSync(path.join(__dirname, "finder.js"), "utf8");
 const FINDER_VERSION = require("crypto").createHash("sha1").update(FINDER_JS).digest("hex").slice(0, 8);
-function finderBox(portal, rows, { facetKey } = {}) {
+function finderBox(portal, rows, { facetKey, scope } = {}) {
   const sorted = JSON.stringify({ items: rows });
   const ver = require("crypto").createHash("sha1").update(sorted).digest("hex").slice(0, 8);
-  out(`${portal}/data/finder.json`, sorted);
+  const file = scope ? `${portal}/data/finder/${scope.slug}.json` : `${portal}/data/finder.json`;
+  out(file, sorted);
   const prefCount = new Map();
   rows.forEach((r) => prefCount.set(r.p, (prefCount.get(r.p) || 0) + 1));
   const prefs = prefNames.filter((p) => prefCount.has(p)).map((p) => [p, prefCount.get(p)]);
+  const cityCount = new Map();
+  rows.forEach((r) => r.c && cityCount.set(r.c, (cityCount.get(r.c) || 0) + 1));
+  const cities = [...cityCount].sort((a, b) => a[0].localeCompare(b[0], "ja"));
   let facet = "";
   if (facetKey) {
     const c = new Map();
@@ -368,7 +377,7 @@ function finderBox(portal, rows, { facetKey } = {}) {
     facet = ` data-facet='${esc(JSON.stringify([...c].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "ja"))))}'`;
   }
   const ph = { station: "駅名・市町村・路線で探す", "michi-no-eki": "道の駅名・市町村・設備（温泉・シャワーなど）で探す", onsen: "施設名・市町村で探す", shachuhaku: "施設名・市町村・設備で探す", municipality: "市区町村名・読み（ひらがな・ローマ字）で探す" }[portal];
-  return `<div class="finder"><div class="finder2" data-portal="${portal}" data-finder-src="/${portal}/data/finder.json?v=${ver}" data-prefs='${esc(JSON.stringify(prefs))}'${facet}><input class="search" type="search" aria-label="名前で探す" placeholder="${ph}"></div></div>`;
+  return `<div class="finder"><div class="finder2" data-portal="${portal}" data-finder-src="/${file}?v=${ver}"${scope ? ` data-scoped="1" data-cities='${esc(JSON.stringify(cities))}'` : ` data-prefs='${esc(JSON.stringify(prefs))}'`}${facet}><input class="search" type="search" aria-label="名前で探す" placeholder="${ph}"></div></div>`;
 }
 const finderSlot = '<div id="finder-results-slot"></div>';
 const searchBox = (label) => `<div class="finder"><input id="q" class="search" type="search" aria-label="一覧を絞り込む" placeholder="名前・市町村・設備で絞り込む"><p class="count">${label}</p><p class="count" id="hit" aria-live="polite"></p></div>`;
@@ -444,10 +453,7 @@ function buildFacilityPortal(portal) {
     url: `/${portal}/`, title: `${cfg.title}｜VIGOR LAB`, description: `${cfg.lead}${summary}`, h1: cfg.title, lead: cfg.lead, crumbs: top,
     body: `${finderSlot}${portal === "michi-no-eki" ? `<p class="count">${summary}うち住所・設備まで確認できるのは${detailed.length}駅です。</p>` : ""}${note}${listBody}`,
     finder: true,
-    tool: finderBox(portal, items.map((i) => {
-      const href = hasDetail(portal, i) ? detailPath(portal, i) : i.officialUrl;
-      return { n: i.name, k: i.kana || undefined, p: i.prefecture, c: i.city || "", u: href || `/${portal}/prefectures/${prefSlug.get(i.prefecture)}/`, e: href && href.startsWith("http") ? 1 : undefined, d: hasDetail(portal, i) ? 1 : 0, x: [...(i.features || []), ...(i.facilities || [])].join(" ") || undefined, pi: prefNames.indexOf(i.prefecture) };
-    }))
+    tool: finderBox(portal, items.map((i) => facilityFinderRow(portal, i)))
   }));
 
   for (const pref of prefNames) {
@@ -457,7 +463,7 @@ function buildFacilityPortal(portal) {
     out(`${url.slice(1)}index.html`, page(portal, {
       url, title: `${pref}の${cfg.name}一覧｜VIGOR LAB`, description: `${pref}の${cfg.name}${list.length}${cfg.unit}の一覧。確認日${latest}。`,
       h1: `${pref}の${cfg.name}`, lead: `${list.length}${cfg.unit}を掲載しています。`, crumbs: [...top, [pref, url]],
-      body: `${note}${mapHtml(pref, portal)}<ul class="list">${list.map((i) => rowHtml(portal, i)).join("")}</ul>`, search: true, tool: searchBox(`${list.length}${cfg.unit}`)
+      body: `${finderSlot}${note}${mapHtml(pref, portal)}<ul class="list" data-finder-hide>${list.map((i) => rowHtml(portal, i)).join("")}</ul>`, finder: true, tool: finderBox(portal, list.map((i) => facilityFinderRow(portal, i)), { scope: { slug: prefSlug.get(pref) } })
     }));
   }
 
@@ -493,6 +499,7 @@ function buildMunicipality() {
   const top = [["VIGOR LAB", "/"], [cfg.name, "/municipality/"]];
   const linked = items.filter((m) => muniLinks.has(m.id));
   const paged = items.filter((m) => hasMuniPage(m.id));
+  const muniFinderRow = (m) => ({ n: m.name, k: m.kana, p: m.prefecture, c: "", u: hasMuniPage(m.id) ? muniPath(m) : `/municipality/${m.prefSlug}/`, d: muniLinks.has(m.id) ? 1 : 0, a: m.population || 0, pi: prefNames.indexOf(m.prefecture), s: [m.kana, countText(m)].filter(Boolean).join("　") });
   const countText = (m) => {
     const l = muniLinks.get(m.id);
     if (!l) return "";
@@ -501,7 +508,7 @@ function buildMunicipality() {
   out("municipality/index.html", page(portal, {
     url: "/municipality/", title: `${cfg.title}｜VIGOR LAB`, description: `${cfg.lead}全国${items.length}市区町村。`, h1: cfg.title, lead: cfg.lead, crumbs: top,
     finder: true,
-    tool: finderBox("municipality", items.map((m) => ({ n: m.name, k: m.kana, p: m.prefecture, c: "", u: hasMuniPage(m.id) ? muniPath(m) : `/municipality/${m.prefSlug}/`, d: muniLinks.has(m.id) ? 1 : 0, a: m.population || 0, pi: prefNames.indexOf(m.prefecture), s: [m.kana, countText(m)].filter(Boolean).join("　") }))),
+    tool: finderBox("municipality", items.map(muniFinderRow)),
     body: `${finderSlot}<p class="count">全国${items.length}市区町村。うち${linked.length}市区町村に掲載情報があります。</p>${areas(portal, counts, (p) => `/municipality/${prefSlug.get(p)}/`)}`
   }));
   for (const pref of prefNames) {
@@ -512,8 +519,8 @@ function buildMunicipality() {
       url, title: `${pref}の市区町村一覧と祭り・道の駅・温泉｜VIGOR LAB`, description: `${pref}の${list.length}市区町村。人口${population.toLocaleString("ja-JP")}人（${meta.populationNote}）。`,
       h1: `${pref}の市区町村`, lead: `${list.length}市区町村。人口 ${population.toLocaleString("ja-JP")}人（${meta.populationNote}）`, crumbs: [...top, [pref, url]],
       confirmation: { confirmedDate: list[0].confirmation.confirmedDate, sources: [...list[0].confirmation.sources, meta.populationSource] },
-      body: `${mapHtml(pref, "municipality")}<ul class="list">${list.map((m) => `<li class="row" data-text="${esc(m.name + " " + m.kana)}"><h3>${hasMuniPage(m.id) ? `<a href="${muniPath(m)}">${esc(m.name)}</a>` : esc(m.name)}</h3><div class="where">${esc(m.kana)}${countText(m) ? `　｜　${countText(m)}` : ""}</div></li>`).join("")}</ul>${sourcesHtml({ confirmedDate: list[0].confirmation.confirmedDate, sources: [...list[0].confirmation.sources, meta.populationSource] })}`,
-      search: true, tool: searchBox(`${list.length}市区町村`)
+      body: `${finderSlot}${mapHtml(pref, "municipality")}<ul class="list" data-finder-hide>${list.map((m) => `<li class="row" data-text="${esc(m.name + " " + m.kana)}"><h3>${hasMuniPage(m.id) ? `<a href="${muniPath(m)}">${esc(m.name)}</a>` : esc(m.name)}</h3><div class="where">${esc(m.kana)}${countText(m) ? `　｜　${countText(m)}` : ""}</div></li>`).join("")}</ul>${sourcesHtml({ confirmedDate: list[0].confirmation.confirmedDate, sources: [...list[0].confirmation.sources, meta.populationSource] })}`,
+      finder: true, tool: finderBox("municipality", list.map(muniFinderRow), { scope: { slug: prefSlug.get(pref) } })
     }));
   }
   for (const m of paged) {
