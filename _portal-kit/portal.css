@@ -162,3 +162,21 @@ h2 .blk { margin-left:12px; color:var(--muted); font-size:13px; font-weight:400;
 .nav-en { font-size:12px; font-weight:700; letter-spacing:.08em; }
 .nav-ja { font-size:12px; font-weight:500; opacity:.85; }
 .nav[aria-current="page"] .nav-ja { opacity:1; }
+
+/* 一覧トップの「探す」パネル（検索・絞り込み・並べ替え） */
+.finder2 { min-height:56px; }
+.finder-controls { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px; margin-top:14px; }
+.finder-field { display:grid; gap:4px; min-width:0; }
+.finder-label { font-size:13px; color:var(--muted); padding-left:4px; }
+.finder-select { width:100%; min-height:var(--tap-min); padding:0 14px; border:2px solid transparent; border-radius:14px; background:var(--surface); color:var(--ink); font:inherit; font-size:16px; }
+.finder-select:focus-visible, .finder-toggle input:focus-visible, .finder-clear:focus-visible, .finder-more:focus-visible { outline:2px solid var(--accent-ink); outline-offset:2px; }
+.finder-toggle { display:flex; align-items:center; gap:10px; min-height:var(--tap-min); font-size:15px; align-self:end; }
+.finder-toggle input { width:22px; height:22px; accent-color:var(--accent-ink); flex:none; }
+.finder-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; margin-top:6px; }
+.finder-bar .count { margin:0; padding-left:4px; }
+.finder-clear { min-height:var(--tap-min); padding:0 14px; border:0; background:none; color:var(--accent-ink); font:inherit; font-size:15px; text-decoration:underline; cursor:pointer; }
+.finder-results { margin:0 0 24px; }
+.finder-results .list[hidden] { display:none; }
+.finder-more { display:block; width:100%; min-height:var(--tap-min); margin-top:16px; border:2px solid var(--accent-ink); border-radius:999px; background:none; color:var(--accent-ink); font:inherit; font-size:16px; cursor:pointer; }
+.finder-more[hidden] { display:none; }
+[data-finder-hide][hidden] { display:none; }
