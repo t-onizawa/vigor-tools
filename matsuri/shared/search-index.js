@@ -3702,5 +3702,21 @@ const SEARCH_INDEX = [
     "prefecture": "埼玉県",
     "city": "川口市",
     "firstDate": "2026-12-20"
+  },
+  {
+    "slug": "toyama-shimotsuki-matsuri",
+    "name": "遠山の霜月祭",
+    "officialName": "遠山の霜月祭",
+    "prefecture": "長野県",
+    "city": "飯田市",
+    "firstDate": "2026-12-05"
+  },
+  {
+    "slug": "yutoku-inari-ohitaki",
+    "name": "祐徳稲荷神社 秋季大祭（お火たき）",
+    "officialName": "秋季大祭（お火たき）",
+    "prefecture": "佐賀県",
+    "city": "鹿島市",
+    "firstDate": "2026-12-08"
   }
 ];
