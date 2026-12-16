@@ -3,7 +3,7 @@
   "portal": "station",
   "name": "駅",
   "updated": "2026-12-16",
-  "count": 150,
+  "count": 182,
   "files": {
     "items": "https://vigorlab.net/station/data/v1/items.json"
   },

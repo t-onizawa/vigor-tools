@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 
 const SOURCE = path.join(__dirname, "stations-data.json");
-const PILOT_LIMIT = 150;          // 公開する駅数の上限（パイロット）
+const PILOT_LIMIT = 300;          // 公開する駅数の上限（2026-12-16 Founder決定: 150→300）
 const MIN_PASSENGERS = 5000;      // 乗降客数（人/日）の下限（2026-12-16 Founder決定: 1万→5千）
 const MIN_ITEMS = 3;              // 半径内の座標確定の施設・祭りの下限（薄いページを作らない）
 const PER_PREF_CAP = 35;          // 1都県あたりの上限（東京に偏らず、関東全体に広げる）
