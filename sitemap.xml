@@ -3249,6 +3249,14 @@
     <lastmod>2026-12-16</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/matsuri/festivals/toyama-shimotsuki-matsuri/</loc>
+    <lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/yutoku-inari-ohitaki/</loc>
+    <lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/michi-no-eki/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -6927,6 +6935,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/municipality/saga/412074/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/municipality/saga/413275/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -8971,13 +8985,5 @@
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/toyama-shimotsuki-matsuri/</loc>
-    <lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/yutoku-inari-ohitaki/</loc>
-    <lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
   </url>
 </urlset>
