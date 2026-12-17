@@ -3718,5 +3718,29 @@ const SEARCH_INDEX = [
     "prefecture": "佐賀県",
     "city": "鹿島市",
     "firstDate": "2026-12-08"
+  },
+  {
+    "slug": "miho-jinja-morotabune-shinji",
+    "name": "美保神社 諸手船神事",
+    "officialName": "諸手船神事",
+    "prefecture": "島根県",
+    "city": "松江市",
+    "firstDate": "2026-12-03"
+  },
+  {
+    "slug": "hinomisaki-jinja-kamiari-sai",
+    "name": "日御碕神社 神在祭",
+    "officialName": "神在祭",
+    "prefecture": "島根県",
+    "city": "出雲市",
+    "firstDate": "2026-11-19"
+  },
+  {
+    "slug": "mankusen-jinja-karasade-sai",
+    "name": "万九千神社 例大祭（神等去出祭）",
+    "officialName": "例大祭",
+    "prefecture": "島根県",
+    "city": "出雲市",
+    "firstDate": "2026-12-04"
   }
 ];
