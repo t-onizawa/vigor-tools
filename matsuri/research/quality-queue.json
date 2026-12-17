@@ -207,7 +207,7 @@
     { "slug": "konan-aki-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-16", "result": "rejected-all", "memo": "観光協会の案内と候補動画・画像を確認。候補は針秋まつりで対象祭りとの同一性を確認できず見送り。" },
     { "slug": "minokamo-shimin-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "in_progress", "lastTouchedOn": "2026-12-17", "result": null, "memo": "観光協会案内で対象範囲を確認。候補の直接閲覧ができず、動画と画像を継続調査。" },
     { "slug": "misu-taimatsu-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-17", "result": "added-image", "memo": "京都市文化観光資源保護財団の記録映像サムネイルを背景に採用。長尺の詳細記録は代表動画として見送り。" },
-    { "slug": "nakatsugawa-roku-saiichi", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" },
+    { "slug": "nakatsugawa-roku-saiichi", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "in_progress", "lastTouchedOn": "2026-12-17", "result": null, "memo": "市と商工会議所の案内で対象範囲を確認。開催時の動画・画像を引き続き探索。" },
     { "slug": "origami-inari-chomeisai", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" },
     { "slug": "sakahogi-chomin-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" }
   ]
