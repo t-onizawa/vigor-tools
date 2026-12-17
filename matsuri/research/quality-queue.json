@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedOn": "2026-11-25",
+  "updatedOn": "2026-12-17",
   "items": [
     {
       "slug": "inasa-jinja-ohitaki-matsuri",
@@ -206,7 +206,7 @@
     { "slug": "ako-gishi-sai", "lane": "0", "reason": "開催当日で背景画像と動画が未設定", "status": "done", "lastTouchedOn": "2026-12-15", "result": "added-video", "memo": "赤穂市公式の2024年パレード映像を採用。画像候補は大きな文字または低解像度で見送り。" },
     { "slug": "konan-aki-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-16", "result": "rejected-all", "memo": "観光協会の案内と候補動画・画像を確認。候補は針秋まつりで対象祭りとの同一性を確認できず見送り。" },
     { "slug": "minokamo-shimin-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "in_progress", "lastTouchedOn": "2026-12-16", "result": null, "memo": "岐阜県公式案内で祭りの範囲を確認。対象行事の動画と画像を引き続き探索。" },
-    { "slug": "misu-taimatsu-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" },
+    { "slug": "misu-taimatsu-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-17", "result": "added-image", "memo": "京都市文化観光資源保護財団の記録映像サムネイルを背景に採用。長尺の詳細記録は代表動画として見送り。" },
     { "slug": "nakatsugawa-roku-saiichi", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" }
   ]
 }
