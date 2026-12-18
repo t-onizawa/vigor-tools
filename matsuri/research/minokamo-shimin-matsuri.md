@@ -10,3 +10,9 @@
 - 美濃加茂市観光協会の https://minokamo-kanko.jp/information/%E4%BB%8A%E9%80%B1%E6%9C%AB%E3%80%80%E7%AC%AC%EF%BC%91%EF%BC%95%E5%9B%9E%E3%81%BF%E3%81%AE%E3%81%8B%E3%82%82%E5%B8%82%E6%B0%91%E3%81%BE%E3%81%A4%E3%82%8A%E3%81%8C%E9%96%8B%E5%82%AC%E3%81%95%E3%82%8C/ を直接確認し、出店・ステージを対象範囲として再確認した。
 - CCNetの候補 https://www.ccnw.co.jp/ccnet_channel/lineup/minokamo/archive/043708.html は直接確認できず、ブログ候補 https://blog.livedoor.jp/ryoukan_diy/archives/2025-11.html は証明書エラーのため確認を中止した。検索結果だけでは素材を採用しない。
 - 次回は対象行事の公開動画と画像を直接確認する。画像・動画の採否は未確定。
+
+## 2026-12-18 素材判定
+
+- 岐阜県観光公式 https://www.kankou-gifu.jp/event/detail_5558.html の出店・ステージという対象範囲を確認。
+- 動画候補 https://www.youtube.com/watch?v=gLPxkv_8T2w を直接確認。投稿者「悠希と家族ちゃんねる(仮)」、登録者791人、56回視聴、4分38秒。2024年の会場入口と水上遊具で遊ぶ家族の様子を確認したが、出店・ステージを中心とする市民まつり全体の雰囲気が十分に伝わらず代表動画として見送り。
+- 背景画像候補 https://i.ytimg.com/vi/gLPxkv_8T2w/hqdefault.jpg と 0〜3.jpg を直接確認。元画像・0・1は文字入りの入口、2は水上遊具、3は人物主体で、祭りの主役である出店・催しが画像から判別できないため見送り。該当動画以外に基準を満たす候補は今回の検索では確認できなかった。

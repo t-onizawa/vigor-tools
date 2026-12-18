@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedOn": "2026-12-17",
+  "updatedOn": "2026-12-18",
   "items": [
     {
       "slug": "inasa-jinja-ohitaki-matsuri",
@@ -205,7 +205,7 @@
     { "slug": "kimiidera-sennichi-mairi", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-14", "result": "added-image", "memo": "紀三井寺関係者の動画の乙姫行脚画像を背景に採用。動画は行脚主体のため代表動画への追加を見送り。" },
     { "slug": "ako-gishi-sai", "lane": "0", "reason": "開催当日で背景画像と動画が未設定", "status": "done", "lastTouchedOn": "2026-12-15", "result": "added-video", "memo": "赤穂市公式の2024年パレード映像を採用。画像候補は大きな文字または低解像度で見送り。" },
     { "slug": "konan-aki-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-16", "result": "rejected-all", "memo": "観光協会の案内と候補動画・画像を確認。候補は針秋まつりで対象祭りとの同一性を確認できず見送り。" },
-    { "slug": "minokamo-shimin-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "in_progress", "lastTouchedOn": "2026-12-17", "result": null, "memo": "観光協会案内で対象範囲を確認。候補の直接閲覧ができず、動画と画像を継続調査。" },
+    { "slug": "minokamo-shimin-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-18", "result": "rejected-all", "memo": "会場の家族向け映像と全サムネイルを直接確認。出店・ステージの雰囲気が伝わらないため見送り。" },
     { "slug": "misu-taimatsu-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-17", "result": "added-image", "memo": "京都市文化観光資源保護財団の記録映像サムネイルを背景に採用。長尺の詳細記録は代表動画として見送り。" },
     { "slug": "nakatsugawa-roku-saiichi", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "in_progress", "lastTouchedOn": "2026-12-17", "result": null, "memo": "市と商工会議所の案内で対象範囲を確認。開催時の動画・画像を引き続き探索。" },
     { "slug": "origami-inari-chomeisai", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" },
