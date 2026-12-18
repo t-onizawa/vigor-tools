@@ -3742,5 +3742,29 @@ const SEARCH_INDEX = [
     "prefecture": "島根県",
     "city": "出雲市",
     "firstDate": "2026-12-04"
+  },
+  {
+    "slug": "shimada-ame-matsuri",
+    "name": "島田飴まつり",
+    "officialName": "島田飴まつり",
+    "prefecture": "宮城県",
+    "city": "黒川郡大和町",
+    "firstDate": "2026-12-14"
+  },
+  {
+    "slug": "saijo-inari-ohitaki-taisai",
+    "name": "最上稲荷 お火たき大祭",
+    "officialName": "お火たき大祭",
+    "prefecture": "岡山県",
+    "city": "岡山市北区",
+    "firstDate": "2026-12-01"
+  },
+  {
+    "slug": "itsukushima-jinja-chinka-sai",
+    "name": "宮島 鎮火祭",
+    "officialName": "鎮火祭",
+    "prefecture": "広島県",
+    "city": "廿日市市",
+    "firstDate": "2026-12-31"
   }
 ];

@@ -97,3 +97,4 @@ FESTIVAL_SLUGS.push("toji-shimai-kobo", "kitano-tenmangu-shimai-tenjin");
 FESTIVAL_SLUGS.push("warabi-jinja-okame-ichi", "hatogaya-hikawa-okame-ichi");
 FESTIVAL_SLUGS.push("toyama-shimotsuki-matsuri", "yutoku-inari-ohitaki");
 FESTIVAL_SLUGS.push("miho-jinja-morotabune-shinji", "hinomisaki-jinja-kamiari-sai", "mankusen-jinja-karasade-sai");
+FESTIVAL_SLUGS.push("shimada-ame-matsuri", "saijo-inari-ohitaki-taisai", "itsukushima-jinja-chinka-sai");
