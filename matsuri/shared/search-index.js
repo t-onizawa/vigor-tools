@@ -3766,5 +3766,29 @@ const SEARCH_INDEX = [
     "prefecture": "広島県",
     "city": "廿日市市",
     "firstDate": "2026-12-31"
+  },
+  {
+    "slug": "yamakura-sake-matsuri",
+    "name": "山倉の鮭祭り",
+    "officialName": "山倉大神 初卯祭",
+    "prefecture": "千葉県",
+    "city": "香取市",
+    "firstDate": "2026-12-06"
+  },
+  {
+    "slug": "ajiki-tori-no-ichi",
+    "name": "安食の酉の市",
+    "officialName": "大鷲神社例大祭",
+    "prefecture": "千葉県",
+    "city": "印旛郡栄町",
+    "firstDate": "2026-11-28"
+  },
+  {
+    "slug": "utsunomiya-futaarayama-otariya",
+    "name": "宇都宮二荒山神社 冬渡祭（おたりや）",
+    "officialName": "冬渡祭",
+    "prefecture": "栃木県",
+    "city": "宇都宮市",
+    "firstDate": "2026-12-15"
   }
 ];
