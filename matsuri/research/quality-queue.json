@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedOn": "2026-12-18",
+  "updatedOn": "2026-12-19",
   "items": [
     {
       "slug": "inasa-jinja-ohitaki-matsuri",
@@ -207,7 +207,7 @@
     { "slug": "konan-aki-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-16", "result": "rejected-all", "memo": "観光協会の案内と候補動画・画像を確認。候補は針秋まつりで対象祭りとの同一性を確認できず見送り。" },
     { "slug": "minokamo-shimin-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-18", "result": "rejected-all", "memo": "会場の家族向け映像と全サムネイルを直接確認。出店・ステージの雰囲気が伝わらないため見送り。" },
     { "slug": "misu-taimatsu-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-17", "result": "added-image", "memo": "京都市文化観光資源保護財団の記録映像サムネイルを背景に採用。長尺の詳細記録は代表動画として見送り。" },
-    { "slug": "nakatsugawa-roku-saiichi", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "in_progress", "lastTouchedOn": "2026-12-18", "result": null, "memo": "秋の特別回と通常回の違いを確認。2018年の短いごへーまつり動画を他候補と比較する。" },
+    { "slug": "nakatsugawa-roku-saiichi", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-19", "result": "rejected-all", "memo": "秋のごへーまつり映像は一部催し中心・分割画像。春の市公式動画は別回のため見送り。" },
     { "slug": "origami-inari-chomeisai", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "in_progress", "lastTouchedOn": "2026-12-18", "result": null, "memo": "神社公式で対象の湯立・火焚きを確認。6月の別行事を除いて動画を探索する。" },
     { "slug": "sakahogi-chomin-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" },
     { "slug": "sakurae-ikiiki-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" },
