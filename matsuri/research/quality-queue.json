@@ -211,7 +211,7 @@
     { "slug": "origami-inari-chomeisai", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-19", "result": "rejected-all", "memo": "神社公式と京都新聞の映像・画像を直接確認。後者は6月の別行事で見送り。" },
     { "slug": "sakahogi-chomin-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-19", "result": "rejected-all", "memo": "町公式動画と画像を直接確認。マスコット中心、文字や低解像度のため見送り。" },
     { "slug": "sakurae-ikiiki-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-20", "result": "added-image", "memo": "よさこいの現地実写を背景に採用。映像は一団体主体や長尺のため代表動画に採用せず。" },
-    { "slug": "sanbe-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" },
+    { "slug": "sanbe-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-20", "result": "rejected-all", "memo": "主催者案内と現地動画・画像を直接確認。候補は1組の歌唱に限定され全体を伝えないため見送り。" },
     { "slug": "sannoji-tanada-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" }
   ]
 }
