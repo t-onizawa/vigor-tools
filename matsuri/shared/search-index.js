@@ -3790,5 +3790,29 @@ const SEARCH_INDEX = [
     "prefecture": "栃木県",
     "city": "宇都宮市",
     "firstDate": "2026-12-15"
+  },
+  {
+    "slug": "tosashimizu-sangyo-sai",
+    "name": "土佐清水市産業祭",
+    "officialName": "土佐清水市産業祭",
+    "prefecture": "高知県",
+    "city": "土佐清水市",
+    "firstDate": "2026-12-05"
+  },
+  {
+    "slug": "sakabe-fuyu-matsuri",
+    "name": "坂部の冬祭り",
+    "officialName": "坂部の冬祭り",
+    "prefecture": "長野県",
+    "city": "下伊那郡天龍村",
+    "firstDate": "2026-01-04"
+  },
+  {
+    "slug": "horohado-toshikoshi-matsuri",
+    "name": "保呂羽堂の年越祭",
+    "officialName": "保呂羽堂の年越祭",
+    "prefecture": "山形県",
+    "city": "米沢市",
+    "firstDate": "2026-12-04"
   }
 ];
