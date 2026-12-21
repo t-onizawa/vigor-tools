@@ -213,7 +213,7 @@
     { "slug": "sakurae-ikiiki-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-20", "result": "added-image", "memo": "よさこいの現地実写を背景に採用。映像は一団体主体や長尺のため代表動画に採用せず。" },
     { "slug": "sanbe-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-20", "result": "rejected-all", "memo": "主催者案内と現地動画・画像を直接確認。候補は1組の歌唱に限定され全体を伝えないため見送り。" },
     { "slug": "sannoji-tanada-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-21", "result": "rejected-all", "memo": "地域サイトと候補動画・画像を確認。年間活動映像は祭り当日と特定できず見送り。" },
-    { "slug": "seki-nishi-aki-no-saiten", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" },
+    { "slug": "seki-nishi-aki-no-saiten", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "in_progress", "lastTouchedOn": "2026-12-21", "result": null, "memo": "観光協会の祭り案内と候補映像・画像を直接確認。映像全体の代表性を引き続き確認し、画像・動画の採否を判定する。" },
     { "slug": "shingu-aki-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-21", "result": "added-image", "memo": "参加団体の踊りを写した2026年の画像を採用。動画は一場面のため代表には見送り。" },
     { "slug": "tottori-oshiro-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" }
   ]
