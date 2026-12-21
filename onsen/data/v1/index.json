@@ -3,7 +3,7 @@
   "portal": "onsen",
   "name": "日帰り温泉",
   "updated": "2026-12-21",
-  "count": 20,
+  "count": 29,
   "files": {
     "items": "https://vigorlab.net/onsen/data/v1/items.json"
   },
