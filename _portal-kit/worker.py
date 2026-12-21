@@ -11,7 +11,7 @@ from romaji import romaji
 HOME = pathlib.Path.home() / "Library/Application Support/vigor-portal-worker"
 UA = "VIGORLAB-portal-check/1.0"
 TODAY = datetime.date.today().isoformat()
-LIMIT = {"michi": 12, "onsen": 6, "shachuhaku": 8}
+LIMIT = {"michi": 20, "onsen": 10, "shachuhaku": 12}  # 2026-12-21 Founder決定: 温泉1回5件以上・車中泊3件以上・道の駅10件以上を狙い、確認できず落ちる分の余裕を含めて引き上げ
 REGION_ORDER = "北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 新潟県 富山県 石川県 福井県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 山梨県 長野県".split()
 FEATURES = {"レストラン": ["レストラン", "食堂"], "軽食・喫茶": ["軽食", "喫茶", "カフェ"], "ショップ": ["ショップ", "売店", "直売"],
             "温泉施設": ["温泉"], "公園": ["公園"], "身障者用トイレ": ["身障者", "障害者", "障がい者", "多目的トイレ", "バリアフリー"],
@@ -558,7 +558,8 @@ def main():
         sh("node", "_portal-kit/build.js")
         sh("node", "_portal-kit/sitemap.js")
         if not dry:
-            sh("git", "add", "onsen", "michi-no-eki", "shachuhaku", "municipality", "sitemap.xml")
+            # build.js は station / assets / 祭りページにも書くため、専用cloneの変更はすべて含める（個別指定だと残った差分でpull --rebaseが失敗する）
+            sh("git", "add", "-A")
             sh("git", "commit", "-m", f"data: {dict(michi='道の駅', onsen='日帰り温泉', shachuhaku='車中泊')[kind]}を{len(added)}件追加・更新（原文照合済み）")
             sh("git", "pull", "--rebase", "origin", "main")
             sh("git", "push", "origin", "HEAD:main")
