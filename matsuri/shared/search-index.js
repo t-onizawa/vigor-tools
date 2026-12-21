@@ -3814,5 +3814,29 @@ const SEARCH_INDEX = [
     "prefecture": "山形県",
     "city": "米沢市",
     "firstDate": "2026-12-04"
+  },
+  {
+    "slug": "mukagata-okiyome-matsuri",
+    "name": "向方のお潔め祭り",
+    "officialName": "向方のお潔め祭り",
+    "prefecture": "長野県",
+    "city": "下伊那郡天龍村",
+    "firstDate": "2026-01-03"
+  },
+  {
+    "slug": "anan-fuyu-matsuri",
+    "name": "あなん冬まつり",
+    "officialName": "あなん冬まつり",
+    "prefecture": "徳島県",
+    "city": "阿南市",
+    "firstDate": "2026-12-12"
+  },
+  {
+    "slug": "izumi-attaka-saimatsu-matsuri",
+    "name": "あったか歳末特産品まつり",
+    "officialName": "あったか歳末特産品まつり",
+    "prefecture": "鹿児島県",
+    "city": "出水市",
+    "firstDate": "2026-12-27"
   }
 ];

@@ -9394,4 +9394,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/mukagata-okiyome-matsuri/</loc>
+    <lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/anan-fuyu-matsuri/</loc>
+    <lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/izumi-attaka-saimatsu-matsuri/</loc>
+    <lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
 </urlset>
