@@ -3257,6 +3257,54 @@
     <lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/matsuri/festivals/miho-jinja-morotabune-shinji/</loc>
+    <lastmod>2026-12-18</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/hinomisaki-jinja-kamiari-sai/</loc>
+    <lastmod>2026-12-18</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/mankusen-jinja-karasade-sai/</loc>
+    <lastmod>2026-12-18</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/shimada-ame-matsuri/</loc>
+    <lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/saijo-inari-ohitaki-taisai/</loc>
+    <lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/itsukushima-jinja-chinka-sai/</loc>
+    <lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/yamakura-sake-matsuri/</loc>
+    <lastmod>2026-12-20</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/ajiki-tori-no-ichi/</loc>
+    <lastmod>2026-12-20</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/utsunomiya-futaarayama-otariya/</loc>
+    <lastmod>2026-12-20</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/tosashimizu-sangyo-sai/</loc>
+    <lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/sakabe-fuyu-matsuri/</loc>
+    <lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/horohado-toshikoshi-matsuri/</loc>
+    <lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/michi-no-eki/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -6317,6 +6365,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/municipality/kochi/392090/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/municipality/kochi/392103/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -6841,6 +6895,12 @@
   <url>
     <loc>https://vigorlab.net/municipality/okayama/</loc>
     <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/municipality/okayama/331007/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8985,53 +9045,5 @@
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/miho-jinja-morotabune-shinji/</loc>
-    <lastmod>2026-12-18</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/hinomisaki-jinja-kamiari-sai/</loc>
-    <lastmod>2026-12-18</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/mankusen-jinja-karasade-sai/</loc>
-    <lastmod>2026-12-18</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/shimada-ame-matsuri/</loc>
-    <lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/saijo-inari-ohitaki-taisai/</loc>
-    <lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/itsukushima-jinja-chinka-sai/</loc>
-    <lastmod>2026-12-19</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/yamakura-sake-matsuri/</loc>
-    <lastmod>2026-12-20</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/ajiki-tori-no-ichi/</loc>
-    <lastmod>2026-12-20</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/utsunomiya-futaarayama-otariya/</loc>
-    <lastmod>2026-12-20</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/tosashimizu-sangyo-sai/</loc>
-    <lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/sakabe-fuyu-matsuri/</loc>
-    <lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/horohado-toshikoshi-matsuri/</loc>
-    <lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
   </url>
 </urlset>
