@@ -3305,6 +3305,18 @@
     <lastmod>2026-12-21</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/matsuri/festivals/mukagata-okiyome-matsuri/</loc>
+    <lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/anan-fuyu-matsuri/</loc>
+    <lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/izumi-attaka-saimatsu-matsuri/</loc>
+    <lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/michi-no-eki/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -6833,6 +6845,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/municipality/nagano/204137/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/municipality/nagano/204323/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -8231,6 +8249,30 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/shachuhaku/spots/rvpark-rosonfuttsuminatoten/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/shachuhaku/spots/rvpark-rosonkimitsusueyoshiten/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/shachuhaku/spots/rvpark-rosononjukushinmachiten/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/shachuhaku/spots/rvpark-rosontomiuraintaten/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/shachuhaku/spots/rvpark-setsuzoku-no-mori/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -9393,17 +9435,5 @@
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/mukagata-okiyome-matsuri/</loc>
-    <lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/anan-fuyu-matsuri/</loc>
-    <lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/izumi-attaka-saimatsu-matsuri/</loc>
-    <lastmod>2026-12-22</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
   </url>
 </urlset>

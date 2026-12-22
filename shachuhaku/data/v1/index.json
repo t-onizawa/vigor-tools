@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "portal": "shachuhaku",
   "name": "車中泊スポット",
-  "updated": "2026-12-21",
-  "count": 19,
+  "updated": "2026-12-22",
+  "count": 23,
   "files": {
     "items": "https://vigorlab.net/shachuhaku/data/v1/items.json"
   },
