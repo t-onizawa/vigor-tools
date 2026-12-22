@@ -101,3 +101,4 @@ FESTIVAL_SLUGS.push("shimada-ame-matsuri", "saijo-inari-ohitaki-taisai", "itsuku
 FESTIVAL_SLUGS.push("yamakura-sake-matsuri", "ajiki-tori-no-ichi", "utsunomiya-futaarayama-otariya");
 FESTIVAL_SLUGS.push("tosashimizu-sangyo-sai", "sakabe-fuyu-matsuri", "horohado-toshikoshi-matsuri");
 FESTIVAL_SLUGS.push("mukagata-okiyome-matsuri", "anan-fuyu-matsuri", "izumi-attaka-saimatsu-matsuri");
+FESTIVAL_SLUGS.push("okochi-ikedai-jinja-reisai", "takayama-toshi-no-se-ichi");

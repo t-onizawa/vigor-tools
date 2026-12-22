@@ -3838,5 +3838,21 @@ const SEARCH_INDEX = [
     "prefecture": "鹿児島県",
     "city": "出水市",
     "firstDate": "2026-12-27"
+  },
+  {
+    "slug": "okochi-ikedai-jinja-reisai",
+    "name": "大河内池大神社例祭",
+    "officialName": "大河内池大神社例祭",
+    "prefecture": "長野県",
+    "city": "下伊那郡天龍村",
+    "firstDate": "2026-01-05"
+  },
+  {
+    "slug": "takayama-toshi-no-se-ichi",
+    "name": "年の瀬市",
+    "officialName": "年の瀬市",
+    "prefecture": "岐阜県",
+    "city": "高山市",
+    "firstDate": "2026-12-27"
   }
 ];
