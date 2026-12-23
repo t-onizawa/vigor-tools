@@ -215,6 +215,6 @@
     { "slug": "sannoji-tanada-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-21", "result": "rejected-all", "memo": "地域サイトと候補動画・画像を確認。年間活動映像は祭り当日と特定できず見送り。" },
     { "slug": "seki-nishi-aki-no-saiten", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-22", "result": "rejected-all", "memo": "観光協会の案内と候補動画・画像を直接確認。個別出店の接写中心で代表性・背景適性を確認できず見送り。" },
     { "slug": "shingu-aki-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-21", "result": "added-image", "memo": "参加団体の踊りを写した2026年の画像を採用。動画は一場面のため代表には見送り。" },
-    { "slug": "tottori-oshiro-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "in_progress", "lastTouchedOn": "2026-12-22", "result": null, "memo": "観光協会の鉄砲隊映像とサムネイルを直接確認。背景画像の黒帯を表示で確認し、動画は祭り全体を映す他候補を探す。" }
+    { "slug": "tottori-oshiro-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-23", "result": "added-image", "memo": "観光協会動画の現地実写を背景に採用。動画は一演目のみのため代表動画として見送り。" }
   ]
 }
