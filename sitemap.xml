@@ -9870,4 +9870,24 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/uradome-kani-matsuri/</loc>
+    <lastmod>2026-12-24</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/inaba-funaoka-attaka-matsuri/</loc>
+    <lastmod>2026-12-24</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/onga-nakama-nogyo-sai/</loc>
+    <lastmod>2026-12-24</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/iizumi-kannon-daruma-ichi/</loc>
+    <lastmod>2026-12-24</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/kimiidera-shimai-kannon/</loc>
+    <lastmod>2026-12-24</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
 </urlset>

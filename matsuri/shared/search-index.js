@@ -3854,5 +3854,45 @@ const SEARCH_INDEX = [
     "prefecture": "岐阜県",
     "city": "高山市",
     "firstDate": "2026-12-27"
+  },
+  {
+    "slug": "uradome-kani-matsuri",
+    "name": "浦富海岸遊覧船のカニ祭り",
+    "officialName": "浦富海岸遊覧船のカニ祭り",
+    "prefecture": "鳥取県",
+    "city": "岩美郡岩美町",
+    "firstDate": "2026-12-06"
+  },
+  {
+    "slug": "inaba-funaoka-attaka-matsuri",
+    "name": "因幡船岡駅あったかまつり",
+    "officialName": "因幡船岡駅あったかまつり",
+    "prefecture": "鳥取県",
+    "city": "八頭郡八頭町",
+    "firstDate": "2026-12-12"
+  },
+  {
+    "slug": "onga-nakama-nogyo-sai",
+    "name": "遠賀・中間地区農業祭",
+    "officialName": "遠賀・中間地区農業祭",
+    "prefecture": "福岡県",
+    "city": "遠賀郡芦屋町",
+    "firstDate": "2026-12-05"
+  },
+  {
+    "slug": "iizumi-kannon-daruma-ichi",
+    "name": "飯泉観音だるま市",
+    "officialName": "飯泉観音だるま市",
+    "prefecture": "神奈川県",
+    "city": "小田原市",
+    "firstDate": "2026-12-17"
+  },
+  {
+    "slug": "kimiidera-shimai-kannon",
+    "name": "紀三井寺 しまい観音",
+    "officialName": "紀三井寺 しまい観音",
+    "prefecture": "和歌山県",
+    "city": "和歌山市",
+    "firstDate": "2026-12-18"
   }
 ];

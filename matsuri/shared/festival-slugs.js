@@ -102,3 +102,4 @@ FESTIVAL_SLUGS.push("yamakura-sake-matsuri", "ajiki-tori-no-ichi", "utsunomiya-f
 FESTIVAL_SLUGS.push("tosashimizu-sangyo-sai", "sakabe-fuyu-matsuri", "horohado-toshikoshi-matsuri");
 FESTIVAL_SLUGS.push("mukagata-okiyome-matsuri", "anan-fuyu-matsuri", "izumi-attaka-saimatsu-matsuri");
 FESTIVAL_SLUGS.push("okochi-ikedai-jinja-reisai", "takayama-toshi-no-se-ichi");
+FESTIVAL_SLUGS.push("uradome-kani-matsuri", "inaba-funaoka-attaka-matsuri", "onga-nakama-nogyo-sai", "iizumi-kannon-daruma-ichi", "kimiidera-shimai-kannon");
