@@ -3894,5 +3894,45 @@ const SEARCH_INDEX = [
     "prefecture": "和歌山県",
     "city": "和歌山市",
     "firstDate": "2026-12-18"
+  },
+  {
+    "slug": "oga-shishokuin-namahage",
+    "name": "男鹿市職員による大晦日のナマハゲ行事",
+    "officialName": "市職員による大晦日のナマハゲ行事",
+    "prefecture": "秋田県",
+    "city": "男鹿市",
+    "firstDate": "2026-12-31"
+  },
+  {
+    "slug": "kitano-tenmangu-kiribisai",
+    "name": "北野天満宮 火之御子社鑽火祭",
+    "officialName": "火之御子社鑽火祭",
+    "prefecture": "京都府",
+    "city": "京都市上京区",
+    "firstDate": "2026-12-31"
+  },
+  {
+    "slug": "usa-jingu-toshikoshi-no-oharae",
+    "name": "宇佐神宮 年越の大祓",
+    "officialName": "宇佐神宮 年越の大祓",
+    "prefecture": "大分県",
+    "city": "宇佐市",
+    "firstDate": "2026-12-31"
+  },
+  {
+    "slug": "tottori-kani-festa",
+    "name": "鳥取かにフェスタ",
+    "officialName": "鳥取かにフェスタ",
+    "prefecture": "鳥取県",
+    "city": "鳥取市",
+    "firstDate": "2026-11-14"
+  },
+  {
+    "slug": "shirahige-tawara-doburoku-matsuri",
+    "name": "白鬚田原神社 どぶろく祭り",
+    "officialName": "白鬚田原神社 どぶろく祭り",
+    "prefecture": "大分県",
+    "city": "杵築市",
+    "firstDate": "2026-10-17"
   }
 ];
