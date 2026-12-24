@@ -3,11 +3,11 @@
 > 宿泊利用を認めている有料の区画を、施設の公式ページで確認して掲載しています。
 
 - [トップ](https://vigorlab.net/shachuhaku/)
-- [データ（JSON）](https://vigorlab.net/shachuhaku/data/v1/index.json): 33件、更新日 2026-12-23
+- [データ（JSON）](https://vigorlab.net/shachuhaku/data/v1/index.json): 35件、更新日 2026-12-24
 
 ## 都道府県から探す
 
-[北海道](https://vigorlab.net/shachuhaku/prefectures/hokkaido/)／[茨城県](https://vigorlab.net/shachuhaku/prefectures/ibaraki/)／[埼玉県](https://vigorlab.net/shachuhaku/prefectures/saitama/)／[千葉県](https://vigorlab.net/shachuhaku/prefectures/chiba/)／[神奈川県](https://vigorlab.net/shachuhaku/prefectures/kanagawa/)／[山梨県](https://vigorlab.net/shachuhaku/prefectures/yamanashi/)／[静岡県](https://vigorlab.net/shachuhaku/prefectures/shizuoka/)／[福岡県](https://vigorlab.net/shachuhaku/prefectures/fukuoka/)
+[北海道](https://vigorlab.net/shachuhaku/prefectures/hokkaido/)／[茨城県](https://vigorlab.net/shachuhaku/prefectures/ibaraki/)／[栃木県](https://vigorlab.net/shachuhaku/prefectures/tochigi/)／[埼玉県](https://vigorlab.net/shachuhaku/prefectures/saitama/)／[千葉県](https://vigorlab.net/shachuhaku/prefectures/chiba/)／[神奈川県](https://vigorlab.net/shachuhaku/prefectures/kanagawa/)／[山梨県](https://vigorlab.net/shachuhaku/prefectures/yamanashi/)／[静岡県](https://vigorlab.net/shachuhaku/prefectures/shizuoka/)／[福岡県](https://vigorlab.net/shachuhaku/prefectures/fukuoka/)
 
 ## データの読み方
 
