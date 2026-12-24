@@ -3,11 +3,11 @@
 > 営業時間、料金、定休日を公式ページで確認して並べています。確認できない項目は「未確認」のままにします。
 
 - [トップ](https://vigorlab.net/onsen/)
-- [データ（JSON）](https://vigorlab.net/onsen/data/v1/index.json): 48件、更新日 2026-12-23
+- [データ（JSON）](https://vigorlab.net/onsen/data/v1/index.json): 52件、更新日 2026-12-24
 
 ## 都道府県から探す
 
-[青森県](https://vigorlab.net/onsen/prefectures/aomori/)／[岩手県](https://vigorlab.net/onsen/prefectures/iwate/)／[宮城県](https://vigorlab.net/onsen/prefectures/miyagi/)／[秋田県](https://vigorlab.net/onsen/prefectures/akita/)／[茨城県](https://vigorlab.net/onsen/prefectures/ibaraki/)／[栃木県](https://vigorlab.net/onsen/prefectures/tochigi/)／[群馬県](https://vigorlab.net/onsen/prefectures/gunma/)／[埼玉県](https://vigorlab.net/onsen/prefectures/saitama/)／[千葉県](https://vigorlab.net/onsen/prefectures/chiba/)／[長野県](https://vigorlab.net/onsen/prefectures/nagano/)
+[青森県](https://vigorlab.net/onsen/prefectures/aomori/)／[岩手県](https://vigorlab.net/onsen/prefectures/iwate/)／[宮城県](https://vigorlab.net/onsen/prefectures/miyagi/)／[秋田県](https://vigorlab.net/onsen/prefectures/akita/)／[山形県](https://vigorlab.net/onsen/prefectures/yamagata/)／[茨城県](https://vigorlab.net/onsen/prefectures/ibaraki/)／[栃木県](https://vigorlab.net/onsen/prefectures/tochigi/)／[群馬県](https://vigorlab.net/onsen/prefectures/gunma/)／[埼玉県](https://vigorlab.net/onsen/prefectures/saitama/)／[千葉県](https://vigorlab.net/onsen/prefectures/chiba/)／[長野県](https://vigorlab.net/onsen/prefectures/nagano/)
 
 ## データの読み方
 
