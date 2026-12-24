@@ -20,7 +20,7 @@ const FESTIVAL = {
     "mapReference": null,
     "highlightComment": "討ち入り装束をまとった義士隊が毘沙門堂から大石神社まで行進。東部文化会館では忠臣蔵の場面を再現する演目が行われます。",
     "atmosphereMedia": [],
-    "backgroundImage": null,
+    "backgroundImage": { "type": "youtube", "contentId": "n1hI3VZmvK4", "sourceUrl": "https://www.youtube.com/watch?v=n1hI3VZmvK4", "publisher": "京都新聞", "publisherType": "local_media", "checkedDate": "2026-12-24", "note": "優先度1。2022年の山科義士まつりで行進する義士隊の現地実写。" },
     "confirmation": {
       "verified": true,
       "confirmedDate": "2026-12-11",

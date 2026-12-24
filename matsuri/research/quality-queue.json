@@ -217,7 +217,7 @@
     { "slug": "shingu-aki-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-21", "result": "added-image", "memo": "参加団体の踊りを写した2026年の画像を採用。動画は一場面のため代表には見送り。" },
     { "slug": "tottori-oshiro-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-23", "result": "added-image", "memo": "観光協会動画の現地実写を背景に採用。動画は一演目のみのため代表動画として見送り。" },
     { "slug": "wakaura-tenmangu-natsumatsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-24", "result": "rejected-all", "memo": "神社・市の案内と旗演舞の動画・画像を確認。単一場面で輪くぐりを確認できず見送り。" },
-    { "slug": "yamashina-gishi-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" },
+    { "slug": "yamashina-gishi-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-24", "result": "added-image", "memo": "京都新聞の義士隊の行列画像を背景採用。代表動画は内容全体を未確認のため採用せず。" },
     { "slug": "yuasa-osakana-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" }
   ]
 }
