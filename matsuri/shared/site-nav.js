@@ -455,6 +455,12 @@
     const strip = document.querySelector("[data-shishi-top]");
     if (!strip) return;
     const params = { product: "shishi01", placement: "top", festival_slug: "none", transport_type: "beacon" };
+    const etsy = document.querySelector("[data-shishi-etsy-top]");
+    if (etsy) {
+      etsy.addEventListener("click", () => {
+        sendGaEvent("shishi_cta_click", { ...params, shop: "etsy", link_url: etsy.href });
+      });
+    }
     strip.addEventListener("click", () => {
       sendGaEvent("shishi_cta_click", { ...params, link_url: strip.href });
     });
@@ -538,7 +544,23 @@
           transport_type: "beacon"
         });
       });
-      productLine.append("運営者の制作物｜", productLink, "（外部サイト）");
+      const etsyLink = document.createElement("a");
+      etsyLink.href = "https://www.etsy.com/listing/4641470206";
+      etsyLink.target = "_blank";
+      etsyLink.rel = "noopener noreferrer";
+      etsyLink.textContent = "Etsy（海外向け）↗";
+      etsyLink.addEventListener("click", () => {
+        const match = location.pathname.match(/\/festivals\/([^/]+)\//);
+        sendGaEvent("shishi_cta_click", {
+          product: "shishi01",
+          placement: "footer",
+          shop: "etsy",
+          festival_slug: match ? match[1] : "none",
+          link_url: etsyLink.href,
+          transport_type: "beacon"
+        });
+      });
+      productLine.append("運営者の制作物｜", productLink, "（外部サイト）｜", etsyLink);
       brand.append(productLine);
     }
 

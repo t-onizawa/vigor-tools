@@ -1156,9 +1156,27 @@
       "tsu-matsuri"
     ],
     url: "https://www.creema.jp/item/21631647/detail",
+    // 海外の方向けの従リンク（Etsy）。日本語ページではCreemaが主
+    etsyUrl: "https://www.etsy.com/listing/4641470206",
     // この日（日本時間）まで「お正月に間に合う」表記。翌日から「年明けのお届け」に自動で切り替わる
     newYearDeadline: "2026-12-20"
   };
+
+  // Creemaの下に並べる、海外向けEtsyへの小さな従リンク（カード・帯は<a>なので入れ子にせず兄弟要素にする）
+  function renderShishiEtsyLine(afterEl, commonParams) {
+    const line = document.createElement("p");
+    line.className = "shishi-etsy-line";
+    const link = document.createElement("a");
+    link.href = SHISHI_CTA.etsyUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.textContent = "海外の方はEtsyで見る（英語） ↗";
+    link.addEventListener("click", () => {
+      sendGaEvent("shishi_cta_click", { ...commonParams, shop: "etsy", link_url: SHISHI_CTA.etsyUrl });
+    });
+    line.append(link);
+    afterEl.insertAdjacentElement("afterend", line);
+  }
 
   function renderShishiCta(currentFestival) {
     if (LOCALE === "en") return;
@@ -1223,6 +1241,7 @@
       sendGaEvent("shishi_cta_click", { ...commonParams, link_url: SHISHI_CTA.url });
     });
     anchor.insertAdjacentElement(anchor.id === "related-festivals-section" ? "afterend" : "beforebegin", card);
+    renderShishiEtsyLine(card, commonParams);
 
     // 実際に見えたら1回だけ送る
     if (typeof IntersectionObserver === "function") {
@@ -1293,6 +1312,7 @@
     });
     if (anchor) anchor.insertAdjacentElement("beforebegin", strip);
     else after.insertAdjacentElement("afterend", strip);
+    renderShishiEtsyLine(strip, commonParams);
 
     if (typeof IntersectionObserver === "function") {
       const observer = new IntersectionObserver((entries) => {

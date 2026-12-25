@@ -628,6 +628,25 @@
   color: #ffffff;
 }
 
+/* Creemaの下に並べる海外向けEtsyの従リンク（SHISHI 01）。主はCreema */
+.shishi-etsy-line {
+  margin: 4px 0 18px;
+  text-align: right;
+  font-size: 0.846rem;
+}
+
+.shishi-strip + .shishi-etsy-line {
+  margin-top: -10px;
+}
+
+.shishi-etsy-line a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--muted, #5f6368);
+  text-decoration: underline;
+}
+
 /* タップ領域：リンク・ボタンは高さ44px以上（UIレビュー案3） */
 .site-footer-brand-link,
 .site-footer-about-link,
