@@ -3345,6 +3345,26 @@
     <lastmod>2026-12-24</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/matsuri/festivals/oga-shishokuin-namahage/</loc>
+    <lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/kitano-tenmangu-kiribisai/</loc>
+    <lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/usa-jingu-toshikoshi-no-oharae/</loc>
+    <lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/tottori-kani-festa/</loc>
+    <lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/matsuri/festivals/shirahige-tawara-doburoku-matsuri/</loc>
+    <lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/michi-no-eki/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
@@ -5685,6 +5705,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/municipality/akita/052060/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/municipality/akita/052094/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -7403,6 +7429,12 @@
   <url>
     <loc>https://vigorlab.net/municipality/oita/442089/</loc>
     <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/municipality/oita/442119/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -10081,25 +10113,5 @@
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/oga-shishokuin-namahage/</loc>
-    <lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/kitano-tenmangu-kiribisai/</loc>
-    <lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/usa-jingu-toshikoshi-no-oharae/</loc>
-    <lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/tottori-kani-festa/</loc>
-    <lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://vigorlab.net/matsuri/festivals/shirahige-tawara-doburoku-matsuri/</loc>
-    <lastmod>2026-12-25</lastmod><changefreq>yearly</changefreq><priority>0.7</priority>
   </url>
 </urlset>
