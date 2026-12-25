@@ -167,20 +167,51 @@ function shortPrefecture(name) {
   return name === "北海道" ? name : String(name || "").replace(/[都府県]$/, "");
 }
 
+// 投稿テンプレートではURLは必ず独立した行。t.co変換後は一律23。
+function xWeight(post) {
+  let weight = 0;
+  for (const ch of post.normalize("NFC").replace(/^https?:\/\/\S+$/gm, "x".repeat(23))) {
+    const n = ch.codePointAt(0);
+    weight += n <= 0x10ff || (n >= 0x2000 && n <= 0x200d) ||
+      (n >= 0x2010 && n <= 0x201f) || (n >= 0x2032 && n <= 0x2037) ? 1 : 2;
+  }
+  return weight;
+}
+
+function buildDrafts(entries) {
+  const render = (group, part) => [
+    "【お祭り追加】" + (part ? `（${part}/2）` : ""),
+    `新しいお祭りを${entries.length}件追加しました。`, "", ...group, "", "#祭り #山車 #神輿"
+  ].join("\n");
+  const single = render(entries);
+  if (xWeight(single) <= 280) return [single];
+  let best;
+  let limit = 281;
+  for (let i = 1; i < entries.length; i++) {
+    const pair = [render(entries.slice(0, i), 1), render(entries.slice(i), 2)];
+    const longest = Math.max(...pair.map(xWeight));
+    if (longest < limit) {
+      best = pair;
+      limit = longest;
+    }
+  }
+  if (!best) throw new Error("X投稿が2分割でも上限を超えます。手動で短縮してください。");
+  return best;
+}
+
 function xDraft(slugs, opts) {
   requireSlugs(slugs);
   const date = opts.date || todayJst();
   const linkAll = opts.links !== "first";
-  const lines = ["【お祭り追加】", `新しいお祭りを${slugs.length}件追加しました。`, ""];
-  slugs.forEach((slug, i) => {
+  const entries = slugs.map((slug, i) => {
     const f = loadFestival(slug);
-    lines.push(`${f.name}（${shortPrefecture(f.prefecture)}）`);
+    const lines = [`${f.name}（${shortPrefecture(f.prefecture)}）`];
     if (i === 0 || linkAll) {
       lines.push(`${festivalUrl(slug)}?utm_source=x&utm_medium=social&utm_campaign=new_festival&utm_content=${date}`);
     }
+    return lines.join("\n");
   });
-  lines.push("", "#祭り #山車 #神輿");
-  console.log(lines.join("\n"));
+  console.log(buildDrafts(entries).join("\n\n"));
   return 0;
 }
 
@@ -193,7 +224,8 @@ async function main() {
   throw new Error("usage: finalize-additions.js <prepare|notify|x-draft> <slug...>");
 }
 
-main().then((code) => process.exit(code), (err) => {
+module.exports = { buildDrafts, xWeight };
+if (require.main === module) main().then((code) => process.exit(code), (err) => {
   console.error(err.message);
   process.exit(1);
 });
