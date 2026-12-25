@@ -8465,6 +8465,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/onsen/prefectures/fukushima/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/onsen/prefectures/gunma/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -8543,6 +8549,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/onsen/spots/daimonnoyu/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/onsen/spots/dousennoyu/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/onsen/spots/echigoyaryokan/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -8551,6 +8569,12 @@
   <url>
     <loc>https://vigorlab.net/onsen/spots/getouonsen-motoyugetou/</loc>
     <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/onsen/spots/hachimannoyu/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8741,6 +8765,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/onsen/spots/sabakoyu/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/onsen/spots/sakuratennenonsen-sumire/</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -8749,6 +8779,12 @@
   <url>
     <loc>https://vigorlab.net/onsen/spots/sankeinoyado-ryuusen/</loc>
     <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/onsen/spots/senkinoyu/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8783,8 +8819,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/onsen/spots/tennoujianaharayu/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/onsen/spots/tokimekikouryuusentayuppuru/</loc>
     <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/onsen/spots/totsunayu/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
