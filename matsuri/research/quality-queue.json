@@ -220,7 +220,7 @@
     { "slug": "yamashina-gishi-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-24", "result": "added-image", "memo": "京都新聞の義士隊の行列画像を背景採用。代表動画は内容全体を未確認のため採用せず。" },
     { "slug": "yuasa-osakana-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-25", "result": "rejected-all", "memo": "観光協会と大道芸の動画・画像を直接確認。単一出演者の長尺記録で、祭りの魚や販売の主役を判別できず見送り。" },
     { "slug": "aizutajima-gion-matsuri", "lane": "2", "reason": "背景・動画とも未設定で前回調査から4週間以上経過", "status": "done", "lastTouchedOn": "2026-12-25", "result": "added-image", "memo": "読売新聞の七行器行列画像を背景採用。代表動画は祭礼全体の映像を確認できず見送り。" },
-    { "slug": "akasaka-amagoi-matsuri", "lane": "2", "reason": "背景・動画とも未設定で前回調査から4週間以上経過", "status": "in_progress", "lastTouchedOn": "2026-12-25", "result": null, "memo": "観光協会案内と歌舞伎行列動画・画像を直接確認。低解像度フレームの背景適性と他候補を引き続き判断。" },
+    { "slug": "akasaka-amagoi-matsuri", "lane": "2", "reason": "背景・動画とも未設定で前回調査から4週間以上経過", "status": "in_progress", "lastTouchedOn": "2026-12-26", "result": null, "memo": "観光協会動画と御車動画のページ・一部画像を直接確認。御車動画の2・3番画像は未確認。背景・動画の採否を次回判断。" },
     { "slug": "akasaka-daimyo-gyoretsu", "lane": "2", "reason": "背景・動画とも未設定で前回調査から4週間以上経過", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" }
   ]
 }
