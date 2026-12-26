@@ -7529,6 +7529,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/municipality/niigata/152064/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/municipality/niigata/152081/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -7567,6 +7573,18 @@
   <url>
     <loc>https://vigorlab.net/municipality/niigata/153851/</loc>
     <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/municipality/niigata/154610/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/municipality/niigata/155811/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8567,6 +8585,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/onsen/prefectures/niigata/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/onsen/prefectures/saitama/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -8627,6 +8651,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/onsen/spots/echigotsumarikouryuukanakashinoyu/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/onsen/spots/echigoyaryokan/</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
@@ -8681,6 +8711,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/onsen/spots/katsuranosekionsenyumu/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/onsen/spots/kawabeiwamionsenkouryuusenta/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -8711,6 +8747,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/onsen/spots/kuahausutsunan/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/onsen/spots/kyoudouyokujoubijinnoizumi/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/onsen/spots/kyuuyousentasakurasou/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -8737,6 +8785,12 @@
   <url>
     <loc>https://vigorlab.net/onsen/spots/michinoeki-okukuji-daigo/</loc>
     <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/onsen/spots/michinoekiasahiasahimidorinosatomahorobaonsen/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -8909,6 +8963,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/onsen/spots/tsuchitarukyoudouyokujouiwanoyu/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/onsen/spots/tsutakijuku-onsen/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -8923,6 +8983,18 @@
   <url>
     <loc>https://vigorlab.net/onsen/spots/watarionsen-torinoumi/</loc>
     <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/onsen/spots/yahikosakuraigouonsensakuranoyu/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/onsen/spots/yumotokyoudouyokujouyamanoyu/</loc>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
