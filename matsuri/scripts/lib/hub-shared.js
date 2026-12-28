@@ -1,5 +1,6 @@
 const fs = require("fs");
 const path = require("path");
+const { todayJst, annualPhrase } = require("./annual");
 
 const MATSURI_ROOT = path.resolve(__dirname, "..", "..");
 const FESTIVALS_ROOT = path.join(MATSURI_ROOT, "festivals");
@@ -50,11 +51,13 @@ const EVENT_STATUS_LABELS = {
   unconfirmed: "未確認",
   cancelled: "中止",
   postponed: "延期",
-  ended: "終了"
+  ended: "終了",
+  annual: "例年開催"
 };
 const EVENT_STATUS_GROUPS = {
   confirmed: 0,
   scheduled_pending_official: 0,
+  annual: 0,
   off_year: 1,
   unconfirmed: 1,
   postponed: 2,
@@ -94,7 +97,20 @@ function escapeHtml(value) {
     .replaceAll("'", "&#39;");
 }
 
+// 年越し表示：今年の分が終わった祭りは日付を出さず「例年開催」にする（scripts/lib/annual.js と同じ判定）
+function withAnnual(festival, entry) {
+  if (entry && entry.eventStatus === "ended" && entry.year < Number(todayJst().slice(0, 4))) {
+    const core = annualPhrase(festival.constantInfo && festival.constantInfo.schedulePattern);
+    if (core) return { ...entry, annualCore: core };
+  }
+  return entry;
+}
+
 function getPrimaryYearlyInfo(festival) {
+  return withAnnual(festival, getPrimaryYearlyInfoRaw(festival));
+}
+
+function getPrimaryYearlyInfoRaw(festival) {
   if (!festival || !Array.isArray(festival.yearlyInfo) || festival.yearlyInfo.length === 0) return null;
   const currentYear = Number(
     new Intl.DateTimeFormat("en-US", { year: "numeric", timeZone: "Asia/Tokyo" }).format(new Date())
@@ -126,6 +142,7 @@ function isEventStatusPastDue(yearlyInfo) {
 }
 
 function getEffectiveEventStatus(yearlyInfo) {
+  if (yearlyInfo && yearlyInfo.annualCore) return "annual";
   const status = yearlyInfo && yearlyInfo.eventStatus;
   if ((status === "confirmed" || status === "scheduled_pending_official") && isEventStatusPastDue(yearlyInfo)) return "ended";
   return status;
@@ -137,6 +154,14 @@ function dateValue(yearlyInfo) {
   // 過ぎた後も、シーズン終了まで常にリスト最上位に固定され続けてしまう）。
   const dates = yearlyInfo && Array.isArray(yearlyInfo.dates) ? yearlyInfo.dates : [];
   if (dates.length === 0) return Number.POSITIVE_INFINITY;
+  if (yearlyInfo.annualCore) {
+    // 例年表示：前年の月日を「次に来る月日」に置き換えて並べる（並び順にだけ使い、画面には出さない）
+    const today = todayJst();
+    let year = Number(today.slice(0, 4));
+    if (`${year}-${dates[0].slice(5)}` < today) year += 1;
+    const projected = new Date(`${year}-${dates[0].slice(5)}T00:00:00+09:00`).getTime();
+    return Number.isFinite(projected) ? projected : Number.POSITIVE_INFINITY;
+  }
   const now = Date.now();
   const upcoming = dates.find((dateText) => {
     const endOfDay = new Date(`${dateText}T23:59:59+09:00`).getTime();
@@ -167,6 +192,7 @@ function weekday(date) {
 }
 
 function formatDateRange(yearlyInfo) {
+  if (yearlyInfo.annualCore) return `例年${yearlyInfo.annualCore}ごろ（${todayJst().slice(0, 4)}年の日程は未発表）`;
   const dates = Array.isArray(yearlyInfo.dates) ? yearlyInfo.dates : [];
   if (dates.length === 0) return `${yearlyInfo.year}年 日程未確認`;
   const fmt = (text) => {

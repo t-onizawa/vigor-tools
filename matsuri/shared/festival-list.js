@@ -1,5 +1,5 @@
 (function () {
-  const UPCOMING_STATUSES = new Set(["confirmed", "scheduled_pending_official"]);
+  const UPCOMING_STATUSES = new Set(["confirmed", "scheduled_pending_official", "annual"]);
 
   const FEATURE_GRID_ITEMS = [
     { key: "hasDashi", label: "山車", icon: "dashi", hubUrl: "features/dashi/" },
@@ -59,12 +59,14 @@
     unconfirmed: "未確認",
     cancelled: "中止",
     postponed: "延期",
-    ended: "終了"
+    ended: "終了",
+    annual: "例年開催"
   };
 
   const eventStatusGroups = {
     confirmed: 0,
     scheduled_pending_official: 0,
+    annual: 0,
     off_year: 1,
     unconfirmed: 1,
     postponed: 2,
@@ -168,8 +170,26 @@
     return null;
   }
 
+  // 年越し表示：今年の分が終わった祭りは、日付を出さず「例年開催」にする（日付データは書き換えない）。
+  // 判定は scripts/lib/annual.js と shared/festival-detail.js にも同じものがある。変更するときは3箇所を揃える。
+  function annualPhrase(pattern) {
+    let p = String(pattern || "").normalize("NFKC").trim();
+    p = p.replace(/\([^)]*\)/g, "").trim();
+    p = p.replace(/^(毎年|例年)/, "").replace(/(に開催|開催|固定)$/, "").trim();
+    p = p.replace(/(頃|ごろ)$/, "");
+    if (!p) return null;
+    if (/^(春|夏|秋|冬)$/.test(p)) return p;
+    if (/^\d{1,2}月[0-9月日第一二三四上中下旬末最終土曜金・〜~とそ前の翌初からの間]*$/.test(p) && !/第.*第/.test(p)) return p;
+    return null;
+  }
+
   function normalizeFestival(festival) {
-    const yearlyInfo = getPrimaryYearlyInfo(festival);
+    let yearlyInfo = getPrimaryYearlyInfo(festival);
+    const thisYear = Number(getTodayJstDateString().slice(0, 4));
+    if (yearlyInfo && yearlyInfo.eventStatus === "ended" && yearlyInfo.year < thisYear) {
+      const core = annualPhrase(festival.constantInfo && festival.constantInfo.schedulePattern);
+      if (core) yearlyInfo = { ...yearlyInfo, annualCore: core };
+    }
     if (!yearlyInfo) {
       const id = festival && festival.id ? festival.id : "unknown";
       console.warn(`[festival-list] ${id}: 有効なyearlyInfoがありません`);
@@ -196,6 +216,7 @@
   }
 
   function getEffectiveEventStatus(yearlyInfo) {
+    if (yearlyInfo && yearlyInfo.annualCore) return "annual";
     const status = yearlyInfo && yearlyInfo.eventStatus;
     if (
       (status === "confirmed" || status === "scheduled_pending_official") &&
@@ -212,6 +233,15 @@
     // 過ぎた後も、シーズン終了まで常にリスト最上位に固定され続けてしまう）。
     const dates = yearlyInfo && Array.isArray(yearlyInfo.dates) ? yearlyInfo.dates : [];
     if (dates.length === 0) return Number.POSITIVE_INFINITY;
+    if (yearlyInfo.annualCore) {
+      // 例年表示：前年の月日を「次に来る月日」に置き換えて並べる（並び順にだけ使い、画面には日付として出さない）
+      const today = getTodayJstDateString();
+      const monthDay = dates[0].slice(5);
+      let year = Number(today.slice(0, 4));
+      if (`${year}-${monthDay}` < today) year += 1;
+      const projected = new Date(`${year}-${monthDay}T00:00:00+09:00`).getTime();
+      return Number.isFinite(projected) ? projected : Number.POSITIVE_INFINITY;
+    }
     const now = Date.now();
     const upcoming = dates.find((dateText) => {
       const endOfDay = new Date(`${dateText}T23:59:59+09:00`).getTime();
@@ -309,6 +339,9 @@
   }
 
   function formatDateRange(yearlyInfo) {
+    if (yearlyInfo.annualCore) {
+      return `例年${yearlyInfo.annualCore}ごろ（${getTodayJstDateString().slice(0, 4)}年の日程は未発表）`;
+    }
     const dates = Array.isArray(yearlyInfo.dates) ? yearlyInfo.dates : [];
     if (dates.length === 0) {
       return `${yearlyInfo.year}年 日程未確認`;
@@ -352,6 +385,7 @@
   }
 
   function formatDateRangeShort(yearlyInfo) {
+    if (yearlyInfo.annualCore) return `例年${yearlyInfo.annualCore}ごろ`;
     return formatDateRange(yearlyInfo).replace(/\d{4}年/g, "").trim();
   }
 

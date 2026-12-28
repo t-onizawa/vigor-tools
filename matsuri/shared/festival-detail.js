@@ -1,6 +1,33 @@
 (function () {
   const festival = FESTIVAL;
-  const currentYear = festival.yearlyInfo[0];
+
+  // 年越し表示：今年の分が終わった祭りは、日付を出さず「例年開催」にする（日付データは書き換えない）。
+  // 判定は scripts/lib/annual.js と shared/festival-list.js に同じものがある。変更するときは3箇所を揃える。
+  const TODAY_JST = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tokyo" }).format(new Date());
+  const THIS_YEAR = Number(TODAY_JST.slice(0, 4));
+  function annualPhrase(pattern) {
+    let p = String(pattern || "").normalize("NFKC").trim();
+    p = p.replace(/\([^)]*\)/g, "").trim();
+    p = p.replace(/^(毎年|例年)/, "").replace(/(に開催|開催|固定)$/, "").trim();
+    p = p.replace(/(頃|ごろ)$/, "");
+    if (!p) return null;
+    if (/^(春|夏|秋|冬)$/.test(p)) return p;
+    if (/^\d{1,2}月[0-9月日第一二三四上中下旬末最終土曜金・〜~とそ前の翌初からの間]*$/.test(p) && !/第.*第/.test(p)) return p;
+    return null;
+  }
+  function pickYearlyInfo(list, year) {
+    const valid = (list || []).filter((e) => e && Number.isFinite(e.year));
+    return valid.find((e) => e.year === year)
+      || valid.filter((e) => e.year > year).sort((a, b) => a.year - b.year)[0]
+      || valid.sort((a, b) => b.year - a.year)[0]
+      || list[0];
+  }
+  const currentYear = pickYearlyInfo(festival.yearlyInfo, THIS_YEAR);
+  const ANNUAL_CORE = document.documentElement.lang !== "en"
+    && currentYear.eventStatus === "ended"
+    && currentYear.year < THIS_YEAR
+    ? annualPhrase(festival.constantInfo.schedulePattern)
+    : null;
   const features = festival.constantInfo.features;
   const LOCALE = document.documentElement.lang === "en" ? "en" : "ja";
   const EN = LOCALE === "en" && typeof UI_STRINGS_EN !== "undefined" ? UI_STRINGS_EN : null;
@@ -34,7 +61,8 @@
     unconfirmed: "未確認",
     cancelled: "中止",
     postponed: "延期",
-    ended: "終了"
+    ended: "終了",
+    annual: "例年開催"
   };
   Object.assign(eventStatusLabels, EN?.eventStatusLabels || {});
 
@@ -65,6 +93,9 @@
     ended: {
       heading: (year) => `${year}年の開催実績`,
       note: "この開催は終了しました"
+    },
+    annual: {
+      heading: () => "開催時期"
     }
   };
   Object.assign(eventStatusDateText, EN?.eventStatusDateText || {});
@@ -90,7 +121,7 @@
     return status;
   }
 
-  const effectiveEventStatus = getEffectiveEventStatus(currentYear);
+  const effectiveEventStatus = ANNUAL_CORE ? "annual" : getEffectiveEventStatus(currentYear);
 
   const highlightTimeLabels = {
     morning: "朝",
@@ -871,6 +902,9 @@
 
   function buildDateFaqAnswer(yearlyInfo) {
     const year = yearlyInfo.year;
+    if (ANNUAL_CORE && yearlyInfo === currentYear) {
+      return `例年${ANNUAL_CORE}ごろに開催されています。${THIS_YEAR}年の日程はまだ発表されていません。`;
+    }
     const dates = Array.isArray(yearlyInfo.dates) ? yearlyInfo.dates : [];
     const dateText = dates.length > 0 ? formatDateList(dates) : null;
 
@@ -930,7 +964,9 @@
       {
         question: EN?.faq?.dateQuestion
           ? EN.faq.dateQuestion(festivalName, yearlyInfo.year)
-          : `${currentFestival.name}は${yearlyInfo.year}年いつ開催されますか？`,
+          : ANNUAL_CORE && yearlyInfo === currentYear
+            ? `${currentFestival.name}はいつ開催されますか？`
+            : `${currentFestival.name}は${yearlyInfo.year}年いつ開催されますか？`,
         answer: buildDateFaqAnswer(yearlyInfo)
       },
       {
@@ -1539,7 +1575,10 @@
   );
   renderExperienceTag(festival.id);
   renderEventStatusDateText();
-  setText("festival-dates", formatDateList(currentYear.dates));
+  setText(
+    "festival-dates",
+    ANNUAL_CORE ? `例年${ANNUAL_CORE}ごろ（${THIS_YEAR}年の日程は未発表）` : formatDateList(currentYear.dates)
+  );
   setText(
     "event-status",
     eventStatusLabels[effectiveEventStatus] || EN?.availability?.unknown || "未確認"
@@ -1896,6 +1935,8 @@
   }
 
   function injectEventJsonLd(festival, yearlyInfo) {
+    // 例年表示では確認済みの日付がないため、Event構造化データは出さない
+    if (ANNUAL_CORE) return;
     try {
       const jsonLd = buildEventJsonLd(festival, yearlyInfo);
       if (!jsonLd) return;

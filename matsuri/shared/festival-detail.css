@@ -572,6 +572,7 @@ p {
   border-color: var(--line);
 }
 
+.status-annual,
 .status-ended {
   background: var(--none-bg);
   color: var(--none-text);

@@ -15,6 +15,7 @@
 // 場合は `node generate-static-content.js slug-a slug-b` のように引数で渡す。
 const fs = require("fs");
 const path = require("path");
+const { todayJst, pickYearlyInfo, annualCore } = require("./lib/annual");
 
 const SITE_ORIGIN = "https://vigorlab.net";
 const FESTIVALS_DIR = path.join(__dirname, "..", "festivals");
@@ -34,7 +35,8 @@ const EVENT_STATUS_LABELS = {
   unconfirmed: "未確認",
   cancelled: "中止",
   postponed: "延期",
-  ended: "終了"
+  ended: "終了",
+  annual: "例年開催"
 };
 
 const SCHEMA_EVENT_STATUS = {
@@ -44,7 +46,8 @@ const SCHEMA_EVENT_STATUS = {
   unconfirmed: "https://schema.org/EventScheduled",
   postponed: "https://schema.org/EventPostponed",
   cancelled: "https://schema.org/EventCancelled",
-  ended: "https://schema.org/EventScheduled"
+  ended: "https://schema.org/EventScheduled",
+  annual: "https://schema.org/EventScheduled"
 };
 
 function escapeHtml(str) {
@@ -466,15 +469,45 @@ function revertStaticContent(html) {
   return html;
 }
 
+function formatJaDate(dateText) {
+  const [year, month, day] = dateText.split("-").map(Number);
+  return `${year}年${month}月${day}日`;
+}
+
+// title / description に書かれた開催日の言い回し（「2026年7月3日〜4日に開催されました」「10月11日開催（終了）」
+// 「2026年12月15・16日開催」など）を探すための表現。最初の1か所だけを、その祭りの実際の初日と一致したときに置き換える。
+const DATE_EXPR_RE = /(?:(\d{4})年)?(\d{1,2})月(\d{1,2})日?(?:[〜～~・、](?:\d{1,2}月)?\d{1,2}日?)*(?:に開催されました|開催（終了）|開催済み|に開催予定|開催予定|に開催|開催)?/;
+
+function replaceFirstDateExpr(text, dates, phrase) {
+  const hit = DATE_EXPR_RE.exec(text);
+  if (!hit || !dates.some((date) => { const [, m, d] = date.split("-").map(Number); return Number(hit[2]) === m && Number(hit[3]) === d; })) return text;
+  return text.slice(0, hit.index) + phrase + text.slice(hit.index + hit[0].length);
+}
+
+// 例年表示のとき、title / og:title / twitter:title / description 系にある開催日の言い回しを
+// 「例年7月第1金曜・土曜に開催」へ置き換える。置換対象がなければ何もしない（再実行しても安全）。
+function rewriteHeadForAnnual(html, festival, currentYear, core) {
+  const first = currentYear.dates || [];
+  if (!first.length) return html;
+  html = html.replace(/(<title>|<meta (?:property="og:title"|name="twitter:title") content=")([^"<]*)/g, (all, pre, body) =>
+    pre + replaceFirstDateExpr(body, first, `例年${core}に開催`));
+  html = html.replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")([^"]*)/g, (all, pre, body) =>
+    pre + replaceFirstDateExpr(body, first, `例年${core}に開催されています`));
+  return html;
+}
+
 function generateForSlug(slug) {
   const filePath = path.join(FESTIVALS_DIR, slug, "index.html");
   let html = fs.readFileSync(filePath, "utf8");
   html = revertStaticContent(html);
 
   const festival = readFestival(slug);
-  const currentYear = festival.yearlyInfo[0];
+  const today = todayJst();
+  const currentYear = pickYearlyInfo(festival, Number(today.slice(0, 4)));
   const features = festival.constantInfo.features;
-  const effectiveStatus = getEffectiveEventStatus(currentYear);
+  // 年越し：今年の分が終わった祭りは日付を出さず「例年開催」にする（日付データは変えない）
+  const annual = annualCore(festival, currentYear, today);
+  const effectiveStatus = annual ? "annual" : getEffectiveEventStatus(currentYear);
   const canonicalUrl = `${SITE_ORIGIN}/matsuri/festivals/${slug}/`;
 
   const eventStatus = buildEventStatusFragment(effectiveStatus);
@@ -482,7 +515,9 @@ function generateForSlug(slug) {
   const highlightTimeRowHtml = buildHighlightTimeRowHtml(features.highlightTime);
   const primaryInfoLocationHtml = buildPrimaryInfoLocationHtml(festival);
   const accessListHtml = buildAccessListHtml(festival, currentYear);
-  const jsonLd = buildEventJsonLd(festival, currentYear, canonicalUrl);
+  // 例年表示では確認済みの日付がないため、Event構造化データは出さない
+  const jsonLd = annual ? null : buildEventJsonLd(festival, currentYear, canonicalUrl);
+  if (annual) html = rewriteHeadForAnnual(html, festival, currentYear, annual);
 
   html = replaceOnce(
     html,

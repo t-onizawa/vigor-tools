@@ -33,8 +33,9 @@ const EVENT_STATUS_URL = {
 };
 const STATUS_BADGE = {
   confirmed: "開催確認済み", scheduled_pending_official: "開催予定・公式詳細待ち", off_year: "陰祭年（本祭なし）",
-  unconfirmed: "未確認", cancelled: "中止", postponed: "延期", ended: "終了"
+  unconfirmed: "未確認", cancelled: "中止", postponed: "延期", ended: "終了", annual: "例年開催"
 };
+const { annualCore, todayJst } = require("./lib/annual");
 
 const findings = [];
 const add = (slug, severity, check, message, detail) => findings.push({ slug, severity, check, message, detail: detail || null });
@@ -81,6 +82,8 @@ const nonPast = (s) => [...s].sort();
 
 function checkDatesInText(slug, where, text, dates, year, severityMismatch) {
   if (!dates.length) return;
+  // 例年表示（年越し対応）は日付を載せない設計のため、「例年」を含む本文は日付の照合対象外にする
+  if (/例年/.test(text) && !extractDates(text, year).size) return;
   // 「荒天の場合は〇月〇日に延期」等の延期・予備日の記載は開催日ではないため除外する
   const found = extractDates(text.replace(/[^。]*(?:延期|順延|予備日)[^。]*(?:。|$)/g, ""), year);
   if (!found.size) { add(slug, "INFO", `${where}.date-missing`, `${where}に日付表記がない`, text.slice(0, 80)); return; }
@@ -97,7 +100,10 @@ function checkFestival(slug, hubs, searchIndex) {
   if (!html) { add(slug, "ERROR", "html.missing", "静的HTML(index.html)がない"); return; }
   const Y = [...F.yearlyInfo].sort((a, b) => b.year - a.year)[0];
   if (!Y) { add(slug, "ERROR", "data.noYear", "yearlyInfoがない"); return; }
+  // 年越し表示（例年表示）：日付を載せず、Event JSON-LDも出さない設計
+  const annual = Boolean(annualCore(F, Y, todayJst()));
   const status = Y.eventStatus, dates = Array.isArray(Y.dates) ? [...Y.dates].sort() : [];
+  const cardStatus = annual ? "annual" : status;
   const title = meta(html, /<title>([^<]*)<\/title>/);
   const desc = meta(html, /name="description" content="([^"]*)"/);
   const og = { title: meta(html, /property="og:title" content="([^"]*)"/), desc: meta(html, /property="og:description" content="([^"]*)"/) };
@@ -110,8 +116,10 @@ function checkFestival(slug, hubs, searchIndex) {
   if (h1 !== F.name) add(slug, "WARN", "h1", "H1が祭り名と一致しない", `${h1} / ${F.name}`);
 
   // title / description の日付
-  if (title) checkDatesInText(slug, "title", title, dates, Y.year, "ERROR");
-  if (desc) checkDatesInText(slug, "description", desc.replace(/例年[^。]*。?/g, ""), dates, Y.year, "ERROR");
+  if (annual) {
+    if (!/例年/.test(title || "")) add(slug, "WARN", "annual.title", "例年表示のはずだがtitleに「例年」がない（日付の言い回しが想定外）", title);
+  } else if (title) checkDatesInText(slug, "title", title, dates, Y.year, "ERROR");
+  if (annual) { /* 日付は載せない */ } else if (desc) checkDatesInText(slug, "description", desc.replace(/例年[^。]*。?/g, ""), dates, Y.year, "ERROR");
 
   // OG/Twitterの複製が同期しているか
   if (title && og.title !== null && og.title !== title) add(slug, "ERROR", "og.title", "og:titleがtitleと異なる", og.title);
@@ -144,8 +152,9 @@ function checkFestival(slug, hubs, searchIndex) {
   const lds = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => { try { return JSON.parse(m[1]); } catch (e) { return { __parseError: true }; } });
   if (lds.some((x) => x.__parseError)) add(slug, "ERROR", "jsonld.parse", "JSON-LDがJSONとして壊れている");
   const ev = lds.find((x) => x["@type"] === "Event");
-  if (dates.length && !ev) add(slug, "ERROR", "jsonld.event-missing", "日付があるのにEvent JSON-LDがない");
-  if (!dates.length && ev) add(slug, "ERROR", "jsonld.event-without-dates", "日付がないのにEvent JSON-LDがある");
+  if (annual && ev) add(slug, "ERROR", "jsonld.event-in-annual", "例年表示なのにEvent JSON-LDが出ている");
+  if (!annual && dates.length && !ev) add(slug, "ERROR", "jsonld.event-missing", "日付があるのにEvent JSON-LDがない");
+  if (!annual && !dates.length && ev) add(slug, "ERROR", "jsonld.event-without-dates", "日付がないのにEvent JSON-LDがある");
   if (ev && dates.length) {
     if (ev.startDate !== dates[0] || (ev.endDate || ev.startDate) !== dates[dates.length - 1]) add(slug, "ERROR", "jsonld.dates", "JSON-LDの開催日がdata.jsと一致しない", `${ev.startDate}〜${ev.endDate} / data=${dates[0]}〜${dates[dates.length - 1]}`);
     const want = EVENT_STATUS_URL[status];
@@ -182,10 +191,10 @@ function checkFestival(slug, hubs, searchIndex) {
     if (!html2) { add(slug, "WARN", "hub.page-missing", `${hubName}のページがない`); return; }
     const card = extractCard(html2, slug);
     if (!card) { if (expectPresent) add(slug, "ERROR", "hub.missing", `${hubName}にカードがない`); return; }
-    if (card.status && card.status !== status) add(slug, "ERROR", "hub.status", `${hubName}のカードのdata-event-statusが異なる`, `${card.status} / ${status}`);
-    if (card.badge && STATUS_BADGE[status] && !card.badge.includes(STATUS_BADGE[status])) add(slug, "ERROR", "hub.badge", `${hubName}のカードの状態バッジが異なる`, `${card.badge} / ${status}`);
+    if (card.status && card.status !== cardStatus) add(slug, "ERROR", "hub.status", `${hubName}のカードのdata-event-statusが異なる`, `${card.status} / ${cardStatus}`);
+    if (card.badge && STATUS_BADGE[cardStatus] && !card.badge.includes(STATUS_BADGE[cardStatus])) add(slug, "ERROR", "hub.badge", `${hubName}のカードの状態バッジが異なる`, `${card.badge} / ${cardStatus}`);
     if (card.parking && card.parking !== pkLabel) add(slug, "ERROR", "hub.parking", `${hubName}のカードの駐車場表記が異なる`, `${card.parking} / data=${pkLabel}`);
-    if (card.dateText && dates.length) {
+    if (!annual && card.dateText && dates.length) {
       const found = extractDates(card.dateText, Y.year);
       const first = dates[0], last = dates[dates.length - 1];
       if (found.size && (!found.has(first) || nonPast(found).some((d) => d < first || d > last))) add(slug, "ERROR", "hub.dates", `${hubName}のカードの日付が異なる`, `${card.dateText} / data=${first}〜${last}`);

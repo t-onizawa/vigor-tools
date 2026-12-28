@@ -95,10 +95,18 @@ function run(args) {
   changed.forEach(({ slug, years }) => console.log(`  ${slug} (${years.join(",")})`));
   errors.forEach((message) => console.error(`ERROR ${message}`));
 
-  if (regenerate && !dryRun && changed.length > 0) {
+  // 年が変わった最初の実行では、全ページを作り直す（今年の分が終わった祭りを「例年開催」表示にするため）。
+  // 最後に反映した年を festivals/.annual-year に記録し、毎日の差分を増やさない。
+  const yearMarker = path.join(FESTIVALS_DIR, ".annual-year");
+  const thisYear = asOf.slice(0, 4);
+  const lastYear = fs.existsSync(yearMarker) ? fs.readFileSync(yearMarker, "utf8").trim() : "";
+  const rollover = lastYear !== thisYear;
+  if (regenerate && !dryRun && (changed.length > 0 || rollover)) {
     const scripts = path.join(__dirname);
-    execFileSync("node", [path.join(scripts, "generate-static-content.js"), ...changed.map((c) => c.slug)], { stdio: "inherit" });
-    HUB_SCRIPTS.forEach((name) => execFileSync("node", [path.join(scripts, name)], { stdio: "inherit" }));
+    const slugArgs = rollover ? [] : changed.map((c) => c.slug);
+    execFileSync("node", [path.join(scripts, "generate-static-content.js"), ...slugArgs], { stdio: "inherit", env: { ...process.env, MATSURI_TODAY: asOf } });
+    if (rollover) fs.writeFileSync(yearMarker, `${thisYear}\n`);
+    HUB_SCRIPTS.forEach((name) => execFileSync("node", [path.join(scripts, name)], { stdio: "inherit", env: { ...process.env, MATSURI_TODAY: asOf } }));
   }
   console.log(`SUMMARY as_of=${asOf} ended=${changed.length} errors=${errors.length}`);
   return errors.length ? 1 : 0;

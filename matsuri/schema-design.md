@@ -810,3 +810,13 @@ v0.19  2026-11-09
     詳細ページは「神輿の見どころ」欄と神輿ハブへのリンク、神輿ハブのカードには
     見どころ一文を出す。第1段階は「これから開催される順」に21件を入力した。
 ```
+
+## 年越し表示（例年表示）— 2026-12-28 Founder承認
+
+今年より前の年の項目が `ended` のまま次の年の項目がない祭りは、日付を出さず「例年開催」として表示する（`data.js` の日付は書き換えない）。
+
+- 対象: `eventStatus: "ended"` かつ `year` が今年より前、かつ `constantInfo.schedulePattern` から「例年7月第1金曜・土曜」のような語句を安全に作れる祭り（隔年・数年に一度・旧暦・年度ごとに変わる等は対象外で、従来の「終了」表示のまま）
+- 表示: バッジ「例年開催」／日付行「例年○月…ごろ（2027年の日程は未発表）」／title・description の開催日を「例年○月…に開催」に置換／Event JSON-LD は出さない／一覧・ハブの並びは前年の月日を次に来る月日に置き換えた順
+- 判定の実装は3か所で同じ: `scripts/lib/annual.js`、`shared/festival-list.js`、`shared/festival-detail.js`。変更するときは揃える
+- 毎日の `auto-end-festivals.js --regenerate` が、年が変わった最初の実行で全ページを作り直す（最後に反映した年は `festivals/.annual-year`）
+- 新しい年の確定日程を入れるとき: `yearlyInfo` にその年の項目を追加し（データの追加は Founder 承認の対象）、`generate-static-content.js` を再実行する。表示は通常の日付表示に切り替わるが、title / description は例年表示のまま残るため、日付入りの文面に手で直す
