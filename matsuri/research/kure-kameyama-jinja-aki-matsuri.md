@@ -43,3 +43,10 @@ backgroundImage=null、atmosphereMedia=[]。調査中に映像リンクは見か
 ## 検証
 
 finalize-additions.js prepareによる静的HTML・ハブ・検索索引・sitemap追記を実行し、commit前に整合性チェックと390×844／1440×900のブラウザ検証を行う。結果はBacklogの2026-10-24実績と完了報告に記録。
+
+## 2026-12-28 日次素材調査
+
+- 一次情報：神社公式 https://www.kameyama-jinja.com/informationreitaisai.html を直接確認。
+- 候補動画 https://www.youtube.com/watch?v=bNj9836-NiQ を直接開き、投稿者「おっきーちゃんねる」、登録者425人、7分2秒、8,110回視聴を確認。俵もみを中心とした内容であり、祭り全体の複数要素を十分確認できず、代表動画としては見送り。
+- 背景候補 https://i.ytimg.com/vi/bNj9836-NiQ/hqdefault.jpg は大きな文字で主役が隠れる。1〜3番画像も直接確認し、1番は文字入り、2・3番は現地の様子が見えるが120×90で拡大時の画質に懸念があるため、今回の背景採用は見送り。
+- 位置情報は過去の調査記録に座標があるが、今回の直接照合は未実施のため推測で設定しない。
