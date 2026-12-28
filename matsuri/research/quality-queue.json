@@ -224,7 +224,7 @@
     { "slug": "akasaka-daimyo-gyoretsu", "lane": "2", "reason": "背景・動画とも未設定で前回調査から4週間以上経過", "status": "done", "lastTouchedOn": "2026-12-27", "result": "rejected-all", "memo": "観光協会動画を確認。背景はPC表示時の構図、動画は祭り全体の確認不足により見送り。" },
     { "slug": "kintaikyo-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-27", "result": "rejected-all", "memo": "観光協会動画を確認。背景は文字・低画質、動画は祭り全体の確認不足により見送り。" },
     { "slug": "kure-kameyama-jinja-aki-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-28", "result": "rejected-all", "memo": "神社公式と動画・画像を確認。背景は文字・低画質、動画は全体像の確認不足で見送り。" },
-    { "slug": "kyotamba-katsuragi-hikiyama", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" },
+    { "slug": "kyotamba-katsuragi-hikiyama", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "in_progress", "lastTouchedOn": "2026-12-28", "result": null, "memo": "保存委員会・神社公式と動画2件を確認。別ページとの同一祭礼疑いを要確認へ記録。画像フレーム・別候補の確認が必要。" },
     { "slug": "kyotamba-takeno-hikiyama", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" }
   ]
 }
