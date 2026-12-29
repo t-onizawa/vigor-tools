@@ -9,3 +9,9 @@
 - 一次情報：
   - https://www.city.maibara.lg.jp/kanko/station/jr_maibara/23573.html
   - https://readyfor.jp/projects/maiharahikiyama2026
+
+### 2026-12-29 素材調査途中
+
+- 米原市 https://www.city.maibara.lg.jp/kosodate_kyoiku/shouchuugakkou_kyoiku/23636.html を直接開き、市内の祭り動画の案内を確認。
+- 候補 https://www.youtube.com/watch?v=MYkpyvRw9GU を直接開き、投稿者「ま我ri(お祭り・イベント映像記)」、登録者749人、10分42秒、200回視聴を確認。松翁山の役者入場・お囃子に絞った記録で、代表動画としては祭り全体を十分に示すか未確認。
+- 画像 https://i.ytimg.com/vi/MYkpyvRw9GU/hqdefault.jpg は夜の舞台と周辺の出演者が写るが、山車全体は見えず背景適性は未確定。次回は他の候補を確認し、画像・動画の採否を決める。
