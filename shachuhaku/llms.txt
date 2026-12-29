@@ -3,7 +3,7 @@
 > 宿泊利用を認めている有料の区画を、施設の公式ページで確認して掲載しています。
 
 - [トップ](https://vigorlab.net/shachuhaku/)
-- [データ（JSON）](https://vigorlab.net/shachuhaku/data/v1/index.json): 54件、更新日 2026-12-28
+- [データ（JSON）](https://vigorlab.net/shachuhaku/data/v1/index.json): 55件、更新日 2026-12-29
 
 ## 都道府県から探す
 
