@@ -227,7 +227,7 @@
     { "slug": "kyotamba-katsuragi-hikiyama", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-29", "result": "rejected-all", "memo": "動画2件と各画像を確認。背景は主役が隠れるか接写、動画は分割された長尺記録のため見送り。" },
     { "slug": "kyotamba-takeno-hikiyama", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "葛城神社ページと同一祭礼の疑いについて要確認リストに記録済み。" },
     { "slug": "maibara-hikiyama-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "done", "lastTouchedOn": "2026-12-30", "result": "added-image", "memo": "米原市動画の子ども歌舞伎画像を背景採用。動画は祭り全体の確認不足で見送り。" },
-    { "slug": "mihara-shinmei-ichi", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" },
+    { "slug": "mihara-shinmei-ichi", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "in_progress", "lastTouchedOn": "2026-12-30", "result": null, "memo": "市の案内と動画・画像を確認。縦長の大だるま画像と、より横長の背景候補を比較する。" },
     { "slug": "miki-iwatsubo-jinja-aki-matsuri", "lane": "1", "reason": "背景と動画が未設定で日次素材調査履歴なし", "status": "queued", "lastTouchedOn": null, "result": null, "memo": "" }
   ]
 }
