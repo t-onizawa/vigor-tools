@@ -21,7 +21,15 @@ const FESTIVAL = {
     "mapReference": null,
     "highlightComment": "湯谷神社の祭礼で、曳山の上で演じられる子ども歌舞伎が見どころ。",
     "atmosphereMedia": [],
-    "backgroundImage": null,
+    "backgroundImage": {
+      "type": "youtube",
+      "contentId": "_NLintkMqy0",
+      "sourceUrl": "https://www.youtube.com/watch?v=_NLintkMqy0",
+      "publisher": "米原市役所YouTubeチャンネル Maibara city official Channel",
+      "publisherType": "government",
+      "checkedDate": "2026-12-30",
+      "note": "優先度3。曳山の舞台で演じる子ども歌舞伎を写した現地実写。文字は演者の判別を妨げない。"
+    },
     "confirmation": {
       "verified": true,
       "confirmedDate": "2026-11-10",
