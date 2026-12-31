@@ -29,26 +29,8 @@ const FESTIVAL = {
     },
     notableDesignation: "国指定重要無形民俗文化財「秩父吉田の龍勢」",
     highlightComment: "27流派が伝承する手作りロケット「龍勢」が、轟音とともに上空300〜500mへ打ち上がる。",
-    atmosphereMedia: [{
-      type: "youtube",
-      url: "https://www.youtube.com/watch?v=XwXlbg9G_5Q",
-      contentId: "XwXlbg9G_5Q",
-      title: "龍勢まつり【埼玉県公式観光動画】",
-      publisher: "ChokotabiSaitama",
-      publisherType: "tourism",
-      purpose: "festival_atmosphere",
-      publishedYear: 2011,
-      checkedDate: "2026-07-30"
-    }],
-    backgroundImage: {
-      type: "youtube",
-      contentId: "XwXlbg9G_5Q",
-      sourceUrl: "https://www.youtube.com/watch?v=XwXlbg9G_5Q",
-      publisher: "ChokotabiSaitama",
-      publisherType: "tourism",
-      checkedDate: "2026-10-07",
-      note: "龍勢の発射櫓と白煙を横長実写で捉えた埼玉県公式観光動画の標準サムネイル。左上の小さな祭り名表記は主役の判別を妨げない。"
-    },
+    atmosphereMedia: [],
+    backgroundImage: null,
     confirmation: {
       verified: true,
       confirmedDate: "2026-07-30",

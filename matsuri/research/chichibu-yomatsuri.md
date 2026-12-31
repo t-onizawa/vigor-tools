@@ -69,3 +69,7 @@ v0.1  2026-07-28
 一次情報の直接確認先：https://navi.city.chichibu.lg.jp/p_festival/1030/
 
 開催直前枠。画像・動画は既存のまま。Googleマップで秩父神社を検索し、番場町1-3・公式サイトchichibu-jinja.or.jpの一意の地点を確認。place URLの!3d35.9976189!4d139.0841388を採用（表示中心座標ではない）。座標2項目のみ補完。
+
+
+### 2026-12-31 画像確認
+YouTubeの標準・縮小画像が404のため背景と画像を使う動画カードから外す。動画自体の公開状態は未確定。再確認用：https://www.youtube.com/watch?v=Hk3eNzg1Sls （ChokotabiSaitama）

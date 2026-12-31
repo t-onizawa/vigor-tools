@@ -3934,5 +3934,13 @@ const SEARCH_INDEX = [
     "prefecture": "大分県",
     "city": "杵築市",
     "firstDate": "2026-10-17"
+  },
+  {
+    "slug": "iwami-wel-kani-matsuri",
+    "name": "岩美ウェルカニ祭り",
+    "officialName": "岩美ウェルカニ祭り",
+    "prefecture": "鳥取県",
+    "city": "岩美郡岩美町",
+    "firstDate": "2026-11-14"
   }
 ];
