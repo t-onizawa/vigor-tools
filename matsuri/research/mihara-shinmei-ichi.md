@@ -50,3 +50,10 @@ finalize-additions.js prepareによる静的HTML・ハブ・検索索引・sitem
 - 三原市公式 https://www.city.mihara.hiroshima.jp/site/kanko/193614.html を直接開き、祭りの大だるまと露店の案内を確認。協賛会サイト https://mhr-cci.or.jp/shinmei/index.html は直接取得できなかった。
 - 候補 https://www.youtube.com/watch?v=6K1XRVQd5l8 を直接開き、投稿者「三原市公式チャンネル」、登録者2,740人、45秒、8,795回視聴を確認。祭り前の大だるま紹介に特化しており、市全体の様子を伝える代表動画としては見送り。
 - 背景候補 https://i.ytimg.com/vi/6K1XRVQd5l8/hqdefault.jpg と1〜3番画像を直接確認。大だるまが写るが縦長画像に左右の暗い余白があり、1〜3番は120×90。背景としての画質・構図は未判定。次回、より横長の候補を探して比較する。
+
+## 2026-12-31 素材調査
+
+- 三原市公式 https://www.city.mihara.hiroshima.jp/site/kanko/193614.html を直接確認し、駅北側の露店と大だるまを対象とする祭りであることを確認。
+- 広テレ!NEWS https://www.youtube.com/watch?v=RIzaDVurXPE を直接開き、投稿者、登録者7.56万人、1分21秒、3,211回視聴を確認。2024年開催の報道。背景候補 https://i.ytimg.com/vi/RIzaDVurXPE/hqdefault.jpg は露店の列と大勢の来場者が写る。1〜3番の画像は拡大に不向きな120×90かつ一部接写・字幕入り。デフォルト画像を仮配置したところ、390×844でニュースの大きなロゴ・「4年ぶり」の字幕が目立ち、現在の開催状況と誤認される懸念があるため不採用。仮配置と派生差分は取り下げた。
+- 動画は市の短い準備紹介 https://www.youtube.com/watch?v=6K1XRVQd5l8 と上記の短いニュース映像について、祭り全体の複数要素が十分伝わるか確認できず代表動画として見送り。
+- 判定：画像・動画とも今回は見送り。
