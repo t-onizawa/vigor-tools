@@ -3942,5 +3942,13 @@ const SEARCH_INDEX = [
     "prefecture": "鳥取県",
     "city": "岩美郡岩美町",
     "firstDate": "2026-11-14"
+  },
+  {
+    "slug": "sendai-toshogu-toshikoshi-oharae",
+    "name": "仙台東照宮 年越大祓式",
+    "officialName": "仙台東照宮 年越大祓式",
+    "prefecture": "宮城県",
+    "city": "仙台市青葉区",
+    "firstDate": "2026-12-31"
   }
 ];

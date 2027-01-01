@@ -105,3 +105,4 @@ FESTIVAL_SLUGS.push("okochi-ikedai-jinja-reisai", "takayama-toshi-no-se-ichi");
 FESTIVAL_SLUGS.push("uradome-kani-matsuri", "inaba-funaoka-attaka-matsuri", "onga-nakama-nogyo-sai", "iizumi-kannon-daruma-ichi", "kimiidera-shimai-kannon");
 FESTIVAL_SLUGS.push("oga-shishokuin-namahage", "kitano-tenmangu-kiribisai", "usa-jingu-toshikoshi-no-oharae", "tottori-kani-festa", "shirahige-tawara-doburoku-matsuri");
 FESTIVAL_SLUGS.push("iwami-wel-kani-matsuri");
+FESTIVAL_SLUGS.push("sendai-toshogu-toshikoshi-oharae");
