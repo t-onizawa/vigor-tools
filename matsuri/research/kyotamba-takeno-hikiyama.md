@@ -23,3 +23,8 @@
 
 - 保存委員会 https://hikiyamahozonkai.com/ を直接確認。竹野地域の6基が葛城神社に集まる同一祭礼として紹介されており、別ページ `kyotamba-katsuragi-hikiyama` との重複疑いは既に要確認リストに登録されている。
 - 関連ページで12月29日に動画候補 https://www.youtube.com/watch?v=TC2bW9B3Uuk と https://www.youtube.com/watch?v=S0WiE1ncGD4 を直接確認済み。画像は主役が隠れるか接写、動画は分割された長尺記録のため見送りと記録されている。このページへの画像・動画の採否は未確定。次回は別候補を探し直接確認する。
+
+## 2027-01-01 素材調査途中
+
+- 曳山保存委員会の https://hikiyamahozonkai.com/contents/attached?md=map を直接確認。葛城神社が6基の曳山の集結場所と記載されている。別ページとの重複疑いは引き続き判断待ち。
+- 新たな素材候補の動画・画像を直接確認できていないため、採否は未確定。調査を継続する。
