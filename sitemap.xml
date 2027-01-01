@@ -9177,6 +9177,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/onsen/prefectures/aichi/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/onsen/prefectures/akita/</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -9423,6 +9429,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/onsen/spots/houraiyuyuariina/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/onsen/spots/ibuki-no-yu/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
@@ -9431,6 +9443,12 @@
   <url>
     <loc>https://vigorlab.net/onsen/spots/ikedaonsen/</loc>
     <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/onsen/spots/inabuonsen-dongurinoyu/</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -9579,6 +9597,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/onsen/spots/mikawawanhiruzu-hoteru/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/onsen/spots/minamiarupusuakaishionsenshirakabasou/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
@@ -9603,6 +9627,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/onsen/spots/nagakuteonsen-gozarasse/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/onsen/spots/nakatsugawaonsen-kuarizotoyubunezawa/</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
@@ -9611,6 +9641,12 @@
   <url>
     <loc>https://vigorlab.net/onsen/spots/nakazatoonsen/</loc>
     <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/onsen/spots/nanchitaonsenkyou-hananomaru/</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -9705,6 +9741,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/onsen/spots/sakaionsen/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/onsen/spots/sakuragaikekuagaden/</loc>
     <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
@@ -9795,8 +9837,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://vigorlab.net/onsen/spots/tennenonsen-kakitsubata/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://vigorlab.net/onsen/spots/tennoujianaharayu/</loc>
     <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/onsen/spots/tobishimamurafureaionsen/</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -9809,6 +9863,12 @@
   <url>
     <loc>https://vigorlab.net/onsen/spots/totsunayu/</loc>
     <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://vigorlab.net/onsen/spots/toueionsen-hanamatsurinoyu/</loc>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
