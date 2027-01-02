@@ -10,3 +10,9 @@
 - 一次情報：
   - https://www.mikishi-kankou.com/event-info/event-info-1366/
   - https://www.kita-harima.jp/spot/111/
+
+## 2027-01-02 素材調査途中
+
+- 北播磨広域観光協議会 https://www.kita-harima.jp/spot/111/ を直接確認。岩壺神社の秋まつりで屋台太鼓が参道を練り歩くと記載されている。
+- 動画候補 https://www.youtube.com/watch?v=PEcrQ6SKyFI を直接確認。【祭】こちとらチャンネル、登録者961人、3379回視聴、44分55秒。宵宮の宮入・宮出を記録した長尺のため代表動画としては見送り。
+- 同候補の背景画像 https://i.ytimg.com/vi/PEcrQ6SKyFI/hqdefault.jpg は屋台が見えるが大きな文字入り。代替フレーム1〜3は120×90で、1は屋台が一部のみ、2は2台が写るが小さく暗い、3は人物主体。標準画像の文字の扱いは判断未了。追加候補も直接確認してから背景画像を決める。
